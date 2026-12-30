@@ -4,6 +4,8 @@
 
 **A browser-based guitar practice room with an interactive fretboard, Guitar Pro playback and live amp effects.** Chinese interface · Local-first · Web Audio
 
+**[在线练习](https://yuki97.github.io/fretboard-lab/)** · [指板练习](https://yuki97.github.io/fretboard-lab/#practice) · [音色实验室](https://yuki97.github.io/fretboard-lab/#amp) · [曲目练习](https://yuki97.github.io/fretboard-lab/#songs)
+
 ![A 小调五声音阶，第 1 型从第 6 弦 5 品开始](docs/images/practice.png)
 
 ## 先弹三个音
