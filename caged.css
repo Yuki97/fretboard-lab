@@ -1,0 +1,111 @@
+#caged { --row:clamp(40px,5.3vh,52px); font-variant-numeric:tabular-nums }
+#caged .heading { margin-bottom:16px; flex-direction:row; align-items:center }
+#cgForms,#cgLayers { display:grid; gap:12px; grid-template-columns:repeat(5,minmax(0,1fr)) }
+#cgForms { margin-bottom:16px }
+#cgForms button,#cgLayers button { background:white; border:1px solid var(--line); padding:11px 6px; border-radius:12px; gap:15px; font-weight:650 }
+#cgForms button:hover,#cgLayers button:hover { border-color:var(--accent) }
+#cgForms button[aria-pressed=true] { background:var(--peach); border-color:var(--accent); color:var(--hot) }
+#cgForms button.linked { background:#e9f9f5; border-color:#6cc7ba; color:#006d60 }
+#cgForms svg { width:52px; height:46px }
+#cgForms small,#cgInfo small { display:block; font-weight:500; font-size:.86rem }
+#cgForms small { opacity:.84 }
+#cgLayers { grid-template-columns:repeat(3,minmax(0,1fr)); padding:18px var(--pad) 0 }
+#cgLayers button { background:var(--bg); font-size:.91rem; color:#535d68; gap:10px; flex-wrap:wrap }
+#cgLayers button[aria-pressed=true] { border-color:#fd7149; background:#fffaf7; color:var(--ink); box-shadow:inset 0 0 0 1px #ff552d36 }
+#cgLayers span:last-child { display:flex; gap:5px }
+.cg-root { --tone:#d3361e; --disc-bg:#e23d25; --txt:white }
+.cg-triad { --tone:#af5700; --disc-bg:#ffc370; --txt:#432502 }
+.cg-pent { --tone:#007666; --disc-bg:#64dfc4; --txt:#063d36 }
+.cg-major { --tone:#265cc0; --disc-bg:#9acbff; --txt:#0c315a }
+#cgLayers b { color:var(--tone); font-size:.88rem }
+.cg-actions,#cgLegend,.cg-player { display:flex; align-items:center; gap:18px; padding:12px var(--pad) }
+#cgLabels { margin-left:auto }
+#cgLink,#cgLegend { font-size:.86rem; color:var(--muted) }
+.cg-instrument { display:flex; padding:0 var(--pad) 0 0 }
+#cgStrings { display:grid; padding-top:50px; grid-template-rows:repeat(6,var(--row)); text-align:center; line-height:var(--row); flex:0 0 calc(var(--pad) + 7px); font-size:.82rem; color:var(--muted) }
+#cgScroll { overflow-x:auto; scrollbar-width:thin; flex:1 }
+#cgPaths { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; fill:none; stroke:#ff7442; stroke-width:4px; stroke-linejoin:round; filter:drop-shadow(0 1px 2px #14080080) }
+#cgPaths polyline+polyline { stroke:#36d6ba }
+#cgBoard .frets>div:first-child .inlay { display:none }
+#cgGrid { position:relative; min-width:calc(54px * var(--count)) }
+#cgBands { display:grid; grid-template-columns:var(--columns); grid-template-rows:21px 21px; gap:2px 0; margin-bottom:6px }
+#cgBands span { background:#ffe4d8; color:#a03910; font-size:.78rem; font-weight:700; text-align:center; border-radius:7px }
+#cgBands span.linked { background:#caf0e7; color:#006456 }
+#cgBands span:not(.linked,.current) { background:#eef0f3; color:#68707c }
+#cgBoard .frets>div:first-child { background:#21191680 }
+#cgBoard .frets>div:first-child:after { width:7px; background:#e7decf }
+#cgBoard.nut:before { display:none }
+#cgBoard button { position:relative; border-radius:0; min-height:0; outline-offset:-3px }
+#cgBoard button span { display:grid; place-items:center; border-radius:50%; background:var(--disc-bg); color:var(--txt); font:700 .9rem Arial,sans-serif; width:28px; height:28px; box-shadow:0 1px 4px #0005 }
+#cgBoard .grip span { width:32px; height:32px; font-size:1rem }
+#cgBoard button.context span { width:23px; height:23px; background:#77685e; color:#fff9f3; font-size:.78rem }
+#cgBoard .shared span { outline:2px solid white; outline-offset:2px }
+#cgBoard .sounding span { outline:3px solid #ffef93; outline-offset:2px }
+#cgBoard button:hover span,#cgBoard .sounding span { transform:scale(1.08); box-shadow:0 0 0 3px #302318,0 0 0 5px #fff,0 0 16px 4px #ffffff99 }
+#cgNumbers { padding:6px 0 }
+#cgLegend { padding-top:4px; justify-content:center; flex-wrap:wrap; gap:6px 20px }
+#cgLegend span { display:flex; align-items:center; gap:6px }
+#cgLegend span:before { content:''; width:11px; height:11px; border-radius:50%; background:var(--disc-bg) }
+#cgCommon:before { border:2px solid #59616a; box-shadow:inset 0 0 0 2px white; background:#59616a!important }
+.cg-player { display:grid; grid-template-columns:1fr auto 1fr; border-top:1px solid var(--line) }
+#cgInfo small { color:var(--muted); white-space:pre-wrap }
+#cgPlay { width:auto; padding:11px 18px; border-radius:24px }
+#cgTour { justify-self:end; color:#485463; background:var(--bg); padding:6px 13px }
+#caged .rh-tip { margin-top:14px }
+@media(max-width:940px){
+  #cgForms button { gap:8px }
+  #cgForms svg { width:40px }
+  #cgLayers button { flex-direction:column; gap:3px }
+  #cgLayers,#cgForms { gap:6px }
+  .cg-player { gap:8px }
+  #cgInfo small { font-size:.77rem }
+}
+@media(max-width:700px){
+  #caged { --row:40px; --pad:12px }
+  #caged .heading { margin-bottom:10px }
+  #cgGrid { min-width:calc(clamp(36px,11vw,50px) * var(--count)); --columns:repeat(var(--count),1fr)!important }
+  #cgBoard button span { width:24px; height:24px; font-size:.77rem }
+  #cgBoard button.grip span { width:27px; height:27px; font-size:.82rem }
+  #cgBoard .shared span { outline-offset:1px }
+  #cgBoard .frets>div:after { width:3px }
+  #cgBoard .frets>div:first-child:after { width:4px }
+  #cgForms { margin-bottom:10px }
+  #cgForms button { flex-direction:column; gap:2px; padding:6px 0; font-size:.87rem }
+  #cgForms small { font-size:.7rem; white-space:nowrap }
+  #cgForms svg { width:33px; height:31px }
+  #cgLayers { padding-top:10px; gap:4px }
+  #cgLayers button { padding:7px 1px; font-size:.78rem }
+  #cgLayers span:last-child { gap:2px; flex-wrap:wrap; justify-content:center }
+  #cgLayers b { font-size:.7rem }
+  .cg-actions { flex-wrap:wrap; gap:6px; padding-block:8px }
+  #cgLink { order:3; width:100%; font-size:.78rem }
+  #cgLabels button { padding:0 10px; font-size:.8rem }
+  #cgLegend { font-size:.74rem; gap:5px 12px }
+  .cg-player { grid-template-columns:1fr auto }
+  #cgInfo { grid-column:1/-1; display:flex; align-items:center; gap:6px; justify-content:space-between; font-size:.85rem; flex-wrap:wrap }
+  #cgPlay,#cgTour { font-size:.82rem; padding:8px; gap:4px }
+  #caged .controls { justify-self:start; gap:3px }
+  #cgNumbers { font-size:.78rem }
+}
+
+#cgMode { margin-left:auto }
+#cgTriads { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:16px }
+#cgTriads button { padding:10px; background:white; border:1px solid var(--line); border-radius:12px; gap:18px }
+#cgTriads button:hover { border-color:var(--accent) }
+#cgTriads button[aria-pressed=true] { background:var(--peach); border-color:var(--accent); color:var(--hot) }
+#cgTriads strong { font-size:1.38rem }
+#cgTriads small { display:block; font-weight:500; font-size:.88rem }
+.cg-inverted #cgBands { grid-template-rows:21px }
+.cg-inverted #cgStrings { padding-top:27px }
+.cg-inverted #cgBoard .bass:not(.context) span { outline:2px solid white; outline-offset:2px }
+#cgBass:before { border:2px solid #59616a; box-shadow:inset 0 0 0 2px white; background:#59616a }
+@media(max-width:700px){
+  #caged .heading { flex-wrap:wrap; gap:8px }
+  #cgMode { order:3; flex:1 0 100% }
+  #cgMode button { flex:1 }
+  #cgGroup { font-size:.85rem; padding-left:8px; padding-right:24px }
+  #cgTriads { gap:5px; margin-bottom:10px }
+  #cgTriads button { flex-direction:column; gap:1px; padding:6px 0; font-size:.86rem }
+  #cgTriads strong { font-size:1rem }
+  #cgTriads small { font-size:.77rem }
+}

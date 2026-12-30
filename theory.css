@@ -1,0 +1,92 @@
+#theory { --teal:#06796e; --row:clamp(31px,3.9vh,42px); scroll-margin-top:120px }
+#theory .heading { flex-direction:row; align-items:center; margin-bottom:16px }
+#labReset { font-size:.9rem; color:var(--muted) }
+#labReset:hover { color:var(--hot) }
+#labTopics { grid-template-columns:repeat(5,minmax(0,1fr)) }
+#theory .studio { padding:21px var(--pad) 0 }
+.lab-header,.lab-caption,#labOptions { display:flex; align-items:center; gap:12px }
+.lab-header,.lab-caption { justify-content:space-between }
+#labQuestion { font-size:clamp(1.15rem,1.62vw,1.44rem); letter-spacing:-.02em }
+#labPrompt,.lab-caption,#labOptions { color:var(--muted); font-size:.91rem }
+#labPrompt { margin-top:3px }
+.lab-listen { display:grid; grid-template-columns:1fr 1fr minmax(158px,20%); gap:12px; margin:18px 0 }
+.lab-listen button { min-height:52px; border-radius:12px; gap:12px }
+.lab-listen [data-side] { border:1px solid #d8dee4; padding:0 16px }
+.lab-listen [data-side] svg { margin-left:auto; width:15px }
+.lab-listen [data-side] b { display:grid; place-items:center; width:28px; height:28px; border-radius:8px; background:#edf0f4; font:700 1rem Arial }
+.lab-listen [aria-pressed=true] { background:var(--peach); border-color:#ff966e; color:#c23a11 }
+.lab-listen [aria-pressed=true] b { background:var(--accent); color:white }
+#labPlay { color:white; background:var(--accent) }
+#labPlay:hover { background:var(--hot) }
+.lab-line { display:grid; grid-template-columns:50px 1fr; gap:10px 4px; align-items:center; font-size:.88rem; color:var(--muted) }
+.lab-curve { position:relative; height:clamp(104px,13vh,144px); background:repeating-linear-gradient(0deg,transparent 0 calc(25% - 1px),#e9edf1 calc(25% - 1px) 25%) center / 100% 80%; overflow:visible }
+.lab-curve svg { position:absolute; width:100%; height:100% }
+.lab-curve button { position:absolute; transform:translate(-50%,-50%); border:2px solid #ff926f; background:white; color:#b13c17; border-radius:50%; min-height:0; width:34px; height:34px; font:700 1rem Arial }
+#theory .lab-curve button:is(.lit,:hover) { color:white; background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 5px #ff552d22 }
+.lab-backing,.lab-progression { display:grid; grid-template-columns:repeat(4,1fr); gap:8px }
+.lab-backing button { background:#e9f7f4; color:var(--teal); font:700 1rem Arial }
+#theory .lab-backing button:is(.lit,:hover) { color:white; background:var(--teal) }
+#labScore[data-layer=backing] .lab-curve:not(:has(.lit)),#labScore[data-layer=lead] .lab-backing:not(:has(.lit)) { opacity:.48 }
+.lab-triad { display:grid; grid-template-columns:1fr .75fr 1fr .75fr 1fr; align-items:center }
+.lab-triad span { text-align:center; color:var(--muted); font-size:.85rem; border-bottom:2px solid #dfe4ea; padding-bottom:6px; margin-bottom:26px }
+:is(.lab-progression,.lab-triad) button { flex-direction:column; border:1px solid var(--line); font-size:.88rem; color:var(--muted); padding:12px 0; gap:3px }
+:is(.lab-progression,.lab-triad) b { font:700 1.85rem/1.3 Arial; color:var(--ink) }
+:is(.lab-progression,.lab-triad) span { white-space:nowrap }
+:is(.lab-progression,.lab-triad) .lit { background:#e9f7f4; border-color:#60bfb1 }
+:is(.lab-progression,.lab-triad) .lit b { color:var(--teal) }
+#labOptions { margin-top:14px; gap:6px; flex-wrap:wrap }
+#labOptions span { margin-right:6px }
+#labOptions button { padding:0 12px; min-width:46px; border:1px solid var(--line); color:var(--ink) }
+#labOptions button[aria-pressed=true] { background:var(--peach); border-color:#ff966e; color:var(--hot) }
+.lab-caption { margin:18px 0 11px; padding-top:13px; border-top:1px solid var(--line) }
+#labCue { color:var(--ink); font-variant-numeric:tabular-nums }
+#labBoard { display:grid; grid-template-columns:54px 1fr }
+#labNeck button { min-height:0; outline-offset:-3px }
+#labNeck span { display:grid; place-items:center; width:calc(var(--row) - 5px); aspect-ratio:1; border-radius:50%; color:var(--ink); background:#fffdf8; font:700 .95rem Arial; box-shadow:0 1px 4px #0005 }
+#labNeck .lit span,#labNeck button:hover span { color:white; background:var(--accent); outline:1.5px solid white; outline-offset:1px }
+#theory .rh-tip { margin:14px 3px 0; align-items:start }
+#theory .rh-tip svg { margin-top:2px }
+#labWarning { color:var(--hot) }
+@media(max-width:930px) {
+  #labLayers button { padding:0 9px }
+  .lab-header { flex-wrap:wrap }
+}
+@media(max-width:650px) {
+  #theory .heading { margin-bottom:9px }
+  #labReset { font-size:.81rem }
+  #theory .studio { padding:14px 12px 0 }
+  #labTopics button { font-size:clamp(.66rem,2.95vw,.84rem); padding-inline:0 }
+  #labQuestion { font-size:1.04rem }
+  #labPrompt,#labOptions,.lab-caption { font-size:.81rem }
+  .lab-header { gap:9px }
+  #labLayers { width:100% }
+  #labLayers button { flex:1; font-size:.82rem }
+  .lab-listen { grid-template-columns:1fr 1fr; margin:12px 0; gap:7px }
+  .lab-listen button { min-height:42px; font-size:.84rem; border-radius:9px; gap:6px }
+  .lab-listen [data-side] { padding:0 8px }
+  .lab-listen [data-side] b { width:21px; height:21px; font-size:.79rem; border-radius:6px }
+  .lab-listen [data-side] svg { width:12px }
+  #labPlay { grid-column:1/-1 }
+  .lab-line { grid-template-columns:30px 1fr; font-size:.75rem; gap:5px 2px }
+  .lab-curve { height:94px }
+  .lab-curve button { width:26px; height:26px; font-size:.79rem; border-width:1.5px }
+  .lab-backing,.lab-progression { gap:5px }
+  .lab-backing button { min-height:32px; font-size:.88rem }
+  .lab-triad span { font-size:.67rem }
+  :is(.lab-progression,.lab-triad) button { font-size:.75rem; padding:8px 0 }
+  :is(.lab-progression,.lab-triad) b { font-size:1.38rem }
+  #labOptions { gap:4px; margin-top:10px }
+  #labOptions span { flex-basis:100% }
+  #labOptions button { flex:1; padding:0; min-width:0; min-height:33px }
+  .lab-caption { margin:12px 0 8px; padding-top:9px }
+  #labBoard { grid-template-columns:37px 1fr }
+  #labNeck span { font-size:.81rem; width:25px }
+}
+@media(max-width:380px) {
+  .lab-listen [data-side] { font-size:.76rem; padding:0 5px; gap:4px }
+  .lab-line { grid-template-columns:27px 1fr }
+  .lab-curve button { width:23px; height:23px }
+  #labTopics button { font-size:.64rem }
+  #labCue { font-size:.74rem }
+  #labNeck span { width:22px }
+}

@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fretboard Lab · 电吉他练习室</title>
+  <meta name="description" content="从基本功和节奏开始，在吉他指板上听音、跟弹和找音，练习音阶、常用和弦与音程。">
+  <link rel="icon" href="pick.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="interval-map.css">
+  <link rel="stylesheet" href="trainer.css">
+  <link rel="stylesheet" href="rhythm.css">
+  <link rel="stylesheet" href="phrase-room.css">
+  <link rel="stylesheet" href="jam.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="changes.css">
+  <link rel="stylesheet" href="riff.css">
+  <link rel="stylesheet" href="theory.css">
+  <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="song.css">
+  <link rel="stylesheet" href="practice.css">
+  <link rel="stylesheet" href="rooms.css">
+  <link rel="stylesheet" href="techniques.css">
+  <link rel="stylesheet" href="live.css">
+  <link rel="stylesheet" href="caged.css">
+  <link rel="stylesheet" href="echo.css">
+  <script type="module" src="app.mjs"></script>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="monitor.css">
+  <link rel="stylesheet" href="course-links.css">
+  <link rel="stylesheet" href="links.css">
+  <link rel="stylesheet" href="amp.css">
+</head>
+<body>
+<header id="mobileHeader">
+  <button id="openMenu" aria-label="打开导航" aria-haspopup="dialog" aria-controls="drawer"><i data-icon="menu"></i></button>
+  <div class="brand"><img src="pick.svg" alt=""><span>Fretboard Lab</span></div>
+  <div id="lvPanel">
+    <button id="guitarConfig" popovertarget="lvSettings">
+      <i data-icon="plug"></i><span id="lvState" role="status">连接吉他</span><i data-icon="down"></i>
+    </button>
+  </div>
+    <div id="masterVolume">
+      <button id="mute" aria-label="静音" title="静音"><i data-icon="sound"></i></button>
+      <input type="range" id="volume" min="0" max="100" value="65" aria-label="音量">
+    </div>
+</header>
+<div id="lvSettings" popover aria-label="吉他输入">
+  <div class="section-head">
+    <label class="switch"><input type="checkbox" role="switch" id="guitarOn"><span></span>吉他输入</label>
+    <button popovertarget="lvSettings" popovertargetaction="hide" aria-label="关闭设置"><i data-icon="close"></i></button>
+  </div>
+  <label>设备<select id="lvDevice"><option value="">系统默认设备</option></select></label>
+  <label>通道<select id="lvChannel"><option value="0">输入 1</option><option value="1">输入 2</option></select></label>
+  <div class="lv-level">电平<meter id="lvMeter" aria-label="输入电平" min="-65" max="0" value="-65" high="-3" optimum="-15"></meter></div>
+  <p id="lvStatus" role="status"></p>
+  <p class="lv-privacy">仅在本机处理，不录音。切到后台会断开。</p>
+</div>
+<dialog id="drawer" aria-label="练习室导航"></dialog>
+<aside id="sidebar" aria-label="工具与导航">
+  <div class="brand"><img src="pick.svg" alt=""><span>Fretboard Lab</span>
+    <button id="closeMenu" aria-label="关闭导航"><i data-icon="close"></i></button>
+  </div>
+  <nav aria-label="练习室">
+    <section aria-label="课程与曲目">
+      <h2>课程与曲目</h2>
+      <button data-page="course" aria-current="page"><i data-icon="lesson"></i><span>零基础跟练</span></button>
+      <button data-page="songs"><i data-icon="score"></i><span>曲目练习</span></button>
+    </section>
+    <section aria-label="专项训练">
+      <h2>专项训练</h2>
+      <button data-page="drills"><i data-icon="metro"></i><span>基本功训练</span></button>
+      <button data-page="rhythm"><i data-icon="music"></i><span>节奏训练</span></button>
+      <button data-page="techniques"><i data-icon="pick"></i><span>技巧库</span></button>
+      <button data-page="phrases"><i data-icon="tab"></i><span>乐句训练</span></button>
+      <button data-page="changes"><i data-icon="changes"></i><span>和弦训练</span></button>
+      <button data-page="riffs"><i data-icon="riff"></i><span>摇滚 Riff</span></button>
+    </section>
+    <section aria-label="自由演奏">
+      <h2>自由演奏</h2>
+      <button data-page="jam"><i data-icon="band"></i><span>伴奏练习</span></button>
+      <button data-page="live"><i data-icon="waves"></i><span>实时指板</span></button>
+    </section>
+    <section aria-label="乐理与指板">
+      <h2>乐理与指板</h2>
+      <button data-page="practice"><i data-icon="neck"></i><span>指板练习</span></button>
+      <button data-page="intervalMap"><i data-icon="distance"></i><span>音程地图</span></button>
+      <button data-page="caged"><i data-icon="layers"></i><span>CAGED 指型</span></button>
+      <button data-page="library"><i data-icon="chord"></i><span>和弦库</span></button>
+      <button data-page="theory"><i data-icon="flask"></i><span>乐理实验室</span></button>
+      <button data-page="ear"><i data-icon="waves"></i><span>听辨实验</span></button>
+    </section>
+    <section aria-label="设备与音色">
+      <h2>设备与音色</h2>
+      <button data-page="tuner"><i data-icon="tuner"></i><span>调音器</span></button>
+      <button data-page="amp"><i data-icon="amp"></i><span>音色实验室</span></button>
+    </section>
+  </nav>
+  <div id="tools">
+    <button id="help"><i data-icon="help"></i><span>使用帮助</span></button>
+    <button id="enterFocus"><i data-icon="expand"></i><span>专注模式</span></button>
+    <button id="fold" aria-controls="sidebar"><i data-icon="panel"></i><span>收起侧栏</span></button>
+  </div>
+</aside>
+<button id="exitFocus"><i data-icon="shrink"></i>退出专注</button>
+<main class="wrap">
+  <button id="tuningBadge" hidden><i data-icon="tuner"></i><span></span></button>
+  <section id="course">
+    <div class="heading"><h1>零基础跟练</h1><span id="lessonCount"></span></div>
+    <div class="lesson-layout">
+      <div class="studio">
+        <div class="lesson-top">
+          <strong id="lessonChapter"></strong>
+          <h2 id="lessonTitle"></h2>
+          <p id="lessonTip"></p>
+        </div>
+        <div class="lesson-read"><strong id="lessonTarget"></strong><span role="status" id="lessonStatus"></span></div>
+        <div id="lessonTab" role="group" aria-label="两小节六线谱，点每一拍试听"></div>
+        <div class="lesson-key">最上方是最细的 1 弦 · 数字是品位，0 为空弦 · 下 / 上表示拨弦方向</div>
+        <div class="lesson-bar">
+          <button class="primary" id="lessonPlay"></button>
+          <button id="lessonVerify"></button>
+          <div class="stepper"><button id="lessonSlower" aria-label="减速"><i data-icon="minus"></i></button><b id="lessonBpm"></b><button id="lessonFaster" aria-label="加速"><i data-icon="plus"></i></button></div>
+        </div>
+        <div class="lesson-finish"><div><b>过关标准</b><p id="lessonGoal"></p></div><button id="lessonFinish"></button></div>
+      </div>
+      <aside class="studio"><h2>课程目录</h2><div id="lessonList"></div><p id="lessonStorage" hidden>浏览器未允许保存进度</p></aside>
+    </div>
+  </section>
+  <section id="amp" hidden>
+    <div class="heading">
+      <h1>音色实验室</h1>
+      <div id="ampPersonal"><button id="ampReset"><i data-icon="restart"></i>恢复默认</button><button id="ampSave">保存当前音色</button><button id="ampFavorite">我的音色</button></div>
+    </div>
+    <div class="studio">
+      <div class="amp-presets"><b>音色预设</b><div id="ampPresets" role="group" aria-label="整套音色预设"></div></div>
+      <div class="amp-play">
+        <div class="amp-level"><button id="ampConnect"><i data-icon="plug"></i><span>连接吉他</span></button>
+          <meter id="ampMeter" aria-label="吉他输入电平" min="-65" max="0" high="-3" optimum="-15" value="-65"></meter><output id="ampDb">—</output>
+        </div>
+        <span id="ampState" role="status"></span>
+        <div class="amp-actions"><button id="ampBypass" aria-pressed="false">原音对照</button><button id="ampPreview"></button><button id="ampMonitor" class="primary"></button></div>
+      </div>
+      <p id="ampSafety">请先戴好有线耳机，调低音量，再开启监听。</p>
+      <div id="ampRig">
+        <div id="ampFace">
+          <div class="amp-panel">
+            <div class="amp-channel"><b>音箱通道</b><div id="ampModes" role="group" aria-label="音箱通道"></div></div>
+            <div id="ampDials"></div>
+            <div class="amp-cab"><b>箱体模拟</b><div id="ampCabs" role="group" aria-label="箱体模拟"></div></div>
+          </div>
+          <div id="ampGrille" aria-hidden="true"><b>Fretboard Lab</b></div>
+        </div>
+        <div class="amp-coach"><i data-icon="bulb"></i><p id="ampHint" role="status"></p></div>
+        <div id="ampPedals"></div>
+      </div>
+      <p class="amp-note">拖动旋钮调节，点金属脚钉开关效果器。真琴监听请戴有线耳机，关闭 Scarlett Solo 的 Direct Monitor。</p>
+    </div>
+  </section>
+  <section id="caged" hidden>
+    <div class="heading">
+      <h1>CAGED 指型</h1>
+      <label class="select"><select id="cgKey" aria-label="选择大调"></select><i data-icon="down"></i></label>
+    </div>
+    <div id="cgForms" role="group" aria-label="选择和弦指型"></div>
+    <div class="studio">
+      <div id="cgLayers" role="group" aria-label="叠加音阶"></div>
+      <div class="cg-actions">
+        <label class="switch"><input id="cgJoin" type="checkbox" checked><span></span>连接下一型</label>
+        <span id="cgLink"></span>
+        <div class="segment" id="cgLabels"><button aria-pressed="true">音名</button><button aria-pressed="false">音级</button></div>
+      </div>
+      <div class="cg-instrument">
+        <div id="cgStrings" aria-label="弦号"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <div id="cgScroll">
+          <div id="cgGrid">
+            <div id="cgBands"></div>
+            <div id="cgBoard" class="wood nut" aria-label="标准调弦指板，最上方为 1 弦"></div>
+            <div id="cgNumbers" class="fret-index"></div>
+          </div>
+        </div>
+      </div>
+      <div id="cgLegend">
+        <span class="cg-root">根音</span><span class="cg-triad">三音、五音</span><span class="cg-pent">五声新增</span><span class="cg-major">七声新增</span><span id="cgCommon">两型共用</span>
+      </div>
+      <div class="cg-player">
+        <div id="cgInfo"><strong></strong><small></small></div>
+        <div class="controls">
+          <button id="cgPrev" aria-label="上一型"><i data-icon="prev"></i></button>
+          <button id="cgPlay" class="primary"><i data-icon="play"></i>试听本层</button>
+          <button id="cgNext" aria-label="下一型"><i data-icon="next"></i></button>
+        </div>
+        <button id="cgTour"><i data-icon="sound"></i>连听五型</button>
+      </div>
+    </div>
+    <div class="rh-tip"><i data-icon="bulb"></i><p id="cgTip"></p></div>
+  </section>
+  <section id="drills" hidden>
+    <div class="heading">
+      <h1>基本功训练</h1>
+      <div class="segment activity" id="hands" role="group" aria-label="训练重点">
+        <button data-hand="left" aria-pressed="true">左手指法</button>
+        <button data-hand="right" aria-pressed="false">右手拨弦</button>
+        <button data-hand="both" aria-pressed="false">双手同步</button>
+      </div>
+    </div>
+    <div id="drillList" role="group" aria-label="选择练习"></div>
+    <div class="studio">
+      <div class="lesson-bar">
+        <label class="select"><select id="drillStrings" aria-label="练习琴弦"></select><i data-icon="down"></i></label>
+        <label class="select"><select id="drillFrets" aria-label="起始品"></select><i data-icon="down"></i></label>
+        <label class="select"><select id="drillLimit" aria-label="每组轮数">
+          <option value="1">练 1 轮</option><option value="4" selected>练 4 轮</option>
+          <option value="8">练 8 轮</option><option value="0">连续练习</option>
+        </select><i data-icon="down"></i></label>
+        <div id="drillMode" class="segment" role="group" aria-label="练习方式">
+          <button aria-pressed="true">跟节拍</button><button aria-pressed="false">等我弹</button>
+        </div>
+        <div class="drill-key"><span>当前音</span><span>下一音</span></div>
+      </div>
+      <div class="drill-guide">
+        <div id="drillDigits" aria-label="左手指法"><span><b>1</b>食指</span><span><b>2</b>中指</span><span><b>3</b>无名指</span><span><b>4</b>小指</span></div>
+        <span id="drillOpen" hidden>左手放松，弹空弦　↓ 下拨　↑ 上拨</span>
+        <span id="drillRound"></span>
+      </div>
+      <div id="drillBoard">
+        <div id="drillTuning"></div>
+        <div>
+          <div id="drillNeck" class="wood" aria-label="基本功指板"></div>
+          <div id="drillNumbers" class="fret-index"></div>
+        </div>
+      </div>
+      <div class="drill-readout">
+        <div id="drillNow"></div>
+        <div id="metre" aria-label="四四拍"></div>
+        <div id="drillFeedback" role="status" hidden><strong></strong><small></small></div>
+        <div id="drillNext"></div>
+      </div>
+      <div class="drill-player">
+        <div class="rhythm">
+          <div class="stepper">
+            <button id="drillSlower" aria-label="减慢 5 BPM"><i data-icon="minus"></i></button>
+            <label><input id="drillBpm" aria-label="训练速度" type="number" min="30" max="180" value="50"> BPM</label>
+            <button id="drillFaster" aria-label="加快 5 BPM"><i data-icon="plus"></i></button>
+          </div>
+          <label class="select"><select id="division" aria-label="每拍音数">
+            <option value="1">每拍 1 音</option><option value="2">每拍 2 音</option><option value="4">每拍 4 音</option>
+          </select><i data-icon="down"></i></label>
+        </div>
+        <div class="controls">
+          <button id="drillPrev" aria-label="上一个音" title="上一个音"><i data-icon="prev"></i></button>
+          <button class="primary circle" id="drillPlay" aria-label="开始训练" title="开始训练（空格）"><i data-icon="play"></i></button>
+          <button id="drillStep" aria-label="下一个音" title="下一个音"><i data-icon="next"></i></button>
+          <button id="drillReset" aria-label="回到开头" title="回到开头"><i data-icon="restart"></i></button>
+        </div>
+        <div class="drill-sounds">
+          <label class="switch"><input id="drillClick" type="checkbox" checked><span></span>节拍声</label>
+          <label class="switch"><input id="drillNotes" type="checkbox" checked><span></span>示范音</label>
+        </div>
+      </div>
+    </div>
+    <p id="drillWarning" role="status" hidden>浏览器的音频暂停了。请点播放重试，若仍然无声，请在新标签页打开训练室。</p>
+    <div class="drill-options">
+      <label class="switch"><input id="countIn" type="checkbox" checked><span></span>预备 4 拍</label>
+      <label class="switch"><input id="ramp" type="checkbox"><span></span>渐进提速</label>
+      <label id="rampGoal" hidden>每两轮加 5 BPM，最高 <select id="cap" aria-label="目标速度"></select></label>
+    </div>
+    <p id="drillTip"></p>
+  </section>
+  <section id="rhythm" hidden>
+    <div class="heading">
+      <h1>节奏训练</h1>
+      <div class="segment activity" id="rhMode" role="group" aria-label="节奏练习方式">
+        <button data-alternate="false" aria-pressed="true">跟着弹</button>
+        <button data-alternate="true" aria-pressed="false">听一遍，弹一遍</button>
+      </div>
+    </div>
+    <div id="rhPatterns" role="group" aria-label="节奏型"></div>
+    <div class="studio">
+      <div class="rh-head">
+        <div class="rh-name"><b>4/4</b><h2 id="rhName"></h2><span id="rhSummary"></span></div>
+        <button id="rhListen" aria-pressed="false"><i data-icon="sound"></i><span>听一小节</span></button>
+        <div class="rh-source">
+          <div class="segment" role="group" aria-label="练习内容">
+            <button data-source="open" aria-pressed="true">空弦</button>
+            <button data-source="pent" aria-pressed="false">A 小调五声</button>
+          </div>
+          <label class="select"><select id="rhString" aria-label="选择空弦"></select><i data-icon="down"></i></label>
+        </div>
+      </div>
+      <div class="rh-coach">
+        <strong id="rhPhase" role="status"></strong>
+        <p id="rhTip"></p>
+      </div>
+      <div id="rhScore" role="group" aria-label="一小节节奏谱" aria-describedby="rhTip"></div>
+      <div class="rh-cue">
+        <div id="rhAction"></div>
+        <div id="rhProgress" role="img" aria-label="四拍进度">
+          <span>1</span><span>2</span><span>3</span><span>4</span>
+        </div>
+        <div id="rhRound"></div>
+      </div>
+      <div class="rh-player">
+        <div class="rh-settings">
+          <label class="select"><select id="rhLimit" aria-label="练习轮数">
+            <option value="1">练 1 轮</option><option value="4" selected>练 4 轮</option>
+            <option value="8">练 8 轮</option><option value="0">连续练习</option>
+          </select><i data-icon="down"></i></label>
+          <div class="stepper">
+            <button id="rhSlower" aria-label="减慢 5 BPM"><i data-icon="minus"></i></button>
+            <label><input id="rhTempo" aria-label="节奏速度" type="number" min="30" max="180" value="60"> BPM</label>
+            <button id="rhFaster" aria-label="加快 5 BPM"><i data-icon="plus"></i></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="rhBack" aria-label="上一格" title="上一格"><i data-icon="prev"></i></button>
+          <button class="primary circle" id="rhPlay" aria-label="开始节奏练习" title="开始节奏练习（空格）"><i data-icon="play"></i></button>
+          <button id="rhForward" aria-label="下一格" title="下一格"><i data-icon="next"></i></button>
+          <button id="rhReset" aria-label="回到开头" title="回到开头"><i data-icon="restart"></i></button>
+        </div>
+        <div class="rh-audio">
+          <label class="switch"><input id="rhClick" type="checkbox" checked><span></span>节拍声</label>
+          <label class="switch"><input id="rhDemo" type="checkbox" checked><span></span>示范音</label>
+        </div>
+      </div>
+    </div>
+    <p id="rhWarning" role="status" hidden>音频已暂停。请点播放重试，若仍然无声，请在新标签页打开训练室。</p>
+    <div class="rh-footer">
+      <label class="switch"><input id="rhCount" type="checkbox" checked><span></span>预备 4 拍</label>
+      <label class="switch" hidden><input id="rhSub" type="checkbox"><span></span><em id="rhSubLabel"></em></label>
+      <span id="rhKey"></span>
+    </div>
+  </section>
+  <section id="techniques" hidden>
+    <div class="heading"><h1>技巧库</h1><div class="segment" id="techGroups" role="group" aria-label="技巧分类"></div></div>
+    <button id="backToSong" hidden><i data-icon="score"></i><span></span></button>
+    <div id="techList" role="group" aria-label="选择技巧"></div>
+    <div class="studio">
+      <div class="tech-intro"><div>
+        <h2 id="techTitle"></h2><p id="techMove"></p>
+      </div><button id="techCompare"><i data-icon="sound"></i>听对比</button></div>
+      <div class="tech-cue"><strong id="techStage"></strong><span id="techAction"></span></div>
+      <div class="tech-board"><div id="techStrings"></div><div><div class="wood" id="techNeck"></div><div class="fret-index" id="techFrets"></div></div></div>
+      <div class="tech-score"><div class="tab-labels" aria-hidden="true"><b>TAB</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="tab-bar" id="techTab"></div></div>
+      <div class="tech-player">
+        <div class="segment" id="techSpeed" role="group" aria-label="每分钟拍数"><button>40</button><button>60</button><button>80</button></div>
+        <button class="primary" id="techPlay"></button>
+        <label class="switch"><input type="checkbox" id="techLoop"><span></span>循环</label>
+      </div>
+    </div>
+    <div class="rh-tip"><i data-icon="bulb"></i><p id="techFix"></p></div>
+    <p id="techInfo"></p>
+    <p id="techWarning" role="status" hidden>声音中断了，请重新播放。</p>
+  </section>
+  <section id="phrases" hidden>
+    <div class="heading">
+      <div class="room-name"><h1>乐句训练</h1><button class="audition" aria-pressed="false"><i data-icon="sound"></i><span>听一遍</span></button></div>
+      <div id="pieceList" class="segment activity" role="group" aria-label="本级乐句"></div>
+    </div>
+    <div id="levels" class="lesson-levels" role="group" aria-label="乐句难度"></div>
+    <div class="rh-tip room-tip"><i data-icon="bulb"></i><p id="phraseTip"></p></div>
+    <div class="studio">
+      <div class="phrase-bar">
+        <div id="phraseCue"></div>
+        <div id="phraseNext"></div>
+        <div id="phraseLoop" class="segment" role="group" aria-label="循环范围">
+          <button data-bars="0">整段循环</button><button data-bars="1">第 1 小节</button><button data-bars="2">第 2 小节</button>
+        </div>
+      </div>
+      <div id="phraseBoard">
+        <div id="phraseStrings" class="lesson-strings"></div>
+        <div><div id="phraseNeck" class="wood" aria-label="乐句指板"></div><div id="phraseNumbers" class="fret-index"></div></div>
+      </div>
+      <div class="phrase-score">
+        <div class="tab-labels" aria-hidden="true"><b>TAB</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <div id="tabWindow"><div id="tablature" aria-label="乐句六线谱"></div></div>
+      </div>
+      <div class="phrase-player">
+        <div class="phrase-tempo">
+          <div class="stepper">
+            <button id="phSlower" aria-label="减慢 5 BPM"><i data-icon="minus"></i></button>
+            <label><input id="phTempo" aria-label="乐句起始速度" type="number" min="30" max="180" value="60"> BPM</label>
+            <button id="phFaster" aria-label="加快 5 BPM"><i data-icon="plus"></i></button>
+          </div>
+          <span id="phRound"></span>
+        </div>
+        <div class="controls">
+          <button id="phBack" title="上一个音" aria-label="上一个音"><i data-icon="prev"></i></button>
+          <button class="primary circle" id="phPlay" title="开始跟弹（空格）" aria-label="开始跟弹"><i data-icon="play"></i></button>
+          <button id="phStep" title="下一个音" aria-label="下一个音"><i data-icon="next"></i></button>
+          <button id="phReset" title="回到开头" aria-label="回到开头"><i data-icon="restart"></i></button>
+        </div>
+        <div class="phrase-audio">
+          <label class="switch"><input id="phClick" type="checkbox" checked><span></span>节拍声</label>
+          <label class="switch"><input id="phDemo" type="checkbox" checked><span></span>示范音</label>
+        </div>
+      </div>
+    </div>
+    <div class="phrase-options">
+      <label class="switch"><input id="phCount" type="checkbox" checked><span></span>预备 4 拍</label>
+      <label class="switch"><input id="phRamp" type="checkbox"><span></span>渐进提速</label>
+      <label id="phLimit" hidden>每两轮加 5 BPM，最高 <select id="phCap" aria-label="乐句目标速度"></select></label>
+      <small id="tabLegend"></small>
+    </div>
+    <p id="phWarning" role="status" hidden>音频时钟暂停了。请重新播放，若仍无声可在新标签页打开。</p>
+  </section>
+  <section id="songs" hidden>
+    <div class="heading">
+      <h1>曲目练习</h1>
+      <div class="song-import">
+        <span id="songSaved">拖入 .gp 文件 · 仅存本机</span>
+        <button id="songShelf" aria-haspopup="dialog"><i data-icon="score"></i>本地曲库</button>
+        <input id="songFile" type="file" accept=".gp" hidden>
+        <button class="primary" id="songImport"><i data-icon="plus"></i>导入 GP 谱</button>
+      </div>
+    </div>
+    <p role="status" id="songStatus"></p>
+    <div class="studio">
+      <div class="song-row">
+        <div class="song-info"><h2 id="songTitle"></h2><p id="songInfo"></p></div>
+        <label id="songTrackBox" class="select" hidden><select id="songTrack" aria-label="吉他音轨"></select><i data-icon="down"></i></label>
+        <div class="song-range">
+          <div class="segment" id="songMode" role="group" aria-label="练习范围">
+            <button>全曲</button><button>单小节</button><button>选段</button>
+          </div>
+          <div id="songBounds" hidden>
+            <label class="select"><select id="songFrom" aria-label="起始小节"></select><i data-icon="down"></i></label>至
+            <label class="select"><select id="songTo" aria-label="结束小节"></select><i data-icon="down"></i></label>
+          </div>
+          <button id="songLoop" aria-pressed="false" aria-label="循环播放" title="循环播放"><i data-icon="loop"></i>循环</button>
+        </div>
+      </div>
+      <div id="songBars" role="group" aria-label="跳转小节"></div>
+      <div class="song-cue"><label class="select"><strong id="songNow"></strong><i data-icon="down"></i><select id="songJump" aria-label="跳到小节"></select></label><span id="songHint"></span><span id="songLearn" hidden></span><span id="songNext"></span></div>
+      <div class="song-board">
+        <div id="songOpen"></div>
+        <div id="songScroll"><div id="songFrets"><div id="songWood" class="wood"></div><div class="fret-index"></div></div></div>
+      </div>
+      <div class="song-views">
+        <div class="song-reading">
+          <div id="songStyle" class="segment" role="group" aria-label="记谱方式">
+            <button>教学谱</button><button>标准谱</button><button>alphaTab <small>实验</small></button>
+          </div>
+          <label class="switch"><input type="checkbox" id="songCountGrid" checked><span></span>数拍</label>
+          <label class="switch"><input type="checkbox" id="songFingering" checked><span></span>指板指法</label>
+          <button id="songSymbols" aria-controls="songKey" aria-expanded="false"><i data-icon="help"></i>读谱图例</button>
+        </div>
+        <div class="segment" id="songView" role="group" aria-label="六线谱视图">
+          <button>连续多行</button><button>全谱阅读</button><button>单节放大</button>
+        </div>
+        <label class="select" id="songViewBox"><select id="songLayout" aria-label="六线谱视图"></select><i data-icon="down"></i></label>
+      </div>
+      <div id="songKey"><span><b>⌒ ( )</b> 延音，不再拨弦</span><button data-teach="H"><b>H</b> 击弦</button><button data-teach="P"><b>P</b> 勾弦</button><span>① 食指　② 中指　③ 无名指　④ 小指</span><span>单杠八分　双杠十六分</span></div>
+      <div id="alphaPanel" hidden>
+        <p id="alphaStatus" role="status"></p>
+        <div id="alphaViewport" aria-label="alphaTab 六线谱" tabindex="0">
+          <div id="alphaPage"><div id="alphaCanvas"></div><div id="alphaTargets"></div></div>
+        </div>
+      </div>
+      <div id="songSheet" tabindex="0" aria-label="连续六线谱"></div>
+      <div class="song-score" hidden><div id="songLabels"><b>TAB</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div id="songTab" class="song-staff"></div></div>
+      <div class="phrase-player">
+        <div id="songSpeed" class="segment" role="group" aria-label="播放速度">
+          <button>25%</button><button>50%</button><button>75%</button><button>100%</button>
+        </div>
+        <div class="controls">
+          <button id="songPrev" aria-label="上一小节"><i data-icon="prev"></i></button>
+          <button class="primary circle" id="songPlay" aria-label="播放"><i data-icon="play"></i></button>
+          <button id="songNextBar" aria-label="下一小节"><i data-icon="next"></i></button>
+        </div>
+        <div class="song-time"><b id="songBpm"></b><span id="songElapsed"></span></div>
+      </div>
+      <div class="song-mixer">
+        <label class="switch"><input type="checkbox" id="songLead" checked><span></span>吉他示范</label>
+        <label class="switch" id="songBackingBox" hidden><input type="checkbox" id="songBacking" checked><span></span>原谱伴奏</label>
+        <label class="switch"><input type="checkbox" id="songClick"><span></span>节拍器</label>
+        <label class="switch"><input type="checkbox" id="songCount"><span></span>预备一小节</label>
+        <span id="songLegend">橙色当前音　青色下一音</span>
+      </div>
+    </div>
+    <div class="rh-tip"><i data-icon="bulb"></i><p id="songTip"></p><span id="alphaCredit"></span></div>
+  </section>
+  <section id="riffs" hidden>
+    <div class="heading">
+      <div class="room-name"><h1>摇滚 Riff</h1><button class="audition" aria-pressed="false"><i data-icon="sound"></i><span>听一遍</span></button></div>
+      <div id="riffPieces" class="segment activity" role="group" aria-label="本级 Riff"></div>
+    </div>
+    <div id="riffLevels" class="lesson-levels" role="group" aria-label="Riff 难度"></div>
+    <div class="rh-tip room-tip"><i data-icon="bulb"></i><p id="riffTip"></p></div>
+    <div class="studio">
+      <div class="riff-head">
+        <div id="riffCue"></div>
+        <div id="riffNext"></div>
+        <div class="segment" id="riffLoop" role="group" aria-label="循环范围">
+          <button>整段循环</button><button>第 1 小节</button><button>第 2 小节</button>
+        </div>
+      </div>
+      <div id="riffBoard">
+        <div id="riffOpen"></div>
+        <div><div id="riffNeck" class="wood nut" aria-label="Riff 指板"></div><div id="riffFrets" class="fret-index"></div></div>
+      </div>
+      <div class="phrase-score">
+        <div class="tab-labels" aria-hidden="true"><b>TAB</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><b>拨弦</b><b>鼓点</b></div>
+        <div id="riffWindow"><div id="riffTab" aria-label="Riff 六线谱"></div></div>
+      </div>
+      <div class="phrase-player">
+        <div class="phrase-tempo">
+          <div class="stepper">
+            <button id="riffSlower" aria-label="减慢 5 BPM"><i data-icon="minus"></i></button>
+            <label><input id="riffTempo" type="number" value="60" min="30" max="160" aria-label="Riff 起始速度"> BPM</label>
+            <button id="riffFaster" aria-label="加快 5 BPM"><i data-icon="plus"></i></button>
+          </div>
+          <span id="riffRound"></span>
+        </div>
+        <div class="controls">
+          <button id="riffBack" title="上一下" aria-label="上一下"><i data-icon="prev"></i></button>
+          <button id="riffPlay" class="primary circle" aria-label="播放 Riff"><i data-icon="play"></i></button>
+          <button id="riffStep" title="下一下" aria-label="下一下"><i data-icon="next"></i></button>
+          <button id="riffReset" title="回到开头" aria-label="回到开头"><i data-icon="restart"></i></button>
+        </div>
+        <div id="riffMode" class="segment" role="group" aria-label="演奏方式">
+          <button>跟弹</button><button>轮流弹</button><button>自己弹</button>
+        </div>
+      </div>
+    </div>
+    <div class="phrase-options">
+      <label class="switch"><input type="checkbox" id="riffCount" checked><span></span>预备 4 拍</label>
+      <label class="switch"><input type="checkbox" id="riffDrums" checked><span></span>鼓组</label>
+      <label class="switch"><input type="checkbox" id="riffDrive" checked><span></span>过载音色</label>
+      <label class="switch"><input type="checkbox" id="riffRamp"><span></span>渐进提速</label>
+      <label id="riffLimit" hidden>每两轮加 5 BPM，最高 <input type="number" id="riffCap" min="65" max="160" value="90" aria-label="Riff 目标速度"> BPM</label>
+      <span id="riffLegend"></span>
+    </div>
+    <p id="riffWarning" role="status" hidden>音频时钟暂停了，请重新播放。</p>
+  </section>
+  <section id="jam" hidden>
+    <div class="heading">
+      <div class="room-name"><h1>伴奏练习</h1></div>
+      <div id="jamStyles" class="segment activity" role="group" aria-label="伴奏风格"></div>
+    </div>
+    <div class="lesson-levels" id="jamLevels" role="group" aria-label="即兴难度"></div>
+    <div class="rh-tip room-tip"><i data-icon="bulb"></i><p id="jamTip"></p></div>
+    <div class="studio">
+      <div class="jam-status">
+        <strong>A 小调 · 4/4</strong><span id="jamBeat"></span>
+        <span id="jamTarget"></span>
+      </div>
+      <div id="jamBars" role="group" aria-label="选择小节"></div>
+      <div id="jamBoard">
+        <div id="jamStrings" class="lesson-strings"></div>
+        <div><div class="wood" id="jamNeck" aria-label="即兴指板"></div><div id="jamFrets" class="fret-index"></div></div>
+      </div>
+      <div class="jam-player">
+        <div class="stepper">
+          <button id="jamSlower" aria-label="减慢 5 BPM"><i data-icon="minus"></i></button>
+          <label><input type="number" min="40" max="160" id="jamTempo" value="70" aria-label="伴奏速度"> BPM</label>
+          <button id="jamFaster" aria-label="加快 5 BPM"><i data-icon="plus"></i></button>
+        </div>
+        <div class="controls">
+          <button id="jamPrev" title="上一小节" aria-label="上一小节"><i data-icon="prev"></i></button>
+          <button id="jamPlay" class="primary circle" aria-label="播放伴奏"><i data-icon="play"></i></button>
+          <button id="jamNext" title="下一小节" aria-label="下一小节"><i data-icon="next"></i></button>
+          <button id="jamReset" title="回到开头" aria-label="回到开头"><i data-icon="restart"></i></button>
+        </div>
+        <div class="jam-options">
+          <label class="switch"><input type="checkbox" id="jamCount" checked><span></span>预备 4 拍</label>
+          <label class="switch"><input type="checkbox" id="jamRepeat"><span></span>单小节循环</label>
+        </div>
+      </div>
+      <div id="jamMix" role="group" aria-label="音轨混音"></div>
+    </div>
+    <p id="jamWarning" role="status" hidden>音频时钟暂停了，请重新播放。</p>
+  </section>
+
+  <section id="tuner" hidden>
+    <div class="heading"><h1>调音器</h1>
+      <div class="tu-options">
+        <select id="tuPreset" aria-label="调弦方案"></select>
+        <button id="tuNew">＋ 自定义</button><button id="tuDelete" hidden>删除</button>
+      </div>
+    </div>
+    <div class="studio">
+      <div class="tu-main">
+        <div class="tu-tools"><div class="segment"><button id="tuLock">手动选弦</button><button id="tuAuto">自动匹配</button></div><span>A4 = 440 Hz</span></div>
+        <div id="tuRead">
+          <div id="tuTarget"></div>
+          <strong id="tuNote"></strong>
+          <div id="tuDelta" role="status"></div>
+          <div class="tu-scale">
+            <div class="tu-ruler"><i id="tuNeedle" hidden></i></div>
+            <div class="tu-labels"><span>−50</span><span>−25</span><span>0</span><span>+25</span><span>+50</span></div>
+          </div>
+          <div id="tuActual"></div>
+        </div>
+        <div id="tuStrings"></div>
+        <button id="tuPlay"><i data-icon="sound"></i><span>试听目标音</span></button>
+      </div>
+    </div>
+    <div class="rh-tip"><i data-icon="bulb"></i><p id="tuTip"></p></div>
+    <p class="lv-private">调弦同步到指板练习、实时指板、音程地图和伴奏练习。课程按标准调弦，曲目按原谱。</p>
+    <dialog id="tuEditor" aria-labelledby="tuTitle">
+      <form id="tuForm">
+        <div class="section-head"><h2 id="tuTitle">自定义调弦</h2><button type="button" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+        <p>从粗弦到细弦，选择每根空弦的目标音。数字表示八度。</p>
+        <div id="tuFields"></div>
+        <input id="tuName" aria-label="方案名称" maxlength="32" placeholder="方案名称（可选）">
+        <button class="primary">保存到本机</button>
+      </form>
+    </dialog>
+  </section>
+  <section id="live" hidden>
+    <div class="heading">
+      <h1>实时指板</h1>
+      <div class="lv-scale"><select id="lvRoot" aria-label="主音"></select><select id="lvScale" aria-label="音阶"></select></div>
+    </div>
+    <div class="studio">
+      <div class="lv-read">
+        <div><strong id="lvName">—</strong><span id="lvHz">等待单音</span></div>
+        <div><b id="lvDegree">标准调弦</b><span id="lvRelation">A4 = 440 Hz</span></div>
+        <div class="lv-graph"><canvas id="lvTrace" width="640" height="120" aria-label="近三秒音高变化"></canvas><small>音高变化 · 3 秒</small></div>
+      </div>
+      <div id="lvScroll"><div id="lvBoard">
+        <div id="lvOpen"></div>
+        <div><div class="wood nut" id="lvNeck"></div><div id="lvNumbers" class="fret-index"></div></div>
+      </div></div>
+      <div class="lv-footer"><b>同音位置</b><div id="lvSpots"></div></div>
+    </div>
+    <div class="rh-tip"><i data-icon="bulb"></i><p>先弹最粗的 6 弦空弦，看看是否显示 E2。橙色标出同一音高的所有可能位置，白色是音阶内的音。</p></div>
+    <p class="lv-private">仅在本机处理，不保存、不上传。切换页面保持连接和监听状态，切到后台自动断开。</p>
+  </section>
+  <section id="practice" hidden>
+    <div class="heading">
+      <h1><button id="picker" aria-haspopup="dialog"><span id="title"></span><i data-icon="down"></i></button></h1>
+      <button id="jamScale"><i data-icon="band"></i><span>用这个调即兴</span></button>
+      <div class="segment activity" role="group" aria-label="选择练习">
+        <button data-activity="play" aria-label="自由跟弹" aria-pressed="true"><i data-icon="pick"></i><span><span class="wide-copy">自由</span>跟弹</span></button>
+        <button data-activity="find" aria-label="找音挑战" aria-pressed="false"><i data-icon="target"></i><span>找音<span class="wide-copy">挑战</span></span></button>
+      </div>
+    </div>
+    <div id="quick" role="group" aria-label="按学习阶段切换常练音阶">
+      <div class="shortcuts"><span>入门</span>
+        <button data-key="A" data-mode="minorPent">A 小调五声</button>
+        <button data-key="A" data-mode="minor">A 自然小调</button>
+        <button data-key="C" data-mode="major">C 大调</button>
+      </div>
+      <div class="shortcuts"><span>基础</span>
+        <button data-key="E" data-mode="minor">E 自然小调</button>
+        <button data-key="G" data-mode="major">G 大调</button>
+        <button data-key="D" data-mode="major">D 大调</button>
+      </div>
+    </div>
+    <div class="studio">
+      <div class="toolbar">
+        <div class="segment" id="views" role="group" aria-label="指板视图">
+          <button data-view="boxes">2NPS 指型</button>
+          <button data-view="position">自选把位</button>
+          <button data-view="full">1–12 品</button>
+        </div>
+        <label class="select" id="position"><select id="range" aria-label="指板范围"></select><i data-icon="down"></i></label>
+        <label class="switch"><input type="checkbox" id="outside"><span></span>显示调外音</label>
+        <div class="segment" id="labels" role="group" aria-label="指板标记">
+          <button data-label="name" aria-pressed="true">音名</button>
+          <button data-label="syllable" aria-pressed="false">唱名</button>
+          <button data-label="degree" aria-pressed="false">音级</button>
+        </div>
+        <span class="divider"></span>
+        <button id="focus" aria-pressed="false" aria-label="切换专注模式" title="专注模式"><i data-icon="expand"></i></button>
+      </div>
+      <div id="patterns">
+        <div id="boxes" role="group" aria-label="选择指型"></div>
+        <div class="connect">
+          <label class="switch"><input type="checkbox" id="join"><span></span>连接下一型</label>
+          <div id="keyline"></div>
+          <button id="bridge" title="从低到高试听当前弦"><i data-icon="sound"></i><span></span><span class="row-frets"></span></button>
+        </div>
+        <p id="octaveCue" hidden></p>
+      </div>
+      <div id="noteGuide">
+        <div id="legend"><span id="rootKey"></span><span>当前音</span><span>下一音</span></div>
+        <strong id="heardNote" hidden></strong>
+        <span id="routeCue"></span>
+      </div>
+      <div id="question" hidden>
+        <strong></strong><select id="answerType" aria-label="找音范围" hidden><option>任意八度</option><option>指定八度</option></select><span id="progress"></span>
+      </div>
+      <div id="scrollTip" hidden>左右滑动指板，查看其他品位</div>
+      <div class="instrument">
+        <div class="strings" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <div id="tuning" aria-label="空弦音"></div>
+        <div id="scroll">
+          <div id="neck" class="wood" aria-label="标准调弦，最上方为一弦"></div>
+          <div id="numbers" class="fret-index" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="transport" id="transport">
+        <div class="inspector"><b id="note"></b><div><strong id="coords"></strong><div id="detail"><span id="noteInfo"></span><span id="noteHz"></span></div></div></div>
+        <div class="controls">
+          <button id="prev" aria-label="上一个音" title="上一个音"><i data-icon="prev"></i></button>
+          <button id="play" class="primary circle" aria-label="开始跟弹" title="开始跟弹（空格）"><i data-icon="play"></i></button>
+          <button id="next" aria-label="下一个音" title="下一个音"><i data-icon="next"></i></button>
+        </div>
+        <div class="tempo">
+          <button id="loop" aria-label="循环播放" title="循环播放" aria-pressed="false"><i data-icon="loop"></i></button>
+          <label class="select path"><select id="direction" aria-label="跟弹顺序"><option value="both">往返</option><option value="up">上行</option><option value="down">下行</option></select><i data-icon="down"></i></label>
+          <div class="stepper">
+            <button id="slower" aria-label="减慢 5 BPM"><i data-icon="minus"></i></button>
+            <label><input id="bpm" type="number" min="30" max="200" value="60" aria-label="每分钟拍数"> BPM</label>
+            <button id="faster" aria-label="加快 5 BPM"><i data-icon="plus"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="quiz-bar" hidden>
+        <span role="status" id="feedback"></span>
+        <button id="retry" hidden>复练错题</button>
+        <button id="listen"><i data-icon="sound"></i>听目标音</button>
+        <button id="hint"><i data-icon="bulb"></i>提示</button>
+        <button id="advance" class="primary">下一题</button>
+      </div>
+    </div>
+    <section id="reference">
+      <div class="section-head"><h2>音阶对照</h2><span class="tone-tip">点音名试听 · 固定唱名法</span></div>
+      <div id="tones"></div>
+    </section>
+  </section>
+  <section id="intervalMap" hidden>
+    <div class="heading">
+      <h1>音程地图</h1>
+      <div class="segment" role="group" aria-label="地图范围">
+        <button data-frets="12" aria-pressed="true">1–12 品</button>
+        <button data-frets="24" aria-pressed="false">1–24 品</button>
+      </div>
+    </div>
+    <div class="studio">
+      <div class="map-intro"><span id="mapTask" role="status"></span><button id="mapReset">回到起点</button></div>
+      <div class="map-tools">
+        <div id="distances" role="group" aria-label="音程"></div>
+        <label class="switch"><input type="checkbox" id="mapNames" checked><span></span>全部音名</label>
+      </div>
+      <div id="moreDistances" role="group" aria-label="其他音程" hidden></div>
+      <div class="map-caption">
+        <div id="mapLegend"></div>
+        <button class="audition" id="mapTry" aria-pressed="false"><i data-icon="plug"></i><span>真琴跟弹</span></button>
+      </div>
+      <div id="mapScroll">
+        <div id="mapStage">
+          <div class="strings" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+          <div id="mapOpen" aria-label="空弦"></div>
+          <div id="mapFrets">
+            <div id="mapNeck" class="wood nut" aria-label="音程指板"></div>
+            <div id="mapNumbers" class="fret-index" aria-hidden="true"></div>
+          </div>
+          <svg id="routes" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <label id="mapPan" hidden>空弦<input type="range" min="0" id="mapOffset" aria-label="左右移动指板"><span></span></label>
+      <div class="map-inspector">
+        <div id="pairInfo" aria-live="polite"></div>
+        <div class="map-audio">
+          <button id="sequential" class="primary"><i data-icon="play"></i>先后听</button>
+          <button id="simultaneous"><i data-icon="waves"></i>同时听</button>
+        </div>
+      </div>
+    </div>
+    <div class="section-head map-locations">
+      <h2 id="matches"></h2>
+      <button id="promote">将选中音设为基准</button>
+    </div>
+    <div id="landings"></div>
+    <p id="mapTip"></p>
+  </section>
+  <section id="changes" hidden>
+    <div class="heading">
+      <div class="room-name"><h1>和弦训练</h1><button class="audition" aria-pressed="false"><i data-icon="sound"></i><span>听一遍</span></button></div>
+      <div id="changePattern" class="segment activity" role="group" aria-label="扫弦节奏">
+        <button>每小节一下</button><button>每拍一下</button><button>闷音节奏</button>
+      </div>
+    </div>
+    <div class="lesson-levels" id="changeLevels" role="group" aria-label="和弦课程"></div>
+    <div class="rh-tip room-tip"><i data-icon="bulb"></i><p id="changeTip"></p></div>
+    <div class="studio">
+      <div id="changeSequence" role="group" aria-label="和弦顺序"></div>
+      <div class="chord-pair">
+        <div class="grip">
+          <button id="currentGrip"><span>当前</span><b></b><i data-icon="sound"></i></button>
+          <div id="currentChart"></div>
+        </div>
+        <div class="change-guide">
+          <h2>换和弦时</h2>
+          <div id="fingerMoves"></div>
+          <div class="change-symbols">○ 空弦　 × 不弹</div>
+        </div>
+        <div class="grip">
+          <button id="nextGrip"><span>下一个</span><b></b><i data-icon="sound"></i></button>
+          <div id="nextChart"></div>
+        </div>
+      </div>
+      <div class="change-time">
+        <div id="changeCue"></div>
+        <div id="changeBeats" aria-label="四拍节奏"></div>
+      </div>
+      <div class="change-player">
+        <div class="change-speed">
+          <div class="stepper">
+            <button id="changeSlower" aria-label="减慢 5 BPM"><i data-icon="minus"></i></button>
+            <label><input id="changeTempo" aria-label="和弦起始速度" type="number" value="60" min="30" max="150"> BPM</label>
+            <button id="changeFaster" aria-label="加快 5 BPM"><i data-icon="plus"></i></button>
+          </div>
+          <span id="changeRound"></span>
+        </div>
+        <div class="controls">
+          <button id="changeBack" aria-label="上一个和弦" title="上一个和弦"><i data-icon="prev"></i></button>
+          <button id="changePlay" class="primary circle" aria-label="开始和弦训练"><i data-icon="play"></i></button>
+          <button id="changeStep" aria-label="下一个和弦" title="下一个和弦"><i data-icon="next"></i></button>
+          <button id="changeReset" aria-label="回到开头" title="回到开头"><i data-icon="restart"></i></button>
+        </div>
+        <div class="change-audio">
+          <label class="switch"><input type="checkbox" id="changeClick" checked><span></span>节拍声</label>
+          <label class="switch"><input type="checkbox" id="changeDemo" checked><span></span>示范音</label>
+        </div>
+      </div>
+    </div>
+    <div class="change-options">
+      <label class="switch"><input type="checkbox" id="changeCount" checked><span></span>预备 4 拍</label>
+      <label class="switch"><input type="checkbox" id="changeRamp"><span></span>渐进提速</label>
+      <label id="changeCap" hidden>每两轮加 5 BPM，最高 <input type="number" id="changeMax" min="60" max="150" value="90" aria-label="和弦目标速度"> BPM</label>
+      <span>↓ 下扫　 ↑ 上扫　 — 延音　 PM 掌根闷音下扫</span>
+    </div>
+    <p id="changeWarning" role="status" hidden>音频时钟暂停了，请重新播放。</p>
+  </section>
+  <section id="library" hidden>
+    <div class="heading"><h1>和弦库</h1></div>
+    <div id="chordList"></div>
+    <div class="studio chord-view">
+      <div id="diagram"></div>
+      <div class="chord-copy">
+        <h2 id="chordTitle"></h2>
+        <p id="chordNotes"></p>
+        <div class="actions"><button id="strum" class="primary"><i data-icon="pick"></i>扫弦</button><button id="arp"><i data-icon="waves"></i>逐弦试听</button></div>
+        <p class="string-help">从粗弦到细弦，点任一行听单音</p>
+        <div id="instructions"></div>
+      </div>
+    </div>
+  </section>
+  <section id="theory" hidden>
+    <div class="heading">
+      <h1>乐理实验室</h1>
+      <div class="segment" id="labMode" role="group" aria-label="实验方式">
+        <button aria-pressed="true">自由探索</button><button aria-pressed="false">对比聆听</button>
+      </div>
+      <button id="labReset"><i data-icon="restart"></i>重置本实验</button>
+    </div>
+    <div id="explore">
+      <div id="exTopics" class="lesson-levels" role="group" aria-label="自由探索">
+        <button>和弦构造器</button><button>五声音阶</button><button>调式色彩</button><button>五度圈</button>
+      </div>
+      <div class="studio">
+        <div id="exTop"><h2 id="exQuestion"></h2><div id="exChoices"></div></div>
+        <p id="exPrompt"></p>
+        <div id="exBody">
+          <div id="exWheel" hidden></div>
+          <div id="exDetails">
+            <div id="exResult" aria-live="polite"></div>
+            <div id="exNotes"></div>
+            <div id="exControls"><button class="primary" id="exPlay"></button><button id="exAlt"></button></div>
+            <p id="exStatus" role="status"></p>
+          </div>
+        </div>
+        <div id="exBoard">
+          <div id="exStrings"></div>
+          <div><div id="exNeck" class="wood"></div><div id="exFrets" class="fret-index"></div></div>
+        </div>
+      </div>
+      <div class="rh-tip"><i data-icon="bulb"></i><p id="exTip"></p></div>
+    </div>
+    <div id="listenLab" hidden>
+    <div id="labTopics" class="lesson-levels" role="group" aria-label="选择实验"></div>
+    <div class="studio">
+      <div class="lab-header">
+        <div><h2 id="labQuestion"></h2><p id="labPrompt"></p></div>
+        <div id="labLayers" class="segment" role="group" aria-label="声部">
+          <button data-layer="mix">合奏</button>
+          <button data-layer="lead">只听旋律</button>
+          <button data-layer="backing">只听伴奏</button>
+        </div>
+      </div>
+      <div class="lab-listen">
+        <button data-side="0"><b>A</b><span></span><i data-icon="play"></i></button>
+        <button data-side="1"><b>B</b><span></span><i data-icon="play"></i></button>
+        <button id="labPlay"><i data-icon="band"></i>连听两版</button>
+      </div>
+      <div class="lab-progress" id="labProgress" role="status"></div>
+      <div id="labScore"></div>
+      <div id="labOptions" role="group"></div>
+      <div class="lab-caption"><span id="labInstrument"></span><strong id="labCue"></strong></div>
+      <div id="labBoard">
+        <div class="lesson-strings"></div>
+        <div><div id="labNeck" class="wood" aria-label="试听指板"></div><div class="fret-index"></div></div>
+      </div>
+    </div>
+    <div class="rh-tip"><i data-icon="bulb"></i><p id="labInsight"></p></div>
+    </div>
+    <p id="labWarning" role="status" hidden>播放中断了，请重新播放。</p>
+  </section>
+  <section id="ear" hidden>
+    <div class="heading"><h1>听辨实验</h1>
+      <div class="segment" id="earMode"><button aria-pressed="true">听音模仿</button><button aria-pressed="false">大小三和弦</button></div>
+    </div>
+    <div id="echoRoom" class="studio">
+      <div class="section-head"><h2>听一遍，弹回来</h2>
+        <div class="segment" id="echoLength" role="group" aria-label="模仿长度"><button aria-pressed="true">1 音</button><button aria-pressed="false">2 音</button><button aria-pressed="false">3 音</button></div>
+      </div>
+      <p>用 A 小调五声音阶练耳。听完后点选下方音符，或连接吉他弹出相同的音高。</p>
+      <div id="echoSlots" aria-label="回答进度"></div>
+      <div id="echoMessage" role="status"></div>
+      <div class="actions">
+        <button id="echoStart" class="primary"><i data-icon="play"></i><span>出题</span></button>
+        <button id="echoReplay"><i data-icon="sound"></i>重听</button>
+        <button id="echoHint"><i data-icon="bulb"></i>提示</button>
+      </div>
+      <div class="echo-labels"><span>标准调弦 · 5–8 品</span><span id="echoSource"></span></div>
+      <div id="echoChoices"></div>
+    </div>
+    <div class="studio listening" id="earChords" hidden>
+      <h2>只动一个半音</h2>
+      <p>先听中间的音降低半音，再点两张卡片，听整个和弦的变化。</p>
+      <label class="select">根音 <select id="earKey" aria-label="听辨根音"></select><i data-icon="down"></i></label>
+      <div id="pairs"></div>
+      <div class="actions"><button id="thirds">只听三音</button><button class="primary" id="blind"><i data-icon="sound"></i>开始盲听</button><button id="replay" hidden>重听</button><button id="leave" hidden>结束盲听</button></div>
+      <p role="status" id="earResult"></p>
+    </div>
+  </section>
+  <p id="audioError" role="status"></p>
+</main>
+<dialog id="settings" aria-labelledby="settingsHeading">
+  <div class="section-head"><h2 id="settingsHeading">选择音阶</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div class="tonic-heading">
+    <h3 id="keyHeading">主音</h3>
+    <span id="tonicPosition" aria-live="polite"></span>
+  </div>
+  <div id="key" role="radiogroup" aria-labelledby="keyHeading"></div>
+  <div id="modeList"></div>
+</dialog>
+<dialog id="lessonGuide" aria-labelledby="lessonHelp">
+  <div class="section-head"><h2 id="lessonHelp">怎么跟练</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>先用标准调弦 E A D G B E。按「开始跟练」，听两小节示范，数四拍，再跟着弹三轮。点谱子能单独试听每一拍。</p>
+  <p>「真琴验音」是可选的。按原谱弹，休止拍自动跳过，同音先止音再拨。它只核对音高和八度，不评判节奏、指法和自由改编。</p>
+  <p>觉得弹顺了就点「练好了，下一课」。随时可以从目录跳到感兴趣的课，当前课和完成记录保存在本机浏览器。从课程进入专项练习后，按页面提示练，完成后可直接继续下一课。</p>
+</dialog>
+<dialog id="ampGuide" aria-labelledby="ampHelp">
+  <div class="section-head"><h2 id="ampHelp">听见你的琴</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>监听会在站内切页时保持。点耳机按钮可立即关闭，换设备、换通道、切到后台时自动关闭。保存的音色不会自动开启监听。</p>
+  <p>没接琴也能点「循环试听」。先选 Clean 清音，再试 Overdrive 过载和 Distortion 失真。轻拨和重拨同一个音，听音头和尾音的区别。</p>
+  <p>用真琴时，插好有线耳机，把系统输出选到耳机所在的声卡。连接吉他，选择乐器输入通道，确认输入电平随拨弦变化。关掉声卡直通监听，再点耳机按钮开启监听。</p>
+  <p>预设会载入整套参数，切通道只改放大方式。拖动旋钮，也可以聚焦后按方向键。增益控制进入放大器的信号，Master 决定最终音量。低、中、高频旋钮居中时不增不减。</p>
+  <p>信号先过噪声门，再经过音箱、三段均衡与箱体，最后混入延迟和混响。箱体用滤波模拟扬声器的频率响应。选「直出」只去掉箱体，点「原音对照」则绕过整套处理，保留音量保护。</p>
+  <p>点金属脚钉开关踏板，灯亮时生效。试听会循环播放同一组轻拨、重拨和双音。想听噪声门的区别，可以在试听时打开「模拟底噪」。真琴输入不会添加噪声。</p>
+  <p>声音慢半拍时检查是否在用蓝牙。浏览器监听会有延迟，想听无效果的直达声可以关闭网页监听，使用声卡直通。</p>
+</dialog>
+<dialog id="cgGuide" aria-labelledby="cgHelp">
+  <div class="section-head"><h2 id="cgHelp">怎样看 CAGED</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>在「三和弦转位」中选三根相邻的弦。先听原位，再点「连听三种」。每次把最低音移高八度，另外两个音的音高保持不变。斜线后面是最低音，例如 C/E 是以 E 为最低音的 C 大三和弦。白圈标出本组最低音。</p>
+  <p>选 C 大调，先听五型。C、A、G、E、D 代表五种开放和弦的手型。把它们平移到合适的品位，弹出的都是 C 大三和弦，组成音为 C、E、G。</p>
+  <p>橙线描出当前手型，青线描出下一型。灰色音点是其他区域的参考音。白色外圈标出两型在同一根弦、同一品的共同位置。走过五型后，第一型在高 12 品处重复。换调时，从低把位能完整按出的第一型开始。</p>
+  <p>和弦层只显示实际按法。切到五声或七声，会展开附近的同名和弦音和新增音。试听音阶时，从当前型最低的根音走到高八度。点任意音可单独听。</p>
+  <p>0 是空弦，× 表示不弹。完整的 G 型和 C 型跨度较大，先观察和试听就好。左右键换型，空格播放或停止。</p>
+</dialog>
+<dialog id="theoryGuide" aria-labelledby="theoryHelp">
+  <div class="section-head"><h2 id="theoryHelp">怎么玩乐理实验室</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>「自由探索」里，和弦构造器每根弦可选一个位置，左边的音名代表空弦，再点一次取消。其余实验的指板可点音试听。切换到「对比聆听」可打开原来的五个实验。</p>
+  <p>先点「连听两版」，听完 A 再听 B。也可以单独点一版反复听。先试着说说你听到了什么变化，再看指板下的提示。</p>
+  <p>旋律图从左往右读，圆点越高，声音越高。下方每个和弦配两个音。点圆点、和弦或指板上的音，都能单独试听。</p>
+  <p>在「同曲换伴奏」里，试试把旋律和伴奏分开听。在「和弦进行」里，点一格再选新和弦，改动只保留在 B 版。指板显示和弦的三个高音，播放时还有低音打底。</p>
+  <p><kbd>空格</kbd> 连听或停止　<kbd>←</kbd> <kbd>→</kbd> 逐个试听</p>
+</dialog>
+<dialog id="songCollection" aria-labelledby="songLibraryTitle">
+  <div class="section-head"><h2 id="songLibraryTitle">本地曲库</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>点曲名接着练。谱子和进度只保存在此浏览器，清除站点数据会移除曲库，请保留原文件。</p>
+  <div id="songEntries"></div>
+  <button id="songAdd" class="primary"><i data-icon="plus"></i>导入 GP 谱</button>
+</dialog>
+<dialog id="songGuide" aria-labelledby="songHelp">
+  <div class="section-head"><h2 id="songHelp">怎么练一首曲子</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>导入 Guitar Pro 7 / 8 的 .gp 六弦吉他谱，或直接拖到曲目练习页。曲库保存在当前浏览器，刷新后会回到上次的小节。多轨谱可以切换吉他音轨。</p>
+  <p>连续多行同时显示指板和前后小节。全谱阅读收起指板，方便通读整首曲子。单节放大适合看清密集的指法。点小节号可以跳转，点谱上的数字可以试听。</p>
+  <p>切换「标准谱」和「alphaTab 实验」可对照同一位置的两种排版。alphaTab 独立读取本机原谱，沿用练习室的播放、指板与循环。青绿色 H、P 是自研谱的辅助标识，alphaTab 按自己的规则显示连奏。</p>
+  <p>实验视图使用 <a href="vendor/alphatab/NOTICE.txt" target="_blank" rel="noopener">alphaTab 1.9.0 与 Bravura 字体</a>。</p>
+  <p>先点小节号，选「单小节」和 50% 速度。熟悉后用「选段」指定首尾两小节。打开预备拍，听完一小节节拍器再跟弹。</p>
+  <p>选段时，上一小节和下一小节只在段内移动。直接跳到段外会退出选段，恢复全曲并关闭循环。用左右方向键可以逐音试听。</p>
+  <p>六线谱最上方是 1 弦。数字为相对品位，0 表示空弦。夹了变调夹时，木指板下方仍标实际品位。竖排音同时弹，弧线接括号音表示延音，保持住，不再拨弦。换行时，行尾的弧线会接到下一行开头。◇ 表示泛音，带箭头的波浪线表示琶音，从箭尾向箭头逐根弹。</p>
+  <p>H（击弦）先拨前一个音，再用左手敲到较高品。P（勾弦）先按好较低品或准备好空弦，再用高品手指轻勾离弦。这两种连奏的后一个音通常不用右手再拨。</p>
+  <p>点当前音旁的技巧名，或图例里的击弦、勾弦，可以去技巧库看示范，再回到原小节。</p>
+  <p>教学谱上方按「1 和 2 和」或「1 e 和 a」数拍，&amp; 读作「和」。下方单杠为八分，双杠为十六分，括线上的 3 表示三连音。附点延长原时值的一半。多声部合并时，节奏行显示该列最短的起音时值。</p>
+  <p>圆圈数字是左手指法，① 食指、② 中指、③ 无名指、④ 小指，T 是拇指。右手 p、i、m、a 对应拇、食、中、无名指。同一列的多个指号按原谱顺序显示。指板只显示能对应到具体音的指法，其他位置保留音名。标准谱收起辅助数拍和指法。</p>
+  <p>点谱上的一列可以定位试听。按空格播放或暂停，左右方向键逐列试听。关闭吉他示范可以跟伴奏独奏，原谱中的静音段也会保留。</p>
+  <p>↑ 上拨，↓ 下拨，× 哑音，P.M. 掌根闷音，l.r. 让音延续，∿ 揉弦，T 出现在奏法行时表示点弦，B 推弦，sl. 滑音。推弦、滑音和点弦提供读谱提示。</p>
+  <p>支持常规节拍、三连音、延音和多声部。示范使用合成拨弦，特殊奏法以提示为主。旧版 .gp3–.gp5 和 .gpx 请先另存为 .gp。</p>
+</dialog>
+<dialog id="earGuide" aria-labelledby="earHelp">
+  <div class="section-head"><h2 id="earHelp">怎么玩听辨实验</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>听音模仿从一个音开始。先点六张音符卡试听，再点「出题」。听完，按顺序弹出相同八度的音，或点卡片作答。弹错时可以重听，点提示只揭晓当前音。用耳机能减少外放干扰。</p>
+  <p>大小三和弦里，先选 C，点「只听三音」，依次听 E 和 E♭。接着听两个完整和弦，两端的音保持不变。</p>
+  <p>开始盲听后可以重听，点卡片作答。答完再点卡片就能对比。</p>
+</dialog>
+<dialog id="libraryGuide" aria-labelledby="libraryHelp">
+  <div class="section-head"><h2 id="libraryHelp">怎么看和弦图</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>从左到右是最粗的 6 弦到最细的 1 弦。圆里的 1、2、3、4 依次表示食指、中指、无名指和小指。○ 弹空弦，× 跳过。</p>
+  <p>先按 Em，点「逐弦试听」，跟着从粗到细弹。哪根弦发闷，就点那一行单独对照。最后扫一次，听六根弦能否一起响。</p>
+</dialog>
+<dialog id="riffGuide" aria-labelledby="riffHelp">
+  <div class="section-head"><h2 id="riffHelp">怎么练摇滚 Riff</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>Riff 是一小段有辨识度、反复出现的乐句。这里每段有两小节。先听一遍，再模仿节奏，最后试着自己接上下一轮。</p>
+  <p>六线谱最下面是最粗的 6 弦，数字是品号，0 表示空弦。并排看指板和谱，橙色是当前音，青色提示接下来要用的新位置。竖着叠在一起的数字要同时扫响。</p>
+  <p>每格半拍，拍数下的长条表示一次拨弦持续多久。&amp; 读作「和」。↓ 下拨，↑ 上拨，短横让前一个音继续响，「休」要止音。PM 是掌根闷音下拨，手掌侧面轻贴琴桥附近的弦。鼓点行的深色圆点表示底鼓，青色横条表示军鼓，小点表示踩镲。</p>
+  <p>点谱或指板可以拆开试听。选单小节反复练，熟悉后再连起来。「跟弹」一直有示范，「轮流弹」一轮示范、一轮你弹，「自己弹」关闭吉他示范。鼓组和过载音色可以分别开关。渐进提速每两轮加 5 BPM。</p>
+  <p>「听一遍」会示范所选范围，结束后回到原位。暂停后从当前小节第一拍继续。预备拍可单独关闭。</p>
+  <p><kbd>空格</kbd> 播放或暂停　<kbd>←</kbd> <kbd>→</kbd> 逐次拨弦</p>
+</dialog>
+<dialog id="changeGuide" aria-labelledby="changeHelp">
+  <div class="section-head"><h2 id="changeHelp">怎么练换和弦</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>每张图从左到右是 6 弦到 1 弦。○ 弹空弦，× 跳过这根弦。圆内的 1、2、3、4 依次是食指、中指、无名指、小指，左侧数字是品号。</p>
+  <p>绿色手指留在原处，橙色手指需要移动、按下或抬起。点和弦名试听，点顶部的和弦序列可从指定位置开始。</p>
+  <p>每个和弦占 4 拍，每格半拍。先选「每小节一下」，第 1 拍从粗弦向细弦扫，让声音延续，利用第 4 拍准备换和弦。PM 表示用右手掌侧贴近琴桥闷音下扫。</p>
+  <p>练完整个序列算一轮。渐进提速每两轮加 5 BPM，直到目标速度。练习不录音、不评分。</p>
+  <p>「听一遍」会示范所选范围，结束后回到原位。暂停后从当前小节第一拍继续。预备拍可单独关闭。</p>
+  <p><kbd>空格</kbd> 播放或暂停　<kbd>←</kbd> <kbd>→</kbd> 切换和弦</p>
+</dialog>
+<dialog id="jamGuide" aria-labelledby="jamHelp">
+  <div class="section-head"><h2 id="jamHelp">怎么跟着伴奏弹</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>连接吉他后，青色标出当前音的可能位置。提示会跟着和弦变化，下一小节给出一个可选落点。建议戴耳机，避免伴奏串进输入。</p>
+  <p>先选「单音节奏」，数完四拍，跟着鼓弹亮起的音。默认 A 小调用 1 弦 5 品。每个和弦格代表一小节，格子里的四段对应四拍。小写 m 表示小和弦，例如 Am 是 A 小和弦。</p>
+  <p>橙色是建议落音，白色是其他可用音，暗色是以后会用到的音。点亮着的音可以试听，伴奏会继续。第 5 级的橙色音会随和弦变化。</p>
+  <p>点和弦格跳到对应小节，打开「单小节循环」就能一直练这一节。点乐器名开关音轨，拖滑块调整音量。想听清贝斯，可以暂时关掉鼓组和键盘。</p>
+  <p>四种风格用合成乐器伴奏。布鲁斯采用摇摆节奏，试着把同一拍里的两个音弹成长、短。自由弹奏无需麦克风，也不评分。</p>
+  <p><kbd>空格</kbd> 播放或暂停　<kbd>←</kbd> <kbd>→</kbd> 上一小节或下一小节</p>
+</dialog>
+<dialog id="techGuide" aria-labelledby="techHelp">
+  <div class="section-head"><h2 id="techHelp">怎么试一个技巧</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>先读动作，点「听对比」。先听普通拨弦，再听技巧版，每版四拍。合成音主要演示音高、时值和力度，左右手动作看文字与箭头。</p>
+  <p>指板圆点是品号，最上面是 1 弦。六线谱每列一拍，点任意一列单听，0 表示空弦。泛音的触点看动作说明。</p>
+  <p>选速度后点「跟练」，数四拍再弹。打开循环可以反复试。空格播放或停止，方向键逐拍试听。</p>
+</dialog>
+<dialog id="phraseGuide" aria-labelledby="phHelp">
+  <div class="section-head"><h2 id="phHelp">怎么看六线谱</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>「等我弹」只核对单音音高，跳过休止和延音。连弹同音先止音再拨，推弦只认推到的目标音，不判断动作和节奏。</p>
+  <p>六条横线对应六根弦，最上面是最细的 1 弦。线上数字代表品号。例如最上面一行的 5，要按 1 弦 5 品。橙色是当前音，青色提示下一音。</p>
+  <p>从左往右读，每小节 4 拍，每格半拍。拍数下的长条表示一次拨弦持续多久。&amp; 读作「和」，横线上的短横代表延音，休代表止音。↓ 下拨，↑ 上拨。手指 1 至 4 依次是食指、中指、无名指和小指。</p>
+  <p>H 击弦、P 勾弦、/ 滑音都由左手发出第二个音。B 表示向上推一个全音，~ 表示揉弦。合成音示范音高变化，实际音色会随手法而变。</p>
+  <p>点谱上的数字或指板的音可以试听，左右键逐音练。窄屏可左右滑动看另一小节。选择循环范围后按播放，渐进提速每两轮加 5 BPM，不检测弹奏对错。</p>
+  <p>「听一遍」会示范所选范围，结束后回到原位。暂停后从当前小节第一拍继续。预备拍可单独关闭。</p>
+  <p><kbd>空格</kbd> 开始或暂停　<kbd>←</kbd> <kbd>→</kbd> 上一个音或下一个音</p>
+</dialog>
+<dialog id="rhGuide" aria-labelledby="rhHelp">
+  <div class="section-head"><h2 id="rhHelp">怎么练节奏</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>先用最粗的 6 弦空弦，左手不用按品。选「四分音符」，点「听一小节」，跟着数 1、2、3、4。60 BPM 时每秒一拍。四四拍每小节有四拍。</p>
+  <p>按播放，数完四声预备拍，再跟着拨。每格一样长，数字是拍头，&amp; 念「和」，1 e &amp; a 念「一、衣、和、啊」。打开「细分拍」可以听到拍头之间较轻的提示音。</p>
+  <p>↓ 向地面下拨，↑ 向上拨。每条实线是一声，线越长，音留得越久。「延」保持前一个音，不再拨弦。「休」用手轻触琴弦止音。&gt; 表示重音。</p>
+  <p>点谱格可查看动作、试听这个音。点「延」会重听相连的长音，点「休」会止音。连续练习从第 1 拍开始。中途暂停后继续，会从当前小节的第 1 拍重新进，保留轮次。</p>
+  <p>「跟着弹」每小节算一轮。「听一遍，弹一遍」先听一小节示范，下一小节你自己弹，两小节算一轮。预备拍可单独关闭。训练不录音、不评分。</p>
+  <p>节奏稳定后，可选「A 小调五声」，按标出的弦和品练同一个节奏。谱格换行后接着读第 3 拍。</p>
+  <p><kbd>空格</kbd> 开始或暂停　<kbd>←</kbd> <kbd>→</kbd> 逐格练习</p>
+</dialog>
+<dialog id="drillGuide" aria-labelledby="drillHelp">
+  <div class="section-head"><h2 id="drillHelp">怎么练基本功</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>左手指法和双手同步可选「等我弹」。连接吉他后点播放，照着橙色标记弹一个音。弹对就前进，弹错可在原处重试。换弦前先让上一根弦安静下来。</p>
+  <p>按标准调弦核对音高和八度。同音异位会被接受，页面无法判断实际用哪根弦、哪根手指或拨弦方向。右手专项请用「跟节拍」。</p>
+  <p>先练最粗的 6 弦。食指按 5 品，中指按 6 品，无名指按 7 品，小指按 8 品。用 50 BPM、每拍 1 音起步。听完四声预备拍再开始。</p>
+  <p>左手数字 1、2、3、4 分别是食指、中指、无名指、小指。橙色是当前音，青色是下一音。看下方提示确认换弦和指法。</p>
+  <p>右手 ↓ 向地面下拨，↑ 向上拨。指板按六线谱排列，最细的 1 弦在上。右手专项只弹空弦，左手不用按品。</p>
+  <p>每小节 4 拍，第一拍较响。每拍 1、2、4 音分别对应四分、八分、十六分音符。关掉示范音可以只跟节拍练。</p>
+  <p>走完所选琴弦上的整套动作算一轮。默认练 4 轮就停，也可以选「连续练习」。点指板标记能试听，并从这个音起拍。暂停后继续会接着弹。</p>
+  <p>随时可以调速。渐进提速每两轮加 5 BPM，不检测演奏对错。等你能放松地弹清每个音后再打开。</p>
+  <p><kbd>空格</kbd> 开始或暂停　<kbd>←</kbd> <kbd>→</kbd> 逐音练习</p>
+</dialog>
+<dialog id="mapGuide" aria-labelledby="mapHelp">
+  <div class="section-head"><h2 id="mapHelp">怎么看音程地图</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>点未高亮的位置设基准音，点彩色位置选目标。连接吉他后点「真琴跟弹」，按顺序弹基准音和目标音。练同音异位时，先止音再拨第二次。这里只核对音高，不能确认用的是哪根弦。</p>
+  <p>切到 1–24 品，指板会向右延伸。左右滑动或拖下方的滑块看高品位，点下方的目标音位也能直接跳过去。</p>
+  <p>橙色是基准音。点任意未高亮的位置或空弦换基准音。点彩色目标听两个音，再点「将选中音设为基准」可以从那里继续找。</p>
+  <p>点「同音异位」，找出能弹出完全相同音高的其他位置。再点「纯八度」，听频率变成两倍或一半时的变化。</p>
+  <p>除同音外，地图同时标出上方和下方的音程。实线连着选中的音位，虚线连着其他可选位置。品号向右增大，最细的 1 弦在上。</p>
+  <p>「同时听」用合成音演示音程，即使两个位置在同一根弦上也能试听。合成音不模拟不同琴弦的音色差异。</p>
+</dialog>
+<dialog id="tuGuide" aria-labelledby="tuHelp">
+  <div class="section-head"><h2 id="tuHelp">怎么调弦</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>选调弦方案，点「连接吉他」，打开「吉他输入」。在面板中选择声卡和通道。先点最粗的 6 弦，轻拨空弦，其他弦止音。读数为正时放松，为负时收紧。每次只转一点，重新拨弦确认。若偏差很大或弦已很紧，先核对弦号和八度。</p>
+  <p>100 音分等于一个半音。偏差在 ±3 音分以内显示「已调准」。自动匹配只按最接近的目标音估计弦号，大幅改调请手动选弦。调完六根弦再复查一遍。</p>
+  <p>自定义时可从任一方案开始，保存为新方案。升降音可用等音选择，例如 D♯ 和 E♭ 音高相同。</p>
+</dialog>
+<dialog id="liveGuide" aria-labelledby="lvHelp">
+  <div class="section-head"><h2 id="lvHelp">怎么连接电吉他</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>琴线接 Scarlett Solo 第四代正面的 6.35 mm 插孔，打开 INST。点「连接吉他」，打开「吉他输入」，允许浏览器使用麦克风。确认设备为 Scarlett，通道为输入 1。若只提供单声道，选第一路即可。</p>
+  <p>用干净音色，每次只弹一根弦，其他弦止音。标准调弦由粗到细应为 E2、A2、D3、G3、B3、E4。电平太低时慢慢增加增益，亮红灯时调低。听原声可用声卡直接监听。试效果请先关掉直接监听，再到音色实验室戴耳机开启监听。</p>
+  <p>试试 6 弦 5 品与 5 弦空弦。它们都是 A2，单凭音高无法区分弦位。下方位置可点击定位。曲线中间虚线是参考音高，每格一个半音，超出范围会重新居中。</p>
+  <p>没有权限提示？用独立浏览器打开当前链接，检查网站和系统的麦克风权限。</p>
+</dialog>
+<dialog id="guide" aria-labelledby="guideHeading">
+  <div class="section-head"><h2 id="guideHeading">怎么练习</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>点「连接吉他」，打开「吉他输入」后直接拨弦。跟弹时青色为弹到的音阶音，红色为调外音。多个亮点代表同一音高的可能位置。找音时每次拨一个音，答对自动进下一题。「任意八度」只看音名，「指定八度」还要匹配音名后的数字。</p>
+  <p>切换页面保持连接。切到后台或关闭开关即断开。本机分析，不保存或上传。用耳机避免示范音被麦克风收进来。</p>
+  <p>调弦跟随调音器。改变弦间音程后，请按实际音位练习，标准指型暂时隐藏。标准调弦下，从最粗的 6 弦到最细的 1 弦依次为 E A D G B E。指板最下方是 6 弦。点左边的字母听空弦。自选把位每次练连续四品。选「1–12 品」可以找同一个音在不同弦上的位置。</p>
+  <p>橙色标出主音，白色实圈是当前音，虚圈预告下一音。灰色音可以试听，不在本次跟弹范围内。连续四品的指法提示按一指一品给出，手指紧张时先放松。</p>
+  <p>指型（Pattern，也叫 Box）是一组音在指板上的排列。例如 A 小调五声的「2 · C」表示第 2 型从 6 弦的 C 开始。换指型不会改变主音。</p>
+  <p><strong>2NPS · 每弦两音</strong>　五声音阶有五种指型。关系大小调共用编号，所以 A 小调五声和 C 大调五声的第 1 型都从 A 开始。</p>
+  <p><strong>3NPS · 每弦三音</strong>　七声音阶有七种指型。第 1 型从主音开始。例如 C 大调的第 1 型从 C 开始，第 2 型从 D 开始。</p>
+  <p>打开「连接下一型」，双色圈标出相邻两型共用的音位。2NPS 每弦共用一个音，3NPS 每弦共用两个音。点弦上的音，再点喇叭听这根弦的连接。</p>
+  <p>最后一型接回高八度的第 1 型。若超过 24 品，整组下移一个八度。</p>
+  <p>标准调弦下练 A 小调五声第 1 型时，先从 6 弦 5 品的 A 开始，念 La，向下拨。再弹 6 弦 8 品的 C，念 Do，向上拨。按播放键，每拍拨一次，保持交替。唱名采用固定唱名法。</p>
+  <p>找音挑战只看屏幕上的选择，不录音。可以反复听目标音。第一次选对且没用提示，计入独立答对。答错、跳过或看过提示的音位，可以在本轮结束后单独复练。</p>
+  <p><kbd>空格</kbd> 播放或暂停　<kbd>←</kbd> <kbd>→</kbd> 逐音试听　<kbd>Esc</kbd> 退出专注</p>
+</dialog>
+</body>
+</html>

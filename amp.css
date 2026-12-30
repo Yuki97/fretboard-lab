@@ -1,0 +1,140 @@
+#amp { --edge:clamp(13px,2vw,26px) }
+#amp .heading { margin-bottom:18px }
+#amp .heading,#ampPersonal,.amp-presets,#ampPresets,.amp-play,.amp-level,.amp-actions,.amp-coach,.pedal-name,.pedal-bottom { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+#ampPersonal { margin:0 }
+#ampPersonal button,#ampPresets button,.amp-actions button { padding:6px 14px; font-size:.94rem }
+#ampPersonal #ampReset { color:#586371; background:transparent }
+#amp .studio { padding:0 var(--edge) 16px }
+.amp-presets { padding:16px 0; border-bottom:1px solid var(--line); gap:18px }
+#ampPresets button,#amp .amp-actions button:not(.primary) { background:#f0f2f5; color:#3c4654 }
+#ampPresets button[aria-pressed=true],#ampPresets button:hover { background:#fff0ea; color:#be3a16; box-shadow:inset 0 0 0 1px #ff9f80 }
+.amp-play { padding:14px 0; gap:12px }
+.amp-level { flex-wrap:nowrap; max-width:100%; min-width:0; color:#495261; font-size:.91rem }
+#ampConnect { min-width:0; justify-content:start; max-width:min(255px,100%) }
+#ampConnect span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#ampMeter { width:clamp(80px,9vw,138px) }
+#ampDb { min-width:54px; font-variant-numeric:tabular-nums }
+#ampState { font-size:.88rem; color:#626a76 }
+#ampState.active { color:#006a60 }
+.amp-actions { margin-left:auto }
+#amp .amp-actions button[aria-pressed=true]:not(:disabled) { background:#006e60; color:white }
+#amp .amp-actions button:disabled { opacity:.48 }
+.amp-note,#ampSafety { color:#596371; font-size:.88rem; margin:14px 0 0 }
+#ampSafety { margin:-5px 0 10px; color:#805024 }
+#ampFace {
+  --accent-knob:#ff9867; --d:clamp(64px,6.5vw,88px);
+  background:radial-gradient(#ffffff0b .75px,transparent 1px) 0 0/3px 3px,linear-gradient(175deg,#393735,#181818 80%);
+  padding:12px; border:1px solid #151413; border-radius:16px; box-shadow:inset 0 2px 2px #ffffff38,0 4px 7px #16171228;
+}
+.amp-panel { display:grid; grid-template-columns:minmax(132px,16%) 1fr minmax(110px,16%); gap:1.6%; align-items:center; padding:15px 2%; border:1px solid #070706; border-radius:7px; box-shadow:inset 0 2px 5px #0008,0 1px #ffffff40; color:#fff8e8; background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px),linear-gradient(170deg,#38393a,#222325) }
+.amp-panel button { color:#f4f2ea; background:#191a1b; border:1px solid #4e5050; border-radius:5px; justify-content:start; min-height:31px; padding:3px 9px; font-size:.875rem; gap:8px }
+.amp-panel button:hover:not(:disabled) { color:white; border-color:#fcd19b }
+#ampModes button span { margin-left:auto; font-size:.8rem; font-weight:500 }
+#ampModes,#ampCabs { display:grid; gap:4px }
+.amp-channel>b,.amp-cab>b { display:block; font-size:.87rem; margin:0 0 6px; letter-spacing:.06em }
+.amp-panel button::before,#ampState:before { content:''; width:7px; height:7px; border-radius:50%; background:#585959; box-shadow:inset 0 1px 2px #0008 }
+#ampState:before { display:inline-block; margin-right:7px; background:#bbc1c9 }
+#ampState.active:before { background:#11be9d }
+.amp-panel button[aria-pressed=true] { color:#ffcc98; border-color:#bd865c; background:#372d25 }
+.amp-panel button[aria-pressed=true]::before { background:#ff9f59; box-shadow:0 0 8px 1px #ff6a22 }
+#ampDials,.pedal-dials { display:flex; justify-content:space-around; gap:4px }
+.rig-dial { display:grid; justify-items:center; align-content:start; gap:6px; flex:1; min-width:0; line-height:1.25; cursor:ns-resize; user-select:none; -webkit-user-select:none }
+.rig-dial>span,.pedal-name b { font:700 .86rem/1.3 ui-sans-serif,Arial,sans-serif; letter-spacing:.075em; text-transform:uppercase }
+.rig-dial small { font-size:.84rem; font-variant-numeric:tabular-nums; white-space:nowrap }
+.rig-dial output { font-weight:650 }
+#ampDials output { color:#ffd7ae }
+.rig-dial i { width:var(--d); aspect-ratio:1; display:grid; place-items:center; position:relative; border-radius:50%;
+  background:conic-gradient(from 225deg,var(--accent-knob) var(--arc),transparent 0) center/100% 100%,repeating-conic-gradient(from 225deg,currentColor 0 1.3deg,transparent 1.3deg 13.5deg);
+}
+.rig-dial i:before,.rig-dial i:after { content:''; position:absolute; border-radius:50% }
+.rig-dial i:before { inset:7%; background:repeating-conic-gradient(#303131 0 3deg,#171819 3deg 6deg); box-shadow:0 2px 4px #000a,0 0 0 2px #242323,inset 0 1px 2px #ffffff65 }
+.rig-dial i:after { inset:16%; background:linear-gradient(#201f1d,#201f1d) center 6% / 5% 34% no-repeat,conic-gradient(#d3c6ac,#faf0d8,#b6a890,#eee5d5,#b9ac98,#fff7db,#d3c6ac); transform:rotate(calc(var(--arc) - 135deg)); box-shadow:inset 0 0 0 1px #fff8 }
+.rig-dial input { position:absolute; inset:0; width:100%; height:100%; opacity:0; z-index:1; cursor:grab; touch-action:none }
+.rig-dial input:active { cursor:grabbing }
+.rig-dial:has(input:focus-visible) i { outline:3px solid #499ffa; outline-offset:3px }
+#ampGrille { border:1px solid #100f0b; margin-top:9px; height:clamp(48px,6vh,78px); display:grid; place-items:center; border-radius:4px; box-shadow:inset 0 3px 8px #000b; background:repeating-linear-gradient(90deg,#090806aa 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,#1e1b16 0 1px,#746551 1px 3px,#ad9879 3px 4px,#473f33 4px 6px) }
+#ampGrille b { font:italic bold 1.55rem/1 Georgia,serif; letter-spacing:-1px; color:#fff6da; text-shadow:1px 2px #151412,0 2px 4px black; transform:rotate(-3deg) }
+.amp-coach { color:#424b59; gap:8px; padding:13px 4px; flex-wrap:nowrap; font-size:.95rem }
+.amp-coach svg { color:var(--hot) }
+#ampPedals { display:grid; grid-template-columns:1fr 1.17fr 1fr; gap:16px }
+.pedal { --d:clamp(54px,4.5vw,68px); --accent-knob:#293634; --metal:#aed5c8; --inkpedal:#143b36;
+  border:1px solid #0003; padding:15px 18px 13px; border-radius:13px; color:var(--inkpedal);
+  background:linear-gradient(135deg,#fff6,transparent 65%,#0001),var(--metal);
+  box-shadow:inset 0 2px 2px #fff7,inset 0 -4px 0 #0002,0 3px 5px #1925331c }
+.pedal[data-fx=delayOn] { --metal:#b2cde2; --inkpedal:#123855 }
+.pedal[data-fx=reverbOn] { --metal:#efb78e; --inkpedal:#582b19 }
+.pedal-name { justify-content:center; gap:7px; margin-bottom:12px }
+.pedal-name b { font-size:1.04rem; font-weight:800 }
+.pedal-name span { font-size:.88rem; font-weight:600 }
+.pedal-name:before,.pedal-name:after { content:''; width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,#d7d3c6 43%,#555 43% 57%,#eee 57%); box-shadow:0 1px 2px #333a }
+.pedal-name:before { margin-right:auto }
+.pedal-name:after { margin-left:auto }
+.pedal .rig-dial i { color:#fff9 }
+.pedal .rig-dial i:after { background:linear-gradient(white,white) center 2% / 6% 39% no-repeat,linear-gradient(160deg,#555,#191919); box-shadow:inset 0 1px 2px #fff6 }
+.pedal .rig-dial>span { font-size:.78rem; letter-spacing:.035em }
+.pedal-bottom { flex-wrap:nowrap; margin-top:13px; padding-top:9px; border-top:1px solid #0002; gap:14px; font-size:.88rem }
+.pedal-bottom button { flex:none; display:grid; grid-template-columns:auto 44px; gap:7px; color:inherit; min-height:50px }
+.pedal-bottom button:hover:not(:disabled) { color:inherit; filter:brightness(1.13) }
+.pedal-bottom button i { width:40px; height:40px; border-radius:50%; border:1px solid #655f54; background:radial-gradient(circle,#ccc 20%,#fff 41%,#817e76 46%,#ccc 52%,transparent 55%),conic-gradient(#555,#eee,#888,#fff,#555,#ccc,#555); box-shadow:0 3px 3px #0006,inset 0 0 0 2px #fff6 }
+.pedal-bottom button:active i { transform:translateY(2px) }
+.pedal-bottom button span { font-size:.88rem; line-height:1.3 }
+.pedal-bottom button span:before { content:''; display:block; margin:0 auto 4px; width:10px; height:10px; border-radius:50%; background:#4c3933; box-shadow:inset 0 2px 2px #0008 }
+.pedal-bottom button[aria-checked=true] span:before { background:#ff3918; box-shadow:0 0 6px #fb3209,inset 0 1px 2px #fff8 }
+.noise { display:flex; align-items:center; gap:5px; margin-top:3px; cursor:pointer }
+.noise input { appearance:auto; accent-color:#175449 }
+.bypass :is(.amp-channel,.amp-cab,.rig-dial:has(:disabled),.pedal-bottom button) { opacity:.58 }
+@media(max-width:1280px){
+  .amp-panel button { padding-inline:6px; gap:5px; font-size:.82rem }
+  #ampDials .rig-dial small { display:grid; justify-items:center; gap:2px }
+}
+@media(max-width:1200px){
+  .amp-level { flex:1 }
+  #ampPedals { gap:10px }
+  .pedal { padding-inline:10px }
+  .pedal-bottom { gap:4px }
+}
+@media(max-width:1060px){
+  #ampFace { --d:clamp(52px,7.5vw,75px) }
+  .amp-panel { grid-template-columns:1fr 1fr; gap:16px }
+  #ampDials { grid-column:1/-1; grid-row:2 }
+  #ampModes,#ampCabs { grid-template-columns:repeat(3,1fr) }
+  .amp-panel button { padding-inline:3px; justify-content:center; font-size:.82rem; white-space:nowrap }
+  #ampModes button { display:grid; grid-template-columns:auto auto; gap:0 4px; line-height:1.35 }
+  #ampModes button span { grid-column:1/-1; margin:auto }
+  #ampCabs button { min-height:43px }
+  .amp-actions { margin:0 }
+  #ampPedals { grid-template-columns:1fr 1fr }
+  .pedal[data-fx=delayOn] { grid-row:2; grid-column:1/-1 }
+}
+@media(max-width:760px){
+  #amp .heading { align-items:flex-start; flex-direction:column; gap:8px }
+  #ampPersonal,#ampPresets,.amp-actions { gap:5px }
+  #ampPersonal button,#ampPresets button,.amp-actions button { font-size:.85rem; padding:6px 9px }
+  #amp .studio { padding:0 10px 12px }
+  #ampFace { --d:clamp(43px,12vw,67px); padding:7px }
+  .amp-panel { display:flex; flex-direction:column; align-items:stretch; padding:12px 6px; gap:12px }
+  #ampDials { order:1 }
+  .amp-channel>b,.amp-cab>b { margin-bottom:4px }
+  .amp-presets,.amp-play { gap:7px; padding:10px 0 }
+  .amp-level { flex-basis:100% }
+  .amp-actions { width:100% }
+  .amp-actions button { flex:1; white-space:nowrap }
+  .rig-dial small { display:grid; justify-items:center; gap:2px }
+  #ampDials .rig-dial>span { font-size:.68rem; letter-spacing:0 }
+  #ampGrille { height:40px }
+  #ampGrille b { font-size:1.2rem }
+  #ampPedals { grid-template-columns:1fr }
+  .pedal[data-fx=delayOn] { grid-column:auto; grid-row:auto }
+  .pedal-bottom { gap:14px }
+  .amp-coach { min-height:74px; padding:9px 2px; font-size:.88rem }
+  .pedal .rig-dial small { display:block }
+  .amp-note { font-size:.83rem }
+}
+@media(max-width:385px){
+  .amp-actions button,#ampPersonal button { gap:4px; padding-inline:5px }
+  .amp-actions button svg { display:none }
+  .amp-panel button { font-size:.75rem; gap:3px; padding-inline:1px }
+  .amp-level { gap:5px }
+  #ampMeter { width:65px }
+  #ampDials .rig-dial small { font-size:.72rem }
+}

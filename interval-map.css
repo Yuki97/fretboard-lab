@@ -1,0 +1,146 @@
+#intervalMap {
+  --high:#087769; --low:#6151ad; --equal:#106c87;
+  --high-fill:#64e4c5; --low-fill:#cabaff; --equal-fill:#8ce1fc;
+}
+#intervalMap .origin { --tone:var(--hot); --fill:var(--accent) }
+#intervalMap .same { --tone:var(--equal); --fill:var(--equal-fill) }
+#intervalMap .higher { --tone:var(--high); --fill:var(--high-fill) }
+#intervalMap .lower { --tone:var(--low); --fill:var(--low-fill) }
+
+.map-tools,#distances,#moreDistances,.map-caption,#mapLegend,#mapLegend span,
+.map-inspector,#pairInfo,.pair-note,.map-audio,#landings { display:flex; align-items:center }
+.map-tools,.map-caption,.map-inspector { justify-content:space-between; gap:12px; padding-inline:var(--pad) }
+.map-tools { padding-top:20px; flex-wrap:wrap }
+#distances,#moreDistances { gap:7px; flex-wrap:wrap }
+#moreDistances { margin:10px var(--pad) 0 }
+#distances button,#moreDistances button,.map-audio button:not(.primary) {
+  padding:8px 16px; font-size:.94rem; border:1px solid var(--line); white-space:nowrap;
+}
+#distances button:hover,#moreDistances button:hover,.map-audio button:not(.primary):hover { border-color:var(--accent) }
+#moreSizes { gap:4px }
+#moreSizes svg { height:15px; width:15px }
+#moreSizes[aria-expanded=true] svg { transform:rotate(180deg) }
+#distances button[aria-pressed=true],#moreDistances button[aria-pressed=true],#distances button.active {
+  border-color:#ff977a; background:var(--peach); color:#c33915;
+}
+.map-caption { padding-block:17px; flex-wrap:wrap; font-size:.875rem; color:var(--muted) }
+#mapLegend { flex-wrap:wrap; gap:16px }
+#mapLegend span { gap:7px; font-weight:600; color:var(--tone) }
+#mapLegend span::before { content:''; background:var(--tone); border-radius:50%; width:10px; height:10px }
+#mapScroll { overflow-x:auto; scrollbar-width:none; margin-right:var(--pad) }
+#mapStage { display:flex; position:relative; --dot:min(40px,calc(var(--row) - 10px)) }
+#mapOpen { display:grid; flex:0 0 54px; grid-template-rows:repeat(6,var(--row)); padding-right:6px }
+#mapOpen::after { content:'空弦'; text-align:center; font-size:.82rem; line-height:22px; margin-top:10px; color:var(--muted) }
+#mapFrets { flex:1; min-width:0 }
+#mapNeck { background-position:left center }
+#mapPan { display:flex; gap:12px; align-items:center; margin:0 var(--pad) 12px; color:var(--muted); font-size:.85rem }
+#mapOffset { flex:1; appearance:none; height:7px; background:#e5e8ed; border-radius:6px }
+#mapOffset::-webkit-slider-thumb { appearance:none; width:var(--handle); height:9px; background:#929ca9; border-radius:6px; cursor:grab }
+#mapOffset::-moz-range-thumb { width:var(--handle); height:9px; background:#929ca9; border:none; border-radius:6px }
+#routes { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:1 }
+#routes line { stroke:var(--fill); stroke-width:2.5; stroke-dasharray:6 5; filter:drop-shadow(0 1px 1px #180a06) }
+#routes .solid { stroke-width:4; stroke-dasharray:none }
+#mapStage button { min-height:0; border-radius:0; position:relative; outline-offset:-3px; font-family:Arial,sans-serif }
+#mapStage button span { display:grid; place-items:center; border-radius:50%; width:var(--dot); height:var(--dot); font-size:min(1.06rem,calc(var(--dot) * .45)); letter-spacing:-.035em; font-weight:700; white-space:nowrap }
+#mapStage .plain span { color:#e2dbd3; background:#45352dbf; font-size:min(.91rem,calc(var(--dot) * .42)); box-shadow:0 0 0 1px #faf7f128; transform:scale(.8) }
+#mapStage.hide-names #mapNeck .plain:not(:hover,:focus-visible) span { opacity:0 }
+#mapOpen .plain span { background:#eef0f4; color:#515865; transform:none; border-radius:8px }
+#mapStage button:not(.plain) span { background:var(--fill); color:#141d23; box-shadow:0 2px 4px #19100a40 }
+#mapStage button.origin span { color:white }
+#mapStage button.chosen span { outline:2px solid white; outline-offset:2px }
+#mapOpen button.chosen span { outline-color:var(--tone) }
+@media (hover:hover) {
+  #mapStage button.plain:hover span { color:white; background:#d34623; transform:none }
+  #mapStage button:not(.plain):hover span { filter:brightness(1.1) }
+}
+#mapStage button.accidental span { font-size:min(.91rem,calc(var(--dot) * .37)) }
+#mapStage button.double-sign span { font-size:min(.82rem,calc(var(--dot) * .29)) }
+.map-inspector { border-top:1px solid var(--line); min-height:98px; padding-block:18px; flex-wrap:wrap }
+#pairInfo { gap:clamp(18px,3vw,48px); font-size:.94rem }
+.pair-note { gap:13px; font-weight:600 }
+.pair-note b { color:var(--tone); font:700 1.85rem/1.2 Arial; letter-spacing:-.05em }
+#pairInfo small { display:block; font-size:.875rem; font-weight:450; color:var(--muted); margin-top:2px }
+.pair-step { text-align:center; padding:0 26px; border-inline:1px solid var(--line) }
+.map-audio { gap:10px }
+.map-audio button { min-height:44px }
+.map-audio button:disabled { opacity:.45; pointer-events:none }
+.map-locations { margin:22px 0 10px }
+#promote { color:var(--hot); font-size:.92rem }
+#landings { flex-wrap:wrap; gap:10px }
+#landings button { background:white; padding:11px 16px; gap:12px; border:1px solid var(--line); font-size:.94rem }
+#landings b { color:var(--tone); font:700 1.15rem Arial }
+#landings svg { color:var(--muted); width:16px }
+#landings button:is([aria-pressed=true],:hover) { border-color:var(--tone); background:color-mix(in srgb,var(--fill) 13%,white) }
+#mapTip { margin:16px 0; color:var(--muted); font-size:.93rem }
+
+@media(max-width:1100px) {
+  .map-tools { padding-top:15px }
+  #distances button,#moreDistances button { padding:7px 10px; font-size:.875rem }
+  #pairInfo { gap:16px }
+  .pair-step { padding-inline:14px }
+  .pair-note { gap:8px }
+  .pair-note b { font-size:1.5rem }
+  #mapStage { --dot:32px }
+}
+@media(max-width:940px) {
+  #mapLegend { gap:12px }
+  .map-caption { padding-block:12px; gap:6px }
+  .map-inspector { justify-content:center }
+  #pairInfo { flex:1 1 100%; justify-content:space-evenly }
+  #mapStage { --dot:30px }
+  #mapOpen { flex-basis:40px }
+}
+@media(max-width:810px) {
+  #mapOpen::after { margin-top:6px }
+  #mapScroll { margin-right:10px }
+  #mapStage { --dot:clamp(23px,4.2vw,31px) }
+  #mapNeck .frets>div:after { width:3px }
+  #mapOpen { flex-basis:36px }
+  #routes .solid { stroke-width:3 }
+  #mapStage .strings { flex-basis:24px }
+  #mapStage button.chosen span { outline-offset:1px }
+}
+@media(max-width:650px) {
+  #intervalMap .heading { flex-direction:row; align-items:center }
+  #intervalMap .heading button { font-size:.84rem }
+  #distances,#moreDistances { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:100%; gap:5px }
+  #moreDistances { width:auto }
+  #distances button,#moreDistances button { padding:5px 0; font-size:.83rem }
+  #moreSizes { grid-column:span 2 }
+  .map-tools { gap:0; display:block; position:relative }
+  .map-tools .switch { margin-top:10px; font-size:.83rem; width:max-content }
+  #intervalMap .map-intro { min-height:3.2em }
+  .pair-step small { text-wrap:balance }
+  .map-caption { align-items:center; font-size:.82rem }
+  #mapLegend { gap:9px }
+  #mapLegend span { gap:4px }
+  #mapLegend span::before { width:8px; height:8px }
+  #mapStage { --dot:clamp(22px,5.5vw,27px) }
+  #mapNeck.nut:before { width:4px }
+  #mapNeck .frets>div:after { width:2px }
+  #mapNeck .inlay { width:9px; height:9px }
+  #mapStage .strings { flex-basis:17px; font-size:.79rem }
+  #mapOpen { flex-basis:29px; padding-right:3px }
+  #mapOpen::after { font-size:.74rem }
+  #mapNumbers { font-size:.76rem }
+  #mapStage button span { font-size:clamp(.69rem,3vw,.86rem) }
+  #mapStage .plain span { font-size:clamp(.68rem,3vw,.82rem); transform:none }
+  #mapStage button.accidental span { font-size:clamp(.61rem,2.7vw,.75rem) }
+  #mapStage button.double-sign span { font-size:.55rem }
+  #mapStage button.chosen span { outline-offset:0; outline-width:1px }
+  #pairInfo { justify-content:space-between; gap:4px; font-size:.84rem }
+  .pair-note { flex-direction:column; gap:2px; text-align:center }
+  .pair-step { padding-inline:6px; flex:1 }
+  #pairInfo small { font-size:.78rem }
+  .map-inspector { padding-block:14px }
+  .map-audio { width:100% }
+  .map-audio button { flex:1 }
+  #landings { display:grid; grid-template-columns:1fr 1fr; gap:7px }
+  #landings button { gap:6px; font-size:.82rem; padding:10px 4px }
+  #landings b { font-size:1rem }
+  .map-locations h2 { font-size:1rem }
+  #promote { font-size:.84rem }
+}
+@media(max-width:440px) {
+  #mapScroll { margin-right:6px }
+}

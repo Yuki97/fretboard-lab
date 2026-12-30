@@ -1,0 +1,204 @@
+#drills { --teal:#058577; --row:clamp(38px,5vh,52px); font-variant-numeric:tabular-nums }
+#drills .heading { margin-bottom:18px }
+#drillList { display:grid; grid-auto-columns:1fr; grid-auto-flow:column; gap:12px; margin-bottom:18px }
+#drillList button { background:white; border:1px solid #dce0e5; text-align:left; gap:18px; padding:14px 8px; border-radius:13px; font-size:1rem }
+#drillList svg { width:56px; color:#7c8591 }
+#drillList small { display:block; color:var(--muted); font-size:.88rem; margin-top:3px; white-space:pre; word-spacing:3px; font-weight:500 }
+#drillList [aria-pressed=true] { border-color:#ff946f; background:var(--peach); color:var(--hot) }
+#drillList [aria-pressed=true] :is(svg,small) { color:var(--hot) }
+#drillList button:hover { border-color:var(--accent) }
+.lesson-bar,.drill-key,.drill-key span,.drill-options,.drill-sounds,.rhythm,#drillNow,#rampGoal,#drillTuning div { display:flex; align-items:center }
+.lesson-bar { gap:12px; padding:16px var(--pad) 12px }
+.drill-key { gap:17px; margin-left:auto }
+.drill-key span { gap:7px; font-size:.87rem; color:var(--muted) }
+.drill-key span:before { content:''; border-radius:50%; width:10px; height:10px; background:var(--accent) }
+.drill-key span+span:before { background:var(--teal) }
+.drill-guide,#drillDigits,#drillDigits span { display:flex; align-items:center }
+.drill-guide { padding:0 var(--pad) 12px; color:#535d69; font-size:.9rem }
+#drillDigits { gap:18px }
+#drillDigits span { gap:5px }
+#drillDigits b { display:grid; place-items:center; background:#edf0f4; font:700 .85rem/1 Arial; border-radius:50%; width:22px; height:22px }
+#drillDigits .now b { color:white; background:var(--accent) }
+#drillDigits .upcoming b { color:white; background:var(--teal) }
+#drillRound { margin-left:auto; font-size:.9rem; color:var(--muted) }
+#drillBoard { display:grid; grid-template-columns:auto 1fr; padding:0 var(--pad); gap:16px }
+#drillTuning div { gap:10px; height:var(--row); font:500 .9rem/1 Arial; color:var(--muted) }
+#drillTuning b { display:grid; place-items:center; width:32px; height:32px; border-radius:8px; background:#f2f4f6; color:#515865; font-size:1rem }
+#drillTuning .hot b { color:white; background:var(--accent) }
+#drillNeck button { min-height:0; position:relative; outline-offset:-3px }
+#drillNeck button span { display:grid; place-items:center; color:#f7eee4; font:700 1rem/1 Arial; background:#483932e6; border:1px solid #ffffff6b; border-radius:50%; width:calc(var(--row) - 14px); aspect-ratio:1 }
+#drillNeck .row span { background:white; color:var(--ink); border-color:white }
+#drillNeck button:is(.now,.upcoming) span { width:calc(var(--row) - 8px); font-size:1.2rem; border:0; color:white; background:var(--accent); box-shadow:0 1px 6px #130400a6 }
+#drillNeck button.now span { outline:2px solid white; outline-offset:1px }
+#drillNeck button.upcoming span { background:var(--teal) }
+#drillNeck button:hover span { border-color:white; box-shadow:0 0 0 2px white }
+#drillBoard.open #drillNeck button span { width:75px; height:calc(var(--row) - 12px); font-size:.95rem; font-weight:600; aspect-ratio:auto; border-radius:19px; z-index:1 }
+#drillBoard.open button:before { content:''; position:absolute; left:0; right:0; height:5px; background:var(--accent) }
+#drillBoard.open button.upcoming:before { background:#21b5a0 }
+#drillBoard.open { margin-bottom:var(--pad) }
+#drillBoard.open button:not(.upcoming,.now):before { display:none }
+#drillBoard.preparing .hot b { background:#dff4f1; color:var(--teal) }
+#drillNeck button.ready span { outline:2px dashed white; outline-offset:1px; background:#e6faf7; color:#006d60 }
+#drillBoard.complete .now span,#drillBoard.complete .hot b { color:var(--ink); background:white; outline:none }
+#drillBoard.complete.open .now:before { display:none }
+#drillNumbers { padding:8px 0 10px }
+.drill-readout,.drill-player { display:grid; align-items:center; grid-template-columns:1fr auto 1fr; gap:12px; padding:16px var(--pad); border-top:1px solid var(--line) }
+.drill-readout { font-weight:650 }
+.drill-readout small { display:block; font-size:.875rem; font-weight:500; color:var(--muted) }
+#drillNow { gap:12px; font-size:1.05rem }
+#drillNow b { display:grid; place-items:center; height:48px; width:48px; border-radius:13px; background:var(--peach); color:var(--hot); font:600 1.95rem/1 Arial }
+#drillNext { text-align:right; color:var(--teal) }
+#drillNext strong { font-size:.97rem }
+#metre { display:flex; gap:9px }
+#metre span { grid-column:1/-1 }
+#metre div:has(i:nth-of-type(2)) { grid-template-columns:repeat(2,1fr) }
+#metre div:has(i:nth-of-type(4)) { grid-template-columns:repeat(4,1fr) }
+#metre div { width:clamp(48px,5vw,68px); text-align:center; font:600 1rem/1 Arial; color:#757d8a; display:grid; grid-auto-columns:1fr; gap:3px; row-gap:10px }
+#metre i { grid-row:2; border-radius:4px; height:7px; background:#e2e5ea }
+#metre div.on { color:var(--hot) }
+#metre i.lit { background:var(--accent) }
+#metre div.on i:not(.lit) { background:#ffd5c6 }
+#drills .controls { position:relative }
+#drillReset { position:absolute; left:calc(100% + 12px); color:var(--muted) }
+#drillReset svg { width:19px }
+.rhythm { gap:10px }
+#drillBpm { width:3.2ch; font:650 1rem Arial; text-align:center; appearance:textfield; color:var(--ink); cursor:text }
+#drillBpm::-webkit-inner-spin-button,#drillBpm::-webkit-outer-spin-button { appearance:none }
+.drill-sounds { gap:18px; justify-self:end }
+.drill-options { margin:18px 0 14px; gap:24px; flex-wrap:wrap }
+#rampGoal { gap:7px; font-size:.88rem; color:var(--muted) }
+#cap { height:32px; background:white; padding-inline:9px; appearance:auto; font-size:.86rem }
+#drillTip { color:#535964; font-size:.94rem }
+#drillWarning { margin-top:12px; color:var(--hot) }
+#drills select:disabled { opacity:1; appearance:none; color:var(--muted); padding-right:13px; cursor:default }
+#drills select:disabled+svg { display:none }
+@media(max-width:1020px) {
+  #drillList button { gap:8px }
+  #drillList svg { width:42px }
+  #drills .controls { gap:8px }
+  .drill-sounds { gap:10px }
+  #drillReset { left:100% }
+}
+@media(min-width:811px) and (max-width:920px) {
+  .rhythm { gap:5px }
+  #division { padding-left:7px; padding-right:23px; font-size:.82rem }
+  .rhythm .select svg { right:4px }
+  #drills .stepper button { width:26px }
+}
+@media(max-width:810px) {
+  #drills { --row:42px }
+  #drillList { gap:8px }
+  #drillList button { padding:10px 4px; font-size:.92rem }
+  #drillList svg { display:none }
+  #drillList small { font-size:.8rem }
+  #metre { gap:6px }
+  #metre div { width:37px }
+  .drill-readout { gap:5px }
+  #drillNow { font-size:.92rem; gap:6px }
+  #drillNext strong { font-size:.85rem }
+  #drillNow b { height:36px; width:36px; font-size:1.5rem; border-radius:9px }
+  .drill-player { grid-template-columns:1fr 1fr; row-gap:14px }
+  #drills .controls { grid-row:1; grid-column:1/-1; justify-self:center; gap:20px }
+  #drillReset { left:calc(100% + 16px) }
+  #drillBoard { gap:9px }
+}
+@media(max-width:650px) {
+  #drills { --row:clamp(34px,4.25vh,39px) }
+  main:has(#drills:not([hidden])) { padding-block:12px 20px }
+  #drills .heading { gap:9px; margin-bottom:9px }
+  #hands button { font-size:.9rem; min-height:33px; flex:1 }
+  #drillList { gap:5px; margin-bottom:10px }
+  #drillList button { padding:7px 0; border-radius:9px; font-size:.84rem; text-align:center }
+  #drillList small { margin-top:1px; font-size:.74rem; word-spacing:0; white-space:normal; letter-spacing:.03em }
+  #drillList:not(:has(> :nth-child(4))) small { font-size:.69rem; letter-spacing:0 }
+  .lesson-bar { padding:10px 10px 8px; gap:7px; flex-wrap:wrap }
+  .lesson-bar select,#division { font-size:.84rem; height:34px; padding-left:8px; padding-right:24px }
+  .lesson-bar .select svg,.rhythm .select svg { right:5px }
+  .drill-key { display:none }
+  .drill-guide { padding:0 10px 8px; font-size:.77rem }
+  #drillDigits { gap:7px }
+  #drillDigits span { gap:2px }
+  #drillDigits b { width:17px; height:17px; font-size:.72rem }
+  #drillRound { font-size:.76rem }
+  #drillBoard { padding-inline:10px; gap:7px }
+  #drillTuning div { gap:5px; font-size:.8rem }
+  #drillTuning b { width:23px; height:25px; font-size:.84rem; border-radius:5px }
+  #drillNumbers { font-size:.8rem; padding:4px 0 }
+  #drillNeck button span { width:25px }
+  #drillNeck button:is(.now,.upcoming) span { font-size:1rem }
+  .drill-readout { grid-template-columns:1fr 1fr; gap:10px 0; padding:10px 12px }
+  #metre { grid-column:1/-1; grid-row:2 }
+  #metre div { flex:1; font-size:.87rem; row-gap:5px }
+  #metre i { height:5px }
+  #drillNow { font-size:.87rem }
+  .drill-readout small,#drillNext strong { font-size:.8rem }
+  .drill-player { padding:8px 12px 11px; gap:8px 0 }
+  #drills .controls { gap:8px }
+  #drillReset { left:calc(100% + 5px) }
+  .rhythm { display:contents }
+  .rhythm .stepper,.rhythm .select { grid-column:2; justify-self:end }
+  .rhythm .stepper { grid-row:1 }
+  .rhythm .select { grid-row:2 }
+  #drills .controls { grid-row:1; grid-column:1; justify-self:start }
+  .drill-sounds { grid-row:2; grid-column:1; gap:12px; justify-self:start }
+  #drills .drill-sounds .switch { gap:5px; white-space:nowrap }
+  .drill-options { margin:13px 0; gap:10px 20px }
+  #drills .switch,#drillTip { font-size:.85rem }
+}
+@media(max-width:365px) {
+  #drillNow b { width:24px; height:32px }
+  #drillNow,#drillNext strong { font-size:.73rem }
+  #drillList button { font-size:.77rem }
+  .drill-guide { padding-inline:7px; font-size:.72rem }
+  #drillDigits { gap:4px }
+  #drillDigits b { width:14px; height:14px }
+  #drillDigits span { gap:1px }
+  .lesson-bar { padding-inline:7px; gap:4px }
+  .lesson-bar select,#drillRound { font-size:.73rem }
+  .lesson-bar select { padding-left:5px; padding-right:19px }
+  .drill-sounds { gap:6px }
+  #drills .drill-sounds .switch { font-size:.75rem; gap:3px }
+  #drills .controls { gap:2px }
+  #drills .controls button:not(.circle) { width:30px }
+  #drills .stepper button { width:28px }
+  #drillReset { left:100% }
+}
+@media(max-width:650px) and (max-height:720px) {
+  #drills { --row:32px }
+  #drills .heading { gap:6px; margin-bottom:6px }
+  #drillList { margin-bottom:6px }
+  #drillList button { padding:5px 0 }
+  .drill-readout { padding-block:7px; row-gap:6px }
+  .drill-player { padding-block:6px; row-gap:6px }
+}
+@media(min-width:651px) and (max-height:810px) {
+  main:has(#drills:not([hidden])) { padding-block:14px 18px }
+  #drills .heading,#drillList { margin-bottom:11px }
+  #drillList button { padding-block:9px }
+  .lesson-bar,.drill-player,.drill-readout { padding-block:10px }
+  .drill-guide { padding-bottom:9px }
+  .drill-options { margin-block:11px 8px }
+}
+@media(max-height:650px) and (max-width:650px) {
+  #drills .heading h1 { display:none }
+  main:has(#drills:not([hidden])) { padding-top:6px }
+}
+
+#drillMode { margin-left:auto }
+#drillMode button { white-space:nowrap; font-size:.88rem; padding-inline:13px }
+#drillMode:not([hidden])+.drill-key { margin-left:6px }
+#drillFeedback { text-align:center; min-width:190px; color:var(--teal) }
+#drillFeedback.miss { color:#b72539 }
+.wait-mode :is(.drill-options,.drill-sounds,.rhythm) { display:none }
+.wait-mode .drill-player { display:flex; justify-content:center }
+.wait-mode #drillTip { margin-top:14px }
+@media(max-width:920px) {
+  #drillMode:not([hidden])+.drill-key { display:none }
+  #drillFeedback { min-width:160px }
+}
+@media(max-width:650px) {
+  #drillMode { flex:1 0 100%; order:-1 }
+  #drillMode button { flex:1; min-height:30px; font-size:.82rem }
+  #drillFeedback { grid-column:1/-1; grid-row:2; padding:6px 0; border-radius:9px; background:#f1f9f7 }
+  #drillFeedback.miss { background:#fff3f3 }
+}

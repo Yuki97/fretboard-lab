@@ -1,0 +1,9 @@
+alphaTab 1.9.0 · Daniel Kuschny and Contributors
+alphaTab.min.mjs and alphaTab.core.min.mjs are unmodified browser modules from @coderline/alphatab@1.9.0.
+License: Mozilla Public License 2.0, see LICENSE.txt
+Source: https://github.com/CoderLine/alphaTab/tree/v1.9.0
+Distribution including readable source: https://registry.npmjs.org/@coderline/alphatab/-/alphatab-1.9.0.tgz
+
+Bravura.woff2 · Steinberg Media Technologies GmbH
+License: SIL Open Font License 1.1, see Bravura-OFL.txt
+The scores are read locally. No alphaTab audio library or soundfont is used.

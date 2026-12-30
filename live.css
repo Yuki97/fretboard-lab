@@ -1,0 +1,94 @@
+#live { --row:clamp(36px,5vh,52px); font-variant-numeric:tabular-nums }
+#live .heading { margin-bottom:16px }
+.lv-scale,.lv-footer,#lvSpots,#lvOpen div { display:flex; gap:12px; align-items:center }
+#live select { appearance:auto; padding:8px 10px; background:white; border:1px solid #dadee5; border-radius:9px; font-size:.92rem }
+.lv-private { font-size:.87rem; color:var(--muted) }
+.lv-read { padding:18px var(--pad); display:grid; grid-template-columns:1fr 1.25fr 2fr; align-items:center; gap:14px; border-top:1px solid var(--line) }
+.lv-read span { display:block; font-size:.93rem; color:var(--muted) }
+#lvName { font:700 2.7rem Arial; color:var(--hot) }
+#lvDegree { font-size:1.23rem }
+.lv-graph { text-align:right; color:var(--muted); font-size:.91rem }
+#lvTrace { display:block; width:100%; height:64px; border-radius:8px; background:linear-gradient(transparent 49%,#b0c6c5 49% 51%,transparent 51%),repeating-linear-gradient(#e3e9ed 0 1px,transparent 1px 15.83%) center / 100% 100%,#f6f8fa }
+#lvScroll { overflow-x:auto; margin:0 var(--pad) }
+#lvBoard { display:flex; width:max-content }
+#lvOpen { position:sticky; left:0; z-index:1; background:white; width:65px; color:var(--muted); font-size:.88rem }
+#lvOpen div { height:var(--row); gap:6px }
+#lvOpen small { display:block; text-align:center; padding-top:8px }
+#lvBoard b { display:grid; place-items:center; place-self:center; width:32px; aspect-ratio:1; font:700 .9rem Arial; border-radius:50% }
+#lvOpen b { background:#eef1f4 }
+#lvBoard .in-scale { color:#34271d; background:#fffaf4 }
+#lvOpen .in-scale { background:#e3f4f1; color:#05695f }
+#lvBoard .active { background:var(--accent); color:white; box-shadow:0 0 0 2px white,0 0 0 4px #ff552d }
+#lvNumbers { padding:6px 0 }
+.lv-footer { padding:13px var(--pad); border-top:1px solid var(--line); font-size:.9rem; min-height:66px }
+.lv-footer b { flex:none }
+#lvSpots { gap:7px; flex-wrap:wrap; color:var(--muted) }
+#lvSpots button { color:var(--hot); background:var(--peach); padding:4px 10px }
+#live .rh-tip { margin:16px 0 6px }
+@media(max-width:860px) {
+  #live .heading { flex-direction:row; align-items:center; gap:6px }
+  #live .heading h1 { font-size:1.25rem }
+  #live select { font-size:.82rem; padding:7px 5px }
+  .lv-scale { gap:4px }
+  .lv-read { grid-template-columns:1fr 1fr; padding-block:10px; gap:8px }
+  #lvDegree { font-size:1rem }
+  #lvName { font-size:1.85rem }
+  .lv-graph { grid-column:1/-1; position:relative }
+  .lv-graph small { position:absolute; right:4px; top:0; font-size:.69rem }
+  #lvTrace { height:48px }
+  #lvBoard b { width:25px; font-size:.78rem }
+  #lvOpen { width:46px }
+  #lvOpen div { gap:4px }
+  #lvStatus { font-size:.77rem }
+  .lv-footer { align-items:flex-start; gap:6px }
+  .lv-footer b { padding-top:6px }
+  #lvSpots button { font-size:.8rem; padding:4px 6px; min-height:32px }
+  #lvSpots { font-size:.81rem }
+}
+
+#heardNote { color:var(--guide); font-variant-numeric:tabular-nums }
+#heardNote.outside { color:#ba3242 }
+#practice #neck .heard span,#practice #tuning button.heard { background:#007467; color:white; outline:2px solid white; outline-offset:1px; transform:none; box-shadow:0 0 0 4px #079484 }
+#practice #neck .heard.foreign span,#practice #tuning button.heard.foreign { background:#b72539; box-shadow:0 0 0 4px #bd3045 }
+#practice #neck .heard { z-index:3 }
+#tuner select,#tuName { appearance:auto; background:white; border:1px solid var(--line); border-radius:9px; font-size:.94rem; padding:8px 10px }
+.tu-options,.tu-tools { display:flex; align-items:center; gap:14px }
+.tu-options { min-width:0 }
+#tuPreset { max-width:36vw; flex:1; min-width:130px }
+#tuNew,#tuDelete { white-space:nowrap; flex:none }
+#tuNew { color:var(--hot) }
+#tuDelete { color:var(--muted) }
+.tu-main { border-top:1px solid var(--line); padding:18px var(--pad); font-variant-numeric:tabular-nums }
+.tu-tools { justify-content:space-between; color:var(--muted); font-size:.9rem }
+#tuRead { margin:10px auto 24px; text-align:center; color:var(--muted) }
+#tuNote { display:block; color:var(--ink); font-size:clamp(4rem,10vh,6.4rem); line-height:1.2; letter-spacing:-.04em }
+#tuDelta { font-weight:650; color:var(--ink); font-size:1.12rem }
+#tuRead.accurate :is(#tuNote,#tuDelta) { color:#007467 }
+.tu-scale { width:min(92%,660px); margin:24px auto 12px }
+.tu-ruler { height:44px; position:relative; background:linear-gradient(to right,transparent 47%,#d8f6ee 47% 53%,transparent 53%),repeating-linear-gradient(to right,#939ca9 0 1px,transparent 1px 25%) bottom/100% 95% no-repeat,repeating-linear-gradient(to right,#c1c7ce 0 1px,transparent 1px 5%) bottom/100% 52% no-repeat; border-right:1px solid #939ca9 }
+.tu-ruler:before,#tuNeedle { content:''; position:absolute; left:50%; top:0; bottom:0; background:#079484; width:2px; transform:translateX(-50%) }
+#tuNeedle { background:var(--accent); width:4px; border-radius:3px; top:-6px; bottom:-3px; transition:left .08s linear }
+#tuNeedle:before { content:''; position:absolute; width:12px; height:12px; background:inherit; border-radius:50%; left:-4px; top:-5px }
+.accurate #tuNeedle { background:#007467 }
+.tu-labels { display:flex; justify-content:space-between; font-size:.8rem; margin-top:7px }
+.tu-labels span { width:0; display:flex; justify-content:center }
+#tuStrings,#tuFields { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin:auto; max-width:820px }
+#tuStrings button { border:1px solid var(--line); padding:10px 0; flex-direction:column; gap:1px; font-size:.88rem; color:var(--muted) }
+#tuStrings strong { font-size:1.45rem; color:var(--ink) }
+#tuStrings button[aria-pressed=true] { background:var(--peach); border-color:var(--accent); color:var(--hot) }
+#tuStrings button[aria-pressed=true] strong { color:inherit }
+#tuPlay { margin:14px auto 0; padding:5px 16px; background:var(--bg) }
+#tuFields { grid-template-columns:repeat(3,1fr) }
+#tuFields label { display:grid; gap:4px; font-size:.9rem }
+#tuName { width:100%; margin:18px 0; cursor:text }
+@media(max-width:700px) {
+  #tuPreset { max-width:none; min-width:0 }
+  .tu-options,.tu-tools { gap:8px; font-size:.82rem }
+  .tu-tools .segment button { font-size:.8rem; padding:4px 6px }
+  #tuStrings { gap:4px }
+  #tuStrings button { font-size:.73rem }
+  #tuStrings strong { font-size:clamp(.88rem,4vw,1.2rem) }
+  #tuDelta { font-size:.94rem }
+  #tuRead { margin:15px auto }
+  #tuner select { font-size:.85rem; padding:8px 4px }
+}

@@ -1,0 +1,36 @@
+#echoRoom { padding:clamp(18px,4vw,44px) }
+#echoRoom h2 { font-size:1.4rem }
+#echoRoom p,.echo-labels { color:var(--muted); margin-top:12px }
+#echoSlots,.echo-labels,#echoChoices button { display:flex; align-items:center }
+#echoSlots { justify-content:center; margin:32px 0 14px; gap:16px }
+#echoSlots span { display:grid; place-items:center; background:#f4f6f9; border:1px dashed #b8bfca; color:#677383; font:700 2rem Arial; width:84px; height:84px; border-radius:22px }
+#echoSlots .current { color:var(--hot); background:var(--peach); border-color:var(--accent) }
+#echoSlots .known { background:#e0f6f1; color:#007363; border:1px solid #73c8bb }
+#echoMessage { text-align:center; font-weight:550; min-height:1.6em }
+#echoMessage.ok,#echoRoom #echoSource { color:#007363 }
+#echoMessage.miss { color:#b72539 }
+#echoRoom button:disabled { opacity:.48; color:var(--muted) }
+.echo-labels { justify-content:space-between; margin:36px 0 10px; font-size:.9rem }
+#echoChoices { display:grid; grid-template-columns:repeat(6,1fr); gap:10px }
+#echoChoices button { flex-direction:column; gap:5px; background:var(--bg); border:1px solid var(--line); padding:22px 4px }
+#echoChoices button:hover:not(:disabled) { background:var(--peach); border-color:var(--accent) }
+#echoChoices b { font:700 1.5rem Arial }
+#echoChoices span { font-size:.9rem; color:var(--muted) }
+#mapTry[aria-pressed=true] { color:#fff; background:#007363 }
+#mapTask.miss { color:#b72539 }
+#mapTask.ok { color:#007363 }
+#mapStage .trying span { outline:3px solid #fbc560; outline-offset:2px }
+@media(max-width:700px){
+  #echoRoom { padding:16px 12px }
+  #echoRoom .section-head { flex-wrap:wrap; gap:10px }
+  #echoRoom h2 { font-size:1.1rem }
+  #echoMessage { min-height:3.2em; text-wrap:balance }
+  #echoRoom p,#echoMessage { font-size:.9rem }
+  #echoSlots { margin:16px auto 12px; gap:8px }
+  #echoSlots span { width:62px; height:62px; font-size:1.35rem; border-radius:14px }
+  #echoRoom .actions { margin-top:12px; gap:6px }
+  #echoRoom .actions button { padding:8px; font-size:.88rem; gap:4px }
+  #echoChoices { grid-template-columns:repeat(3,1fr); gap:6px }
+  #echoChoices button { padding:12px 2px }
+  .echo-labels { font-size:.78rem; margin-top:20px; gap:4px }
+}

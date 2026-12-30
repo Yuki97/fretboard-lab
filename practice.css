@@ -1,0 +1,159 @@
+/* The learner's eye should stay on the current string. */
+#practice { scroll-margin-top:120px; --guide:#096f67; --row:clamp(44px,5.1vh,56px); --disc:calc(var(--row) - 12px) }
+#practice .toolbar { padding-block:15px }
+#practice .toolbar .switch { margin-left:3px }
+#boxes { position:relative }
+#practice .connect { min-height:49px; gap:20px }
+#bridge { gap:6px; min-height:32px; padding:0 10px; background:#f3f5f7; color:#384453; font-weight:550 }
+#bridge:hover,#bridge[aria-pressed=true] { color:var(--hot); background:var(--peach) }
+#bridge span { white-space:nowrap }
+#octaveCue,#scrollTip { color:var(--guide); font-size:.875rem; margin:0 0 10px }
+#scrollTip { padding-inline:var(--pad) }
+#noteGuide,#question { margin:0 var(--pad) 10px; border-top:1px solid var(--line); padding:10px 0 0 }
+#noteGuide { display:flex; justify-content:space-between; align-items:center; font-size:.94rem; gap:6px 16px; flex-wrap:wrap }
+#legend { gap:18px; font-size:.875rem; color:#555f6b }
+#legend span { display:flex; align-items:center; gap:7px; white-space:nowrap }
+#legend span::before { content:""; width:12px; height:12px; border-radius:50%; box-sizing:border-box }
+#rootKey::before { background:var(--accent) }
+#legend span:nth-child(2)::before { background:white; box-shadow:0 0 0 2px #363238,inset 0 0 0 2px white,inset 0 0 0 4px #363238 }
+#legend span:nth-child(3)::before { border:2px dashed var(--guide) }
+#routeCue { font-weight:550; font-variant-numeric:tabular-nums; color:var(--guide) }
+#practice .strings { align-items:center; justify-items:center }
+#practice .strings span { width:1.45rem; line-height:1.45rem; border-radius:50% }
+#practice .strings .active { background:var(--peach); color:#bf360d; font-weight:750 }
+#practice .band { height:5px }
+#neck .dim:not(.selected) span { background:#65574d; color:#f4efea; transform:scale(.74) }
+#neck .selected span,#neck .upcoming span { outline-offset:2px; box-shadow:0 0 0 2px #231b16,0 0 0 5px #251b17ae }
+#neck .selected span { outline:3px solid white }
+#neck .upcoming span { outline:2px dashed #83ffec }
+#neck .shared:is(.selected,.upcoming) span { outline-offset:2px }
+#neck .candidate span { background:#fff8eb55; border:2px solid #fffdf3; box-shadow:0 0 0 2px #2e201a99 }
+#neck .candidate.wrong span { background:#803b31 }
+#neck .candidate.hint span { background:#defaf6; border-color:#096f67; outline:2px solid #e0fffa }
+#neck .correct span { background:var(--guide); color:white }
+#neck .selected,#neck .upcoming { z-index:2 }
+#scroll { container-type:inline-size }
+#scroll.wide #neck { --disc:min(calc(var(--row) - 12px),max(34px,6cqi - 10px),50px) }
+#scroll.dense #neck { --disc:clamp(24px,min(calc(70cqi / var(--fret-count)),calc(var(--row) - 12px)),34px) }
+#scroll.dense>* { min-width:calc(var(--fret-count) * 38px) }
+#tuning button[aria-pressed=true] { outline:2px solid var(--hot); outline-offset:1px }
+#scroll.more-left { --left-fade:12px }
+#scroll.more-right { --right-fade:12px }
+#scroll:is(.more-left,.more-right) { mask-image:linear-gradient(90deg,transparent,#000 var(--left-fade,0px),#000 calc(100% - var(--right-fade,0px)),transparent) }
+#practice .fret-index { padding-block:8px 10px }
+#tuning::after { margin-top:8px }
+#practice .transport { min-height:86px; padding-block:14px }
+#practice .inspector { flex-wrap:nowrap }
+#note { white-space:nowrap }
+#coords { display:block; color:var(--ink); font-size:1rem; margin-top:0 }
+#detail { color:#606774; font-size:.88rem; margin-top:2px; font-weight:500 }
+.tone-tip { font-size:.87rem; color:var(--muted) }
+#reference { margin-top:20px }
+#practice .quiz-bar { min-height:81px; padding-block:13px; gap:14px }
+#feedback { color:#434c57 }
+#retry { color:var(--guide); background:#e8f7f4; padding:8px 12px }
+#practice .quiz-bar button { flex-shrink:0 }
+#progress { margin-left:auto }
+#practice .activity { white-space:nowrap }
+#practice .activity button { gap:6px }
+#practice .activity svg { color:inherit }
+#practice .activity [aria-pressed=true] svg { color:var(--hot) }
+
+@media(min-width:811px) and (max-height:820px) {
+  #practice .toolbar { padding-block:11px }
+  #practice .connect { min-height:43px }
+  #practice .heading { margin-bottom:9px }
+  #quick { margin-bottom:12px }
+  #practice .transport { min-height:75px; padding-block:9px }
+}
+.focus #practice { --row:clamp(44px,calc((100svh - 445px)/6),84px); --disc:min(50px,calc(var(--row) - 12px)) }
+@media(max-width:905px) {
+  #noteHz,#bridge .row-frets { display:none }
+  #quick { display:flex; overflow-x:auto; scrollbar-width:none; gap:16px; margin-bottom:12px }
+  #quick .shortcuts { flex:none }
+  #quick .shortcuts span { min-width:0; margin-right:4px }
+  #quick button { padding-inline:9px; outline-offset:-3px }
+  #practice .connect { gap:10px }
+  #practice .quiz-bar { flex-wrap:wrap; gap:8px; justify-content:space-between }
+  #feedback { width:100%; min-height:2.8em; line-height:1.4 }
+  #advance { margin-left:auto }
+  #legend { gap:12px }
+  #practice .inspector { gap:9px }
+}
+@media(max-width:810px) {
+  #practice .toolbar { padding-block:9px }
+  #practice .transport { padding-block:10px }
+  #practice .connect { padding-block:5px }
+  #practice .tempo { gap:14px }
+  #practice .heading { flex-direction:row; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px }
+  #practice #picker { font-size:1.42rem; justify-content:flex-start; gap:4px; text-align:left }
+  #practice h1 { min-width:0 }
+  #practice .activity button { padding-inline:8px; min-height:32px }
+  #practice .strings span { width:1.15rem; border-radius:6px }
+  #practice .quiz-bar { padding:10px 12px }
+  #question strong { font-size:1.05rem }
+  #question { gap:4px; margin-bottom:8px; padding-top:8px }
+  #feedback { font-size:.88rem }
+  #octaveCue,#scrollTip { margin-bottom:6px; font-size:.83rem }
+  #practice .fret-index { padding-block:5px 7px }
+  #tuning::after { margin-top:5px }
+  #noteGuide { font-size:.87rem; padding-top:8px; margin-bottom:8px }
+  #legend { font-size:.82rem }
+  #legend span { gap:5px }
+  #practice #bridge { margin:0 0 0 auto; white-space:nowrap; padding:0 7px; font-size:.84rem }
+}
+@media(max-width:650px) {
+  main:has(#practice:not([hidden])) { padding-block:12px 22px }
+  #practice { --row:clamp(37px,4.95svh,46px); --disc:calc(var(--row) - 12px) }
+  #practice .activity .wide-copy,#practice .activity svg { display:none }
+  #practice .activity button { font-size:.9rem; padding-inline:12px }
+  #practice .toolbar { gap:6px; padding-block:8px }
+  #practice .toolbar .switch { margin-left:0 }
+  #quick { margin-bottom:9px; gap:14px; mask-image:linear-gradient(90deg,#000 calc(100% - 12px),transparent) }
+  #quick button { font-size:.85rem; min-height:32px; padding-inline:8px }
+  #boxes,#boxes.nps { display:flex; gap:5px; overflow-x:auto; scrollbar-width:none }
+  #boxes button,#boxes.nps button { flex:1 0 59px; gap:0; padding:5px 0; outline-offset:-3px }
+  #boxes button svg { display:none }
+  #boxes small { margin:0 }
+  #practice .connect { min-height:40px; gap:5px 10px }
+  #keyline { margin:0; gap:10px }
+  #keyline span:only-child::before { display:none }
+  #keyline span { gap:3px }
+  #practice .connect:has(#join:checked) { display:grid; grid-template-columns:1fr auto }
+  #practice .connect:has(#join:checked) #keyline { grid-row:2; grid-column:1/-1; justify-self:center }
+  #practice .connect:has(#join:checked) #bridge { grid-area:1/2 }
+  #noteGuide { justify-content:center; gap:5px }
+  #heardNote { width:100%; text-align:center }
+  #legend { width:100%; justify-content:space-between; padding:0 3px }
+  #routeCue { text-align:center }
+  #coords { font-size:.91rem }
+  #detail { font-size:.81rem }
+  #note { font-size:1.55rem }
+  #practice .transport { gap:7px 4px; padding:10px }
+  #practice .controls { gap:3px }
+  #practice .controls button:not(.circle) { width:34px }
+  #practice .tempo { gap:4px }
+  #practice .quiz-bar { gap:6px }
+  #practice .quiz-bar button { gap:4px; font-size:.88rem }
+  #progress { font-size:.8rem }
+  #practice .stepper button { width:37px }
+  .focus #practice { --row:clamp(38px,calc((100svh - 450px)/6),56px) }
+}
+@media(max-width:380px) {
+  #practice #picker { font-size:1.2rem }
+  #practice .activity button { padding-inline:9px }
+  #practice .controls button:not(.circle) { width:30px }
+  #practice .inspector { gap:5px }
+  #practice .connect { gap:4px }
+  #boxes button,#boxes.nps button { flex-basis:54px }
+  #practice .connect .switch,#practice #bridge,#practice #keyline { font-size:.77rem }
+  #practice #bridge { gap:3px; padding-inline:4px }
+  #practice #bridge svg { width:14px }
+  #practice .quiz-bar button { padding-inline:6px }
+  #note { font-size:1.32rem }
+  #coords { font-size:.85rem }
+  #detail { font-size:.77rem }
+}
+@media(max-width:350px) {
+  #practice .connect:not(:has(#join:checked)) #bridge svg { display:none }
+}

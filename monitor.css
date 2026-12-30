@@ -1,0 +1,33 @@
+/* The headphone control moves with the connection control in every layout. */
+#lvPanel { display:flex; align-items:center; gap:5px }
+#lvPanel #ampQuick {
+  position:relative; justify-content:center; padding:0; width:40px; flex:none; min-height:40px;
+  background:#f5f6f8; border:1px solid var(--line); color:#596473; border-radius:11px;
+}
+#lvPanel #ampQuick:hover { border-color:#b7c0ce; color:var(--ink) }
+#lvPanel #ampQuick[aria-pressed=true] { background:#007467; color:white; border-color:#007467 }
+#ampQuick[aria-pressed=true]::after {
+  content:''; position:absolute; right:4px; top:4px; width:6px; height:6px;
+  background:#adffeb; border-radius:50%;
+}
+#lvPanel #ampQuick.silent { background:#525c69; border-color:#525c69 }
+#ampQuick.silent::after { width:24px; height:2px; top:50%; right:auto; transform:rotate(-45deg); background:white; box-shadow:0 0 0 1px #525c69 }
+#sidebar #lvPanel #guitarConfig { padding:0 8px; gap:7px }
+.compact-nav #lvPanel { flex-direction:column }
+.compact-nav #sidebar #ampQuick { width:100% }
+#mobileHeader #lvPanel { width:150px }
+#mobileHeader #ampQuick { width:34px; min-height:34px }
+#mobileHeader:has(#ampQuick[aria-pressed=true]) { position:sticky; top:0; z-index:5 }
+@media(max-width:375px){
+  #mobileHeader .brand { display:none }
+  #mobileHeader #lvPanel { width:144px }
+}
+#ampGlobal { border-top:1px solid var(--line); padding:12px 0; font-size:.89rem }
+#ampGlobal>div,#ampGlobal label { display:flex; align-items:center; justify-content:space-between; gap:8px }
+#ampGlobal label { margin:7px 0; color:#535e6c }
+#ampTrim { flex:1; height:26px; accent-color:#007467; appearance:auto }
+#ampGlobal output { text-align:right; min-width:2em; font-variant-numeric:tabular-nums }
+#ampGlobalTip { line-height:1.5; font-size:.86rem; min-height:3em; color:#475566 }
+#ampEnable,#ampPersonal button { background:#e9f7f5; color:#006e60; padding:5px 10px; font-size:.875rem }
+#ampEnable[aria-pressed=true] { color:white; background:#007467 }
+#ampEnable:disabled,#ampPersonal button:disabled { background:#f0f2f5; color:#69717d }

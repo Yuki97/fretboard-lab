@@ -1,0 +1,64 @@
+#theory #exTopics { grid-template-columns:repeat(4,minmax(0,1fr)) }
+#exTop,#exChoices,#exControls,#exResult,#exNotes,#exStrings div { display:flex; align-items:center; gap:8px }
+#exTop { justify-content:space-between; flex-wrap:wrap }
+#exTop h2 { font-size:1.3rem }
+#exChoices { flex-wrap:wrap }
+#exChoices button,#exAlt { padding:7px 14px; border:1px solid var(--line); font-size:.9rem }
+#exChoices [aria-pressed=true],#exWheel [aria-pressed=true] { color:var(--hot); background:var(--peach); border-color:var(--accent) }
+#exPrompt,#exResult span,#exStatus { color:var(--muted); font-size:.91rem }
+#exPrompt { margin:8px 0 16px }
+#exBody { background:#f6f8fa; border-radius:14px; padding:18px; display:flex; justify-content:center; gap:6%; align-items:center }
+#exDetails { width:100%; max-width:740px; text-align:center; min-width:0 }
+#exResult,#exNotes,#exControls { justify-content:center; flex-wrap:wrap }
+#exResult strong { font-size:1.45rem }
+#exNotes { margin:14px auto; min-height:55px }
+#exNotes button { background:white; border:1px solid var(--line); flex-direction:column; font:700 1.16rem Arial; width:10%; min-width:32px; gap:4px; padding:7px 0 }
+#exNotes small { color:var(--muted); font-size:.81rem }
+#exNotes .different { color:var(--teal); background:#e4f7f3; border-color:#9bd3ca }
+#exNotes .playing,#exNotes .playing small { color:white; background:var(--teal) }
+#exPlay,#exAlt { min-height:42px; gap:6px }
+#exAlt { background:white }
+#exControls button:disabled { opacity:.5; cursor:default }
+#exStatus { height:20px; margin:6px 0 -10px; color:var(--teal) }
+#exBoard { display:grid; grid-template-columns:54px minmax(0,1fr); margin-top:18px }
+#exStrings div { height:var(--row); color:var(--muted); font-size:.84rem }
+#exBoard button { min-height:0; padding:0; height:var(--row) }
+#exBoard button span { font:600 .89rem Arial; color:#f2edeb; background:#514439; display:grid; place-items:center; width:calc(var(--row) - 6px); aspect-ratio:1; border-radius:50% }
+#exStrings button span { background:#eef1f5; color:#515b66 }
+#exBoard .selected span { background:var(--teal); color:white; box-shadow:0 0 0 1px white }
+#exBoard .root span { background:var(--accent) }
+#exBoard .playing span,#exBoard button:hover span { outline:2px solid white; outline-offset:1px; box-shadow:0 0 0 4px var(--teal) }
+#exFrets { padding-block:6px 10px }
+#exWheel { flex:none; width:min(35%,295px); min-width:252px; aspect-ratio:1; position:relative; display:grid; place-items:center }
+#exWheel:before { content:''; position:absolute; inset:9%; border-radius:50%; border:2px solid #b9dad4 }
+#exWheel button { position:absolute; transform:translate(-50%,-50%); width:16%; aspect-ratio:1; background:white; border-radius:50%; border:1px solid var(--line); font-weight:700 }
+#exWheel div { text-align:center }
+#exWheel strong { display:block; font-size:1.8rem; color:var(--teal) }
+#exWheel small { font-size:.9rem }
+@media(max-width:850px){
+  #exBody.circle-view { flex-direction:column; gap:10px }
+  #exBoard { grid-template-columns:41px minmax(0,1fr) }
+  #exStrings div { gap:3px }
+  #exBoard button span { width:25px; font-size:.75rem }
+  #exChoices { gap:5px }
+  #exChoices button { padding:6px 9px }
+  #exBody { padding:12px 6px }
+  #exNotes { gap:4px }
+  #exNotes button { min-width:0; flex:1; max-width:60px; font-size:.95rem }
+}
+@media(max-width:650px){
+  #theory .heading { flex-wrap:wrap; gap:8px }
+  #labMode { order:3; width:100% }
+  #labMode button { flex:1 }
+  #theory #exTopics button { min-height:38px; font-size:.8rem }
+  #exTop h2 { font-size:1.05rem }
+  #exPrompt,#exResult span,#exStatus { font-size:.81rem }
+  #exResult strong { font-size:1.16rem }
+  #exResult { gap:5px }
+  #exPlay,#exAlt { padding:6px 10px; font-size:.82rem }
+  #exChoices button { font-size:.79rem }
+  #exBoard { margin-top:12px; grid-template-columns:36px minmax(0,1fr) }
+  #exBoard button span { width:23px; font-size:.72rem }
+  #exStrings div { gap:2px }
+  #exNotes { margin-block:8px }
+}

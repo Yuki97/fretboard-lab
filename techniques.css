@@ -1,0 +1,65 @@
+#techniques { --row:clamp(29px,4vh,39px); --line-h:18px; --gutter:48px }
+#techniques .heading { margin-bottom:16px }
+#techList,.tech-intro,.tech-cue,#techCompare,#techPlay { display:flex; align-items:center; gap:10px }
+#techList { margin-bottom:16px; flex-wrap:wrap }
+#techList button { border:1px solid var(--line); background:white; padding:9px 18px; gap:10px }
+#techList b { color:var(--muted); font:700 .95rem Arial }
+#techList button[aria-pressed=true] { background:var(--peach); border-color:#ff956e }
+#techList button[aria-pressed=true],#techList button[aria-pressed=true] b { color:var(--hot) }
+.tech-intro,.tech-cue,.tech-board,.tech-score,.tech-player { padding-inline:var(--pad) }
+.tech-intro { justify-content:space-between; padding-block:18px; border-bottom:1px solid var(--line) }
+#techTitle { font-size:1.35rem }
+#techTitle small { font:500 .94rem Arial; margin-left:6px; color:var(--muted) }
+#techMove { margin:6px 0 0; line-height:1.55 }
+#techCompare,.tech-cue strong { flex:none; color:#007568; background:#e9f8f4; padding:8px 15px; border-radius:8px }
+.tech-cue { padding-block:10px; font-size:.92rem; font-weight:550 }
+.tech-cue strong { padding:5px 10px }
+.tech-board,.tech-score { display:grid; grid-template-columns:var(--gutter) minmax(0,1fr) }
+#techStrings div { display:flex; height:var(--row); gap:6px; color:var(--muted); align-items:center; font-size:.81rem }
+#techStrings b,#techNeck b { place-self:center; display:grid; place-items:center; width:calc(var(--row) - 6px); aspect-ratio:1; border-radius:50%; background:white; font:700 .95rem Arial }
+#techStrings b { width:22px; background:var(--bg) }
+#techniques .lit { background:var(--accent); color:white; box-shadow:0 0 0 2px white }
+#techFrets { padding-block:5px }
+.tech-score { padding-block:8px; border-top:1px solid var(--line) }
+#techTab { grid-template-columns:repeat(4,1fr) }
+#techTab span { grid-template-columns:1fr }
+#techTab i { font-size:.95rem }
+.tech-player { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding-block:14px; border-top:1px solid var(--line) }
+#techPlay { min-width:124px }
+.tech-player label { justify-self:end }
+#techSpeed { justify-self:start }
+#techSpeed:after { content:'BPM'; font:600 .82rem Arial; color:var(--muted); margin:0 6px }
+#techInfo,#techWarning { color:var(--muted); font-size:.87rem; margin:0 }
+@media(max-width:750px) {
+  #techniques { --pad:10px; --gutter:36px; --row:28px; --line-h:16px }
+  #techniques .heading { flex-direction:column; align-items:stretch; gap:9px; margin-bottom:8px }
+  #techGroups button,#techSpeed button { font-size:.84rem; padding-inline:4px; flex:1 }
+  #techList { gap:5px; margin-bottom:9px }
+  #techList button { flex:auto; padding:6px; gap:5px; font-size:.83rem }
+  #techList b { font-size:.81rem }
+  .tech-intro { display:block; position:relative; padding-block:10px }
+  #techTitle { font-size:1rem; max-width:calc(100% - 92px); min-height:28px }
+  #techTitle small { font-size:.8rem; display:inline-block; margin:0 }
+  #techCompare { position:absolute; top:6px; right:8px; padding:6px; font-size:.8rem; gap:4px }
+  #techMove,.tech-cue,#techInfo { font-size:.84rem }
+  .tech-cue,.tech-score { padding-block:5px }
+  #techStrings div { gap:2px }
+  .tech-player { padding-block:9px; display:flex; justify-content:space-between; gap:4px }
+  #techPlay { min-width:0; font-size:.87rem; padding:9px 12px; gap:4px }
+  #techSpeed:after { font-size:.68rem; margin:0 2px }
+  .tech-player label { font-size:.82rem; gap:4px }
+}
+@media(max-width:365px) {
+  #techSpeed:after { display:none }
+  #techPlay { padding:8px }
+}
+
+#techniques .rh-tip { margin:14px 0 6px }
+#techTab small { color:#007568; font-size:.91rem }
+#techTab .now small { color:var(--hot) }
+@media(max-width:750px) {
+  #techniques .studio { display:flex; flex-direction:column }
+  .tech-intro { order:-2 }
+  .tech-player { order:-1; border-top:none; border-bottom:1px solid var(--line) }
+  #techTab i { font-size:.85rem }
+}

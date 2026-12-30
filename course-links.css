@@ -1,0 +1,20 @@
+#lessonList details+details { border-top:1px solid var(--line) }
+#lessonList summary { padding:10px; cursor:pointer; font-size:.94rem; font-weight:600 }
+#lessonList summary::marker { color:var(--muted); font-size:.82rem }
+#lessonList summary span { float:right; color:var(--muted); font-weight:500; font-size:.875rem }
+#lessonList details[open] { padding-bottom:8px }
+#lessonList details button { text-align:left; gap:8px; line-height:1.4; min-height:40px }
+#lessonList details button:nth-child(4) { margin:0; border:0 }
+#lessonLaunch { margin-top:16px; padding:10px 16px; font-size:.94rem }
+#lessonLaunch:not(.primary),#lessonTask button:last-child { background:#e9f7f5; color:#006e60 }
+#lessonTask { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; padding:12px 16px; margin-bottom:20px; background:white; border:1px solid var(--line); border-radius:14px; font-size:.94rem }
+#lessonTask div:first-child { flex:1 1 350px }
+#lessonTask b { color:var(--hot) }
+#lessonTask p { color:#475362 }
+#lessonTask div:last-child { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+#lessonTask button { padding:6px 12px; font-size:.9rem }
+@media (max-width:680px){
+  #lessonTask { margin-bottom:14px; padding:10px 12px; font-size:.9rem }
+  #lessonTask div:last-child { width:100%; justify-content:space-between }
+  #lessonTask button { padding-inline:8px }
+}

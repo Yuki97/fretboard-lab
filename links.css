@@ -1,0 +1,45 @@
+/* Keep the input and master controls in reach while browsing the rooms. */
+#sidebar nav { overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; min-height:0; flex:1; padding-bottom:10px }
+#sidebar nav section+section { margin-top:15px }
+#sidebar nav button { min-height:36px }
+#sidebar h2 { padding-bottom:4px; color:#687384 }
+#sidebar #lvPanel { margin-bottom:10px }
+#sidebar .brand,#tools { flex:none }
+#sidebar nav button:focus-visible { outline-offset:-3px }
+#sidebar .brand { min-height:60px }
+#tools { padding-top:6px }
+#sidebar #tools button { min-height:35px }
+#backToSong,#jamScale,#tuningBadge,#songLearn button,#songKey button { color:#006e60; background:#e9f7f5; font-size:.9rem; line-height:1.45; padding:6px 12px }
+#backToSong,#tuningBadge { margin-bottom:14px; text-align:left; overflow-wrap:anywhere; max-width:100% }
+#tuningBadge { background:#fff2e8; color:#95451e }
+#jamScale { margin-left:auto; white-space:nowrap }
+#songLearn { display:flex; flex-wrap:wrap; gap:5px }
+#songLearn button,#songKey button { min-height:26px; padding:2px 7px; font-size:inherit; gap:4px }
+#songKey { column-gap:12px }
+#songKey button+button { margin-left:-8px }
+#songKey button { background:transparent; text-decoration:underline; text-underline-offset:4px }
+#practice #tuning button { font-size:.9rem }
+@media(max-width:1080px) {
+  #drawer { width:min(96vw,410px) }
+  #drawer #sidebar nav section { display:grid; grid-template-columns:1fr 1fr; gap:4px }
+  #drawer h2 { grid-column:1/-1; padding-left:6px }
+  #drawer #sidebar nav button { padding:0 6px; gap:6px; min-height:39px; font-size:.91rem; margin:0 }
+  #drawer #tools { display:flex; flex-wrap:wrap }
+  #drawer #tools button { width:50%; padding:0 6px; gap:6px }
+}
+@media(max-width:810px){
+  #practice .heading { flex-wrap:wrap }
+  #jamScale { order:3; margin:0; font-size:.85rem; min-height:30px }
+}
+@media(max-width:380px){
+  #drawer #sidebar { padding-inline:8px }
+  #drawer #sidebar nav button { font-size:.84rem }
+}
+@media(max-height:510px){
+  #sidebar nav { min-height:136px }
+  #sidebar .brand { min-height:42px }
+}
+
+@media(max-width:650px){
+  #jamNeck.wide-jam b { font-size:.8rem; width:min(6vw,26px) }
+}
