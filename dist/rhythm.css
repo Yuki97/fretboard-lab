@@ -1,0 +1,234 @@
+/* Other rehearsal rooms share the hint style. */
+.rh-tip { display:flex; align-items:center; color:#4f5966; font-size:.95rem; gap:9px }
+.rh-tip svg,#rhWarning { color:var(--hot) }
+#rhythm {
+  --teal:#077f76; --cue:var(--hot); --pulse:var(--accent); --tint:var(--peach); --light:#ffe4d7;
+  font-variant-numeric:tabular-nums;
+}
+#rhythm.rh-listening { --cue:#00685e; --pulse:#078578; --tint:#e7f8f4; --light:#c8efe7 }
+#rhythm.preparing,#rhythm.finished { --cue:#465670; --pulse:#536889; --tint:#ebf0f7 }
+#rhythm .heading { margin-bottom:18px }
+#rhPatterns { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:10px; margin-bottom:18px }
+#rhPatterns button { flex-direction:column; gap:3px; padding:9px 0; background:white; border:1px solid #dce0e5; border-radius:12px; font-size:.94rem }
+#rhPatterns button svg { height:37px; color:#565e69; max-width:100% }
+#rhPatterns button:hover { border-color:var(--accent) }
+#rhPatterns button[aria-pressed=true] { color:var(--hot); border-color:#ff9067; background:var(--peach) }
+#rhPatterns button[aria-pressed=true] svg { color:var(--hot) }
+.rh-head,.rh-name,.rh-source,.rh-audio,.rh-settings,.rh-footer,.rh-coach,#rhAction { display:flex; align-items:center; gap:14px }
+.rh-head { padding:18px var(--pad) 12px; flex-wrap:wrap }
+.rh-name b { padding:5px 10px; background:#f0f2f5; border-radius:7px; font:700 1rem/1.4 Arial; letter-spacing:.05em }
+#rhSummary,.rh-footer { color:var(--muted); font-size:.9rem }
+.rh-source { gap:10px; margin-left:auto }
+#rhListen { font-size:.9rem; padding:0 10px; gap:6px; color:var(--teal) }
+#rhListen svg { width:18px; height:18px }
+#rhListen:is(:hover,[aria-pressed=true]) { background:#e8f7f4 }
+.rh-coach { margin:0 var(--pad) 16px; gap:11px; color:#434d5a }
+#rhPhase { background:var(--tint); color:var(--cue); padding:4px 10px; border-radius:7px; font-size:.9rem; text-align:center; flex:none; min-width:4.7rem }
+#rhTip { line-height:1.55 }
+#rhScore {
+  --staff:100px; --symbol:80px; --counts:41px; --arrow:40px; --caption:28px;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:0 var(--pad); border-radius:13px; overflow:hidden;
+  border:1px solid #dce1e6; background:#fafbfc;
+}
+.rh-beat { position:relative; display:grid; grid-template-columns:repeat(var(--division),minmax(0,1fr)) }
+.rh-beat>svg { position:absolute; z-index:1; width:200%; height:var(--symbol); top:calc(var(--counts) + (var(--staff) - var(--symbol))/2); color:#262b36 }
+.rh-beat button {
+  display:grid; grid-template-columns:100%; grid-template-rows:var(--counts) var(--staff) 14px var(--arrow) var(--caption);
+  justify-items:center; align-items:center; gap:0; padding-bottom:10px; border-radius:0;
+  position:relative; outline-offset:-3px;
+}
+.rh-beat button:before { content:''; position:absolute; left:0; top:0; bottom:0; border-left:1px dashed #dce1e6 }
+.rh-beat button:first-child:before { border-left:1px solid #cbd2da }
+.rh-beat:first-child button:first-child:before { border:0 }
+@media(hover:hover) { .rh-beat button:hover { background:#edf1f6 } }
+.rh-beat button b { width:100%; font:600 1rem/var(--counts) Arial; color:#5d6878; background:#eef1f5 }
+.rh-beat button:first-child b { color:#313844; font-size:1.18rem; font-weight:700 }
+.rh-beat button strong { grid-row:4; font:600 2rem/1.2 Arial; color:var(--teal) }
+.rh-beat button small { grid-row:5; font-size:.9rem; line-height:1.2; color:#485362; white-space:nowrap }
+.rh-beat button:is(.hold,.rest) strong { font-size:1.14rem; color:#697381 }
+.rh-beat button.accent strong { font-weight:900; color:#3e469f }
+.rh-beat button.in-beat b { background:var(--light); color:var(--cue) }
+.rh-beat button.current { background:var(--tint) }
+.rh-beat button.current b { color:white; background:var(--pulse) }
+.rh-beat button.current :is(strong,small) { color:var(--cue) }
+.rh-beat .rh-length,.rh-beat .rest:after {
+  grid-row:3; grid-column:1; pointer-events:none; justify-self:start; position:relative; z-index:1;
+  margin-left:5px; width:calc(var(--length,1)*100% - 10px); height:6px; border-radius:5px; background:#9acec6;
+}
+.rh-beat .rest:after { content:''; height:0; border-bottom:2px dashed #939dac }
+.rh-beat button.sounding .rh-length { background:linear-gradient(90deg,var(--pulse) var(--fill,0%),var(--light) var(--fill,0%)); box-shadow:inset 0 0 0 1px var(--pulse) }
+.rh-beat button.current.rest:after { border-color:var(--pulse) }
+.rh-beat .accent .rh-length { height:9px; background:#7179bf }
+.rh-cue,.rh-player { display:grid; align-items:center; grid-template-columns:1fr auto 1fr; gap:16px; padding:18px var(--pad) }
+#rhAction { font-weight:650; font-size:1.05rem; gap:12px }
+#rhAction b { display:grid; place-items:center; height:48px; width:48px; color:var(--cue); background:var(--tint); border-radius:13px; font:650 1.5rem/1 Arial; flex:none }
+.rh-cue small { display:block; font-weight:450; font-size:.9rem; color:var(--muted); margin-top:2px }
+#rhProgress { width:clamp(165px,24vw,290px); display:flex; position:relative; padding-bottom:16px; color:var(--muted); font:600 1rem/1 Arial }
+#rhProgress span { flex:1; text-align:center }
+#rhProgress .on { color:var(--cue) }
+#rhProgress:after {
+  content:''; position:absolute; inset:auto 0 0; height:7px; border-radius:4px;
+  background:linear-gradient(to right,var(--pulse) var(--elapsed),#e1e5ea var(--elapsed));
+  mask:repeating-linear-gradient(90deg,transparent 0 3px,#000 3px calc(25% - 3px),transparent calc(25% - 3px) 25%);
+}
+#rhRound { text-align:right; color:var(--cue); font-size:1.04rem }
+.rh-player { border-top:1px solid var(--line) }
+.rh-settings { justify-self:start; gap:10px }
+#rhTempo { appearance:textfield; color:var(--ink); width:3.4ch; font:650 1.06rem Arial; text-align:center; cursor:text }
+#rhTempo::-webkit-inner-spin-button,#rhTempo::-webkit-outer-spin-button { appearance:none }
+.rh-player .controls { position:relative }
+#rhReset { position:absolute; left:calc(100% + 8px); color:var(--muted) }
+#rhReset svg { width:19px }
+.rh-audio { justify-self:end; gap:18px }
+.rh-footer { margin:17px 0 12px; gap:24px; flex-wrap:wrap }
+#rhKey { margin-left:auto }
+#rhWarning { margin-top:14px }
+#rhSubLabel { font-style:normal }
+@media(max-width:980px) {
+  #rhPatterns { gap:6px }
+  #rhPatterns button { font-size:.875rem }
+  .rh-source .segment button { padding-inline:9px; flex:auto }
+  .rh-name,.rh-head { gap:8px }
+  .rh-audio { gap:10px }
+  #rhScore { --staff:86px; --symbol:70px }
+  .rh-player .controls { gap:10px }
+  .rh-settings { gap:6px }
+  #rhLimit { padding-left:8px; padding-right:24px }
+  .rh-settings .select svg { right:5px }
+}
+@media(max-width:860px) {
+  #rhPatterns { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #rhPatterns button { flex-direction:row; gap:7px; padding:8px 0 }
+  #rhPatterns button svg { height:29px; width:43px }
+  #rhScore.dense { grid-template-columns:repeat(2,minmax(0,1fr)); --staff:62px; --symbol:58px; --counts:32px; --arrow:30px; --caption:23px }
+  .dense .rh-beat:nth-child(n+3) { border-top:1px solid #d1d6dd }
+  .rh-player .controls { gap:5px }
+  .rh-player,.rh-cue { gap:8px; padding-block:13px }
+  .rh-head { padding-block:13px 10px }
+  .rh-coach { margin-bottom:12px }
+  #rhSummary { display:none }
+  #rhythm .stepper button { width:27px }
+  #rhythm .switch { gap:5px; white-space:nowrap }
+}
+@media(min-width:701px) and (max-height:810px) {
+  main:has(#rhythm:not([hidden])) { padding-block:14px }
+  #rhythm .heading,#rhPatterns { margin-bottom:12px }
+  #rhPatterns button { padding-block:5px }
+  .rh-head { padding-block:12px 8px }
+  .rh-coach { margin-bottom:11px }
+  .rh-cue,.rh-player { padding-block:12px }
+  #rhScore { --staff:78px; --symbol:70px; --counts:36px; --arrow:34px; --caption:25px }
+  #rhScore.dense .rh-beat button { padding-bottom:5px }
+  .rh-footer { margin-block:12px }
+}
+@media(max-width:700px) {
+  .rh-tip { font-size:.82rem; align-items:start }
+  main:has(#rhythm:not([hidden])) { padding-block:11px 18px }
+  #rhythm { --pad:11px }
+  #rhythm .heading { flex-direction:column; align-items:stretch; gap:8px; margin-bottom:9px }
+  #rhMode button { flex:1; font-size:.9rem; min-height:33px; padding-inline:4px }
+  #rhPatterns { margin-bottom:10px; gap:5px }
+  #rhPatterns button { flex-direction:column; gap:1px; padding-block:4px; font-size:.875rem; border-radius:9px }
+  #rhPatterns button svg { height:24px; width:auto }
+  #rhythm .studio { display:grid; grid-template-columns:1fr auto }
+  .rh-head,.rh-settings { display:contents }
+  .rh-name { margin:9px 0 6px var(--pad); gap:7px }
+  .rh-name b { font-size:.82rem; padding:3px 6px }
+  .rh-name h2 { font-size:1rem }
+  #rhSummary { display:block; font-size:.8rem }
+  #rhListen { margin:9px var(--pad) 6px 0; padding:0; min-height:32px; gap:4px; font-size:.875rem }
+  #rhListen svg { width:16px }
+  .rh-coach,.rh-source,#rhScore,.rh-player,.rh-cue { grid-column:1/-1 }
+  .rh-coach { gap:8px; margin-bottom:10px; min-height:42px }
+  #rhPhase { padding:4px 6px; font-size:.875rem; min-width:3.75rem }
+  #rhTip { font-size:.875rem; line-height:1.45 }
+  #rhScore,#rhScore.dense { --staff:62px; --symbol:57px; --counts:30px; --arrow:28px; --caption:22px; border-radius:9px }
+  #rhScore.dense { --staff:46px; --symbol:44px; --counts:26px; --arrow:23px; --caption:19px }
+  #rhScore .rh-beat button { grid-template-rows:var(--counts) var(--staff) 10px var(--arrow) var(--caption); padding-bottom:6px }
+  #rhScore .rh-beat button b { font-size:.95rem }
+  .rh-beat button strong { font-size:1.4rem }
+  .rh-beat button small { font-size:.875rem }
+  .rh-beat button:is(.hold,.rest) strong { font-size:.95rem }
+  .rh-beat .rh-length { height:4px }
+  .rh-player,.rh-cue { padding-block:10px; grid-template-columns:1fr auto; gap:8px }
+  #rhProgress { grid-row:2; grid-column:1/-1; width:100%; font-size:.81rem; padding-bottom:10px }
+  #rhProgress:after { height:5px }
+  #rhAction,#rhRound { font-size:.91rem }
+  #rhAction { gap:7px }
+  #rhAction b { height:36px; width:36px; border-radius:9px; font-size:1.25rem }
+  .rh-cue small { font-size:.82rem }
+  .rh-player .controls { grid-area:1/1; justify-self:start; gap:9px }
+  .rh-player .stepper { grid-area:1/2; justify-self:end }
+  .rh-settings .select { grid-area:2/1; justify-self:start }
+  .rh-audio { grid-area:2/1/3/3; gap:11px }
+  #rhLimit { height:34px; font-size:.875rem }
+  #rhReset { left:calc(100% + 3px) }
+  .rh-source { order:1; width:100%; padding:10px var(--pad); border-top:1px solid var(--line); justify-content:space-between; gap:6px }
+  .rh-source .segment button,#rhString { font-size:.875rem; min-height:29px }
+  .rh-source .segment button { padding-inline:8px }
+  #rhString { height:36px; padding:0 24px 0 8px }
+  .rh-source .select svg { right:5px }
+  #rhythm .switch,.rh-footer { font-size:.875rem }
+  .rh-footer { margin:13px 0; gap:9px 16px }
+  #rhKey { margin-left:0 }
+}
+@media(max-width:540px) {
+  #rhScore.pent:has(button:nth-child(2)) { --caption:34px }
+  #rhScore.pent:has(button:nth-child(2)) small span { display:block }
+}
+@media(max-width:400px) {
+  #rhythm { --pad:8px }
+  #rhPatterns button { font-size:.82rem }
+  #rhythm .stepper button { width:26px }
+  .rh-source .segment button { padding-inline:6px }
+  .rh-audio { gap:9px }
+  #rhythm .switch { font-size:.83rem }
+}
+@media(max-width:360px) {
+  #rhPatterns button { font-size:.75rem }
+  #rhSummary { display:none }
+  .rh-player .controls { gap:4px }
+  #rhReset { left:100% }
+  #rhString { padding:0 19px 0 5px }
+  .rh-source .segment button,#rhString { font-size:.8rem }
+  #rhythm .switch { font-size:.8rem; gap:3px }
+  .rh-audio { gap:6px }
+  #rhythm .switch span { width:28px }
+  #rhythm .switch input:checked+span:after { transform:translateX(9px) }
+  #rhLimit { padding-left:5px; padding-right:21px; font-size:.8rem }
+}
+@media(max-width:700px) and (max-height:810px) {
+  main:has(#rhythm:not([hidden])) { padding-top:6px }
+  #rhPatterns button svg { display:none }
+  #rhPatterns button { min-height:35px }
+  #rhythm .heading { flex-direction:row; align-items:center; margin-bottom:6px; gap:6px }
+  #rhythm h1 { font-size:clamp(1.12rem,5.7vw,1.5rem) }
+  #rhMode button { flex:auto; padding-inline:8px }
+  .rh-cue,.rh-player { padding-block:7px; gap:6px }
+  #rhProgress { font-size:0; padding-bottom:5px }
+  .rh-name,#rhListen { margin-block:5px 3px }
+  .rh-coach { margin-bottom:6px }
+  #rhScore .rh-beat button { padding-bottom:4px }
+  #rhScore.dense { --staff:38px; --symbol:37px; --counts:24px }
+  #rhScore.dense .rh-beat button { grid-template-rows:var(--counts) var(--staff) 8px 22px 18px }
+}
+@media(max-width:540px) and (max-height:810px) {
+  #rhScore.pent.dense .rh-beat button { grid-template-columns:36% 64%; grid-template-rows:var(--counts) var(--staff) 8px 36px }
+  #rhScore.pent.dense .rh-beat button :is(b,.rh-length) { grid-column:1/-1 }
+  #rhScore.pent.dense .rh-beat button strong { grid-column:1; font-size:1.05rem }
+  #rhScore.pent.dense .rh-beat button small { grid-area:4/2; font-size:.8rem }
+  #rhScore.pent.dense .rh-beat .hold strong { grid-column:1/-1 }
+  #rhScore.pent.dense .rh-beat .hold small { display:none }
+}
+@media(max-width:360px) and (max-height:810px) {
+  #rhMode button { padding-inline:5px; font-size:.82rem }
+}
+@media(min-width:701px) and (max-width:860px) and (max-height:810px) {
+  #rhScore.dense { --staff:48px; --symbol:46px; --counts:28px; --arrow:26px; --caption:20px }
+  #rhScore.dense .rh-beat button strong { font-size:1.4rem }
+}
+@media(min-width:861px) and (max-width:1240px) {
+  #rhScore.pent.dense { --caption:36px }
+  #rhScore.pent.dense small span { display:block }
+}

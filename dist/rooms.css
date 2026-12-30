@@ -1,0 +1,88 @@
+.room-name,.map-intro { display:flex; align-items:center }
+.map-intro { gap:18px; justify-content:space-between }
+.audition,.map-intro button { color:#007669; gap:6px; font-size:.92rem; flex-shrink:0; padding:6px 10px; background:#eaf8f5 }
+.audition svg { width:18px }
+.audition:hover,.map-intro button:hover,.audition[aria-pressed=true] { background:#cff2ec }
+.room-tip { margin:0 2px 12px; font-size:.92rem; line-height:1.5 }
+.room-tip p { margin:0 }
+#jam .room-tip { margin-top:0 }
+.map-intro { margin:14px var(--pad) 0; font-size:.93rem; color:#475364 }
+.lab-progress { color:#087467; font-size:.9rem; margin:0 0 12px; font-weight:550 }
+#library .actions { margin:12px 0 }
+.string-help { margin:18px 0 8px; font-size:.86rem; color:var(--muted) }
+#instructions button:focus { background:var(--peach); color:var(--hot) }
+.listening .select { display:inline-flex; width:fit-content; gap:12px; color:var(--muted); align-items:center }
+#pairs .answer { border-color:#087467; background:#eaf8f5 }
+#pairs button:focus-visible { outline-offset:3px }
+#earResult { margin-bottom:0; color:#066f63; font-weight:550 }
+#ear .actions { justify-content:center }
+#pairs strong { font-size:1.1rem }
+@media(max-width:695px) {
+  .room-tip { font-size:.81rem; margin:0 2px 8px; gap:6px; align-items:flex-start }
+  .room-tip svg { width:16px; height:19px }
+  .room-name h1 { font-size:1.28rem }
+  .audition,.map-intro button { min-height:34px; font-size:.84rem }
+  .map-intro,.lab-progress { font-size:.82rem; gap:8px }
+  #library .heading,#ear .heading { margin-bottom:10px }
+  #chordList { margin-bottom:10px }
+  #diagram svg { width:min(90%,215px) }
+  #diagram p,#chordNotes { margin:5px 0; line-height:1.4 }
+  .chord-copy { text-align:center }
+  .chord-copy .actions { justify-content:center }
+  #library .chord-copy h2 { font-size:1.18rem }
+  #library .chord-view { padding:12px }
+  #ear .listening { padding:15px }
+  #ear .listening p { font-size:.9rem; line-height:1.55; margin:10px auto }
+  #pairs { margin-top:12px }
+  #pairs span { font-size:clamp(.92rem,4vw,1.1rem) }
+  #pairs small { font-size:.76rem }
+  #phrases,#riffs { --row:29px; --line-h:17px }
+  .phrase-bar,.riff-head { padding-block:6px }
+  #riffs .phrase-score,.phrase-score { padding-block:3px }
+  .phrase-player { padding-block:6px }
+  #changeSequence { padding-block:7px }
+  .chord-pair { gap:6px; margin-bottom:6px }
+  .grip>div svg { max-width:146px }
+  #jamTarget { white-space:nowrap }
+}
+@media(max-width:695px) and (max-height:760px) {
+  :is(#changes,#phrases,#riffs,#jam) .heading { gap:4px; margin-bottom:5px }
+  .lesson-levels:not(#labTopics) { margin-bottom:6px }
+  .room-tip { font-size:.78rem }
+  #phrases,#riffs { --row:26px; --line-h:16px }
+  #phrases .lesson-levels button,#riffs .lesson-levels button { min-height:42px; padding-block:2px }
+  .grip>div svg { max-width:118px }
+  #changes .change-symbols { display:none }
+  .change-time { padding-block:4px }
+}
+
+.quick-start { display:none }
+.room-name { justify-content:flex-start; gap:10px }
+.room-name h1 { margin-right:auto }
+:is(#phrases,#riffs) .tab-bar button { position:relative; overflow:visible }
+.tab-bar button.attack:after,.tab-bar button.rest:after {
+  content:''; position:absolute; top:23px; left:5%; height:3px; width:calc(var(--beats)*100% - 10%);
+  border-radius:3px; background:#99cbc5; pointer-events:none; z-index:1
+}
+.tab-bar button.sounding:after { background:var(--accent) }
+.tab-bar button.rest:after { background:none; border-top:2px dashed #89929d }
+@media(max-width:960px), (max-height:780px) {
+  .quick-start { display:inline-flex; min-height:34px; padding:5px 12px; gap:5px; font-size:.9rem }
+  .quick-start svg { width:14px }
+}
+@media(max-width:695px) {
+  .room-name { gap:7px }
+  .map-inspector { padding-block:10px }
+  #intervalMap .studio { display:flex; flex-direction:column }
+  #mapScroll,#mapPan { order:1 }
+  .map-inspector { border-bottom:1px solid var(--line); margin-bottom:10px }
+  .map-audio button { min-height:38px }
+  #jam .jam-status { gap:5px }
+}
+@media(max-width:355px) {
+  .room-name h1 { font-size:1.08rem }
+  .room-name button { padding:4px 7px }
+  #jam .jam-status strong { display:none }
+}
+
+@media(min-width:696px) { #changeCue { min-width:185px; font-size:1rem } }

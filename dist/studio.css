@@ -1,0 +1,61 @@
+/* Guided practice */
+.lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(285px,28%); gap:22px; align-items:start }
+#lessonCount,.lesson-key,#lessonStatus { color:#596473; font-size:.93rem }
+.lesson-top { padding:var(--pad) var(--pad) 20px }
+#lessonChapter { color:var(--hot); font-size:.94rem }
+#lessonTitle { margin:7px 0; font-size:clamp(1.35rem,2vw,1.75rem) }
+#lessonTip,#lessonGoal { line-height:1.7; color:#475362 }
+.lesson-read,.lesson-bar,.lesson-finish { display:flex; align-items:center; gap:12px }
+.lesson-read,.lesson-finish { justify-content:space-between }
+.lesson-read { padding:12px 16px; border-radius:10px; margin:0 var(--pad); background:#f4f6f8; flex-wrap:wrap; gap:4px }
+#lessonTarget { color:#006e60 }
+#lessonTab { display:grid; grid-template-columns:18px repeat(8,1fr); margin:14px var(--pad) 10px; font-variant-numeric:tabular-nums }
+#lessonTab>* { display:grid; grid-template-rows:repeat(8,clamp(23px,3.4vh,34px)); width:100%; align-items:center; justify-content:stretch; gap:0 }
+#lessonTab>div { grid-template-rows:repeat(6,clamp(23px,3.4vh,34px)); align-self:center; color:var(--muted); font-size:.87rem }
+#lessonTab button:nth-child(6) { border-left:2px solid #b9c1cc; border-radius:0 9px 9px 0 }
+#lessonTab button span { display:grid; place-items:center; height:100%; background:linear-gradient(#acb3bf,#acb3bf) center / 100% 1px no-repeat }
+#lessonTab b { background:white; font-size:1.2rem; width:1.55em; border-radius:7px }
+#lessonTab small { color:#536173; font-size:.9rem }
+#lessonTab button:is(:hover,.current) { background:var(--peach) }
+#lessonTab .current b { color:white; background:var(--hot) }
+#lessonTab .current small { color:var(--hot) }
+.lesson-key { padding:0 var(--pad) 20px; text-align:center; font-size:.875rem }
+.lesson-bar,.lesson-finish { border-top:1px solid var(--line); padding:18px var(--pad); flex-wrap:wrap }
+.lesson-bar .stepper { margin-left:auto; font-size:.92rem }
+#lessonFinish,#lessonVerify { padding:10px 15px; color:#006e60; background:#e9f7f5 }
+#lessonVerify[aria-pressed=true] { background:#006e60; color:white }
+.lesson-finish>div { flex:1; min-width:160px }
+.lesson-layout aside { padding:18px 10px 10px }
+.lesson-layout aside h2 { font-size:1.05rem; padding:0 12px 12px }
+#lessonList button { width:100%; justify-content:start; gap:12px; min-height:43px; padding:5px 10px; font-size:.94rem }
+#lessonList button:nth-child(3n+4) { margin-top:9px; border-top:1px solid var(--line) }
+#lessonList b { font-size:.85rem; color:var(--muted) }
+#lessonList button[aria-pressed=true] { color:#c63510; background:var(--peach) }
+#lessonList span { margin-left:auto; color:#007363; font-size:.8rem; flex-shrink:0 }
+@media(max-width:920px){
+  .lesson-layout { grid-template-columns:minmax(0,1fr) }
+  .lesson-layout aside { order:2 }
+}
+@media(max-width:680px){
+  .lesson-read { flex-direction:column; align-items:stretch }
+  .lesson-read { min-height:77px; justify-content:center }
+  #lessonVerify,#lessonPlay { padding:10px 7px; font-size:.9rem; gap:5px }
+  #lessonTab { margin-inline:10px }
+  #lessonTab b { font-size:1rem }
+  .lesson-bar { gap:8px }
+  .lesson-bar>button { flex:1 }
+  .lesson-bar .stepper { margin:auto }
+  .lesson-key { text-align:left }
+  .lesson-finish>div { flex-basis:100% }
+  #lessonFinish { width:100% }
+  #lessonCount { font-size:.85rem }
+}
+
+@media(max-width:680px){
+  #course .heading { flex-direction:row; align-items:center }
+  #lessonPlay,#lessonVerify { flex-basis:40%; white-space:nowrap }
+  .lesson-bar { padding-block:12px }
+  .lesson-top { padding-block:14px }
+  .lesson-read { min-height:80px }
+  .lesson-key { padding-bottom:12px }
+}

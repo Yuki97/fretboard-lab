@@ -1,0 +1,45 @@
+const paths = {
+  lesson:'M2 8l10-5 10 5-10 5zM6 10v6q6 5 12 0v-6M22 8v7',
+  amp:'M3 4h18v16H3zM3 10h18M7 7h.1M11 7h.1M15 7h.1M7 15h10',
+  layers:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
+  plug:'M9 3v5m6-5v5M5 8h14M6 8v4a6 6 0 0 0 12 0V8M12 18v4',
+  tuner:'M4 18a10 10 0 1 1 16 0H4ZM12 18l4-9M12 5v2M5 9l2 1M19 9l-2 1',
+  score:'M12 6Q8 3 2 5v15q5-2 10 0 5-2 10 0V5q-6-2-10 1v14M5 9h4m6 0h4M5 13h4m6 0h4',
+  flask:'M8 3h8M10 3v6L4 19q-1 2 1.5 2h13q2.5 0 1.5-2L14 9V3M8 13q2-1 4 0t4 0',
+  riff:'M13 2 4 14h7l-1 8L20 9h-8z',
+  menu:'M3 5h18M3 12h18M3 19h18',
+  panel:'M3 4h18v16H3zM10 4v16M6.5 8v8',
+  changes:'M4 4h16v16H4zM9 4v16m6-16v16M4 12h16M8 8h2m4 8h2',
+  band:'M3 10v4m4.5-9v14M12 2v20m4.5-14v8M21 5v14',
+  drums:'M3 9q9 5 18 0v9q-9 5-18 0zM3 9q9-5 18 0M7 11v8m10-8v8M1 2l9 5m12-5-8 6',
+  bass:'M13 8c-2-3-6-1-6 2 0 2-4 1-5 4a6 6 0 0 0 8 8c3-1 2-5 4-5 3 0 5-4 2-6zM10 14 21 3m-2-1 3 3M6 15l3 3',
+  keys:'M2 5h20v14H2zM6 5v8h2V5m3 0v8h2V5m3 0v8h2V5M7 13v6m5-6v6m5-6v6',
+  tab:'M2 5h20M2 10h5m5 0h10M2 15h13m5 0h2M2 20h20M9 8v4m8 1v4',
+  music:'M9 17V5l12-2v12M9 9l12-2M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',
+  metro:'M9 3h6l5 18H4L9 3ZM6 16h12M12 16l8-12m-5 4 4 3',
+  restart:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+  distance:'M3 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M8.4 15.1l7.2-6.2M6 10V6h4m8 8v4h-4',
+  neck:'M2 5h20v14H2z M2 10h20M2 14h20M8 5v14M15 5v14',
+  chord:'M4 4h16v16H4z M4 10h16M4 15h16M9 4v16M15 4v16 M14 10h2M8 15h2',
+  waves:'M2 10v4m5-9v14M12 2v20M17 6v12m5-9v6',
+  pick:'M3 7c0-5 18-5 18 0s-6 14-9 14S3 12 3 7Z M8 9l7-3',
+  target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M12 2v3m0 14v3M2 12h3m14 0h3',
+  sound:'M11 4 5.5 9H2v6h3.5l5.5 5z M15 8q4 4 0 8M18 5q7 7 0 14',
+  muted:'M11 4 5.5 9H2v6h3.5l5.5 5z M16 10l5 5m0-5-5 5',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 3q-1 .5-1 2 M12 17h.1',
+  down:'m6 9 6 6 6-6',
+  expand:'M4 9V4h5M15 4h5v5M4 15v5h5m6 0h5v-5',
+  shrink:'M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5',
+  prev:'M5 5v14 M19 5 9 12l10 7z',
+  next:'M19 5v14 M5 5l10 7-10 7z',
+  play:'M6 4.5q0-1.5 1.5-.7l13 7.4q1.4.8 0 1.6l-13 7.4q-1.5.8-1.5-.7z',
+  pause:'M6 5h4v14H6zM14 5h4v14h-4z',
+  loop:'m16 2 4 4-4 4 M20 6H7a4 4 0 0 0-4 4v2m5 10-4-4 4-4 M4 18h13a4 4 0 0 0 4-4v-2',
+  plus:'M5 12h14M12 5v14', minus:'M5 12h14', close:'M6 6l12 12M6 18 18 6',
+  bulb:'M9 21h6M9 17c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8z'
+};
+export function icon(name) {
+  const fill = ['prev','next','play','pause'].includes(name)?'currentColor':'none';
+  return `<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
+}
+document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));

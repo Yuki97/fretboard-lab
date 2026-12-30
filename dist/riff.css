@@ -1,0 +1,91 @@
+#riffs { --teal:#087d70; --row:clamp(31px,4.1vh,44px); --label-w:64px; --line-h:clamp(18px,2.2vh,23px); font-variant-numeric:tabular-nums; scroll-margin-top:120px }
+#riffs .heading { margin-bottom:16px }
+.riff-head,#riffCue,#riffOpen div { display:flex; align-items:center }
+.riff-head { gap:26px; padding:14px var(--pad) }
+#riffCue { gap:12px; font-weight:650; min-width:204px }
+#riffCue b { display:grid; place-items:center; color:var(--hot); background:var(--peach); width:48px; height:46px; border-radius:12px; font:700 1.5rem Arial }
+#riffCue small { display:block; font-size:.89rem; font-weight:500; color:var(--muted) }
+#riffNext { color:var(--teal); font-size:.93rem; font-weight:600 }
+#riffLoop { margin-left:auto }
+#riffBoard { display:grid; grid-template-columns:var(--label-w) minmax(0,1fr); padding:0 var(--pad) }
+#riffOpen { font:500 .91rem Arial; color:var(--muted) }
+#riffOpen div { height:var(--row); gap:9px }
+#riffOpen .active { color:var(--hot); font-weight:bold }
+#riffOpen div>span,#riffOpen button { width:calc(var(--row) - 5px); height:calc(var(--row) - 5px); border-radius:8px; display:grid; place-items:center; background:#f3f5f7; color:#68707c }
+#riffBoard button { min-height:0; outline-offset:-2px }
+#riffOpen button { background:#fff; box-shadow:0 0 0 1px #c6cbd2; color:var(--ink) }
+#riffOpen button span,#riffNeck button span { font:700 1rem Arial }
+#riffNeck button span { width:calc(var(--row) - 7px); aspect-ratio:1; border-radius:50%; display:grid; place-items:center; color:var(--ink); background:white; box-shadow:0 1px 6px #16090077 }
+#riffOpen .soon,#riffNeck .soon span { background:var(--teal); color:white }
+#riffOpen .now,#riffNeck .now span { background:var(--accent); color:white; outline:2px solid white; outline-offset:1px }
+#riffOpen .now { box-shadow:0 0 0 4px #ffb198 }
+#riffOpen button:hover,#riffNeck button:hover span { box-shadow:0 0 0 3px #ffad91 }
+#riffFrets,#riffOpen small { display:grid; padding:6px 0 8px; line-height:20px }
+#riffOpen small { display:block; margin-left:17px; font-size:.8rem }
+#riffWindow { overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory }
+#riffTab { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+#riffs .tab-labels { grid-template-rows:27px repeat(6,var(--line-h)) 26px 23px; padding-right:12px }
+#riffTab button { grid-template-rows:27px calc(6 * var(--line-h)) 26px 23px }
+#riffTab button span { grid-template-columns:1fr }
+#riffTab i { font-size:1rem; padding-block:0; min-width:20px }
+#riffTab small { font-size:.9rem }
+#riffTab .rest small,#riffTab .hold small { font-size:.79rem }
+#riffTab em { justify-self:center; width:5px; height:5px; background:#b3bac4; border-radius:50% }
+#riffTab em.kick { width:11px; height:11px; background:#344357 }
+#riffTab em.snare { width:17px; height:7px; border-radius:3px; background:var(--teal) }
+#riffTab .now em { background:var(--accent) }
+#riffTab.no-drums em { opacity:.2 }
+#riffMode { justify-self:end }
+#riffMode button { padding-inline:13px }
+#riffReset { position:absolute; left:calc(100% + 6px); color:var(--muted) }
+#riffRound,#riffLimit,#riffLegend { font-size:.875rem; color:var(--muted) }
+#riffRound.your-turn { color:var(--teal); font-weight:700 }
+#riffs.trading .phrase-player { background:#edf9f6; border-radius:0 0 18px 18px }
+#riffs.trading .stepper { background:white }
+#riffTempo,#riffCap { width:3.3ch; font:650 1rem Arial; appearance:textfield; cursor:text; color:var(--ink); text-align:center }
+#riffCap { width:5ch; background:white; border:1px solid var(--line); padding:4px; border-radius:6px }
+#riffs input::-webkit-inner-spin-button,#riffs input::-webkit-outer-spin-button { appearance:none }
+#riffLegend { margin-left:auto }
+#riffWarning { color:var(--hot); margin-top:12px }
+@media(max-width:1200px) {
+  #riffMode button,#riffLoop button { padding-inline:9px }
+  #riffs .phrase-tempo { flex-direction:column; gap:4px; justify-self:start }
+  .riff-head { gap:12px }
+}
+@media(max-width:870px) {
+  #riffMode button,#riffLoop button { font-size:.86rem; padding-inline:6px }
+  #riffCue { min-width:176px; font-size:.9rem; gap:7px }
+  #riffNext { font-size:.85rem }
+  #riffLegend { margin-left:0 }
+}
+@media(max-width:695px) {
+  #riffs { --pad:11px; --label-w:48px; --row:31px; --line-h:18px }
+  #riffs .heading { flex-direction:column; align-items:stretch; gap:9px; margin-bottom:9px }
+  #riffLevels { grid-template-columns:repeat(5,1fr) }
+  #riffPieces button { flex:1; min-height:30px; font-size:.88rem }
+  .riff-head { flex-wrap:wrap; gap:8px; padding:10px var(--pad); justify-content:space-between }
+  #riffCue { min-width:0; font-size:.86rem }
+  #riffCue b { width:36px; height:35px; font-size:1.1rem }
+  #riffCue small,#riffNext { font-size:.8rem }
+  #riffLoop { order:-1; width:100% }
+  #riffLoop button { flex:1; min-height:28px }
+  #riffOpen div { gap:6px }
+  #riffFrets,#riffOpen small { padding:3px 0 }
+  #riffOpen small { margin-left:12px }
+  #riffTab { width:200% }
+  #riffs .tab-labels { padding-right:5px }
+  #riffRound { position:absolute; top:14px; right:var(--pad); text-align:right; max-width:65px; font-size:.8rem }
+  #riffs .switch,#riffLimit,#riffLegend { font-size:.82rem }
+  #riffs .phrase-options { gap:10px 14px }
+}
+@media(max-width:380px) {
+  #riffs { --pad:7px; --label-w:46px }
+  #riffNext { font-size:.74rem }
+  #riffMode button { font-size:.79rem; padding-inline:4px }
+  #riffs .switch { gap:4px }
+  #riffs .switch span { width:27px }
+  #riffRound { max-width:54px }
+}
+@media(max-width:355px) {
+  #riffNext { width:100%; text-align:right }
+}

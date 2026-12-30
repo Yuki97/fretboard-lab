@@ -1,0 +1,16 @@
+.DS_Store
+.openai/
+.env
+.env.*
+node_modules/
+coverage/
+*.log
+
+# Personal scores and recordings
+*.gp
+*.gp[345x]
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.mid
