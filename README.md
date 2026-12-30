@@ -67,6 +67,12 @@ node --test tests/*.mjs
 
 提交问题时请附浏览器版本、操作步骤和预期结果。涉及真琴输入时请注明声卡和输入通道，避免上传个人录音或无权分享的谱件。
 
+## 发布到 GitHub Pages
+
+`main` 分支上的 [GitHub Actions 工作流](.github/workflows/test.yml) 负责测试。线上版本由 GitHub Pages 从 `gh-pages` 分支的根目录发布，合并到 `main` 后需要单独更新发布分支。
+
+发布前请运行上面的测试。将通过测试的 `dist/` **目录内容**同步到 `gh-pages` 根目录，确保 `index.html` 位于顶层。保留空文件 `.nojekyll`，把仓库的 `LICENSE` 复制为 `LICENSE.txt`，并保留 `vendor/` 下的第三方许可。推送发布分支后，在 [Actions](https://github.com/Yuki97/fretboard-lab/actions?query=branch%3Agh-pages) 查看部署结果。
+
 ## 许可
 
 本项目原创部分采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，按[上游 1.0 文本](https://github.com/the-shop/mitnc/tree/main/versions/MITNC-1.0)公开源码。该许可排除 Anthropic 等指定主体，使用和再分发前请阅读完整条款。
