@@ -6,11 +6,13 @@
 
 **[在线练习](https://yuki97.github.io/fretboard-lab/)** · [指板练习](https://yuki97.github.io/fretboard-lab/#practice) · [音色实验室](https://yuki97.github.io/fretboard-lab/#amp) · [曲目练习](https://yuki97.github.io/fretboard-lab/#songs)
 
+[本地运行](#本地运行) · [真琴输入指南](docs/guitar-input.md) · [数据与隐私](#数据与隐私)
+
 ![A 小调五声音阶，第 1 型从第 6 弦 5 品开始](docs/images/practice.png)
 
 ## 先弹三个音
 
-打开「指板练习」，选 **A 小调五声**，点亮「连接下一型」。在最粗的第 6 弦上依次点第 **5、8、10** 品，听 A、C、D。第 8 品的 C 同时属于两个指型。再换到第 5 弦，找找两种颜色交接的地方。
+打开「指板练习」，选 **A 小调五声**，打开「连接下一型」。在最粗的第 6 弦上依次点第 **5、8、10** 品，听 A、C、D。第 8 品的 C 同时属于两个指型。再换到第 5 弦，找找两种颜色交接的地方。
 
 没带琴时可以直接点指板试听。手边有琴的话，打开「找音挑战」，试着换一根弦弹出同一个音。
 
@@ -53,7 +55,19 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 - **识别范围**　当前识别单音。相同音高可能来自不同弦，程序无法仅凭音高确定你按的位置。
 - **效果处理**　箱体采用滤波模拟。监听延迟与设备和浏览器有关。无法加载 AudioWorklet 时，噪声门会单独停用。
-- **曲谱与隐私**　音频输入在本地处理。曲库和进度保存在当前浏览器，清除站点数据可能丢失，请保留原谱。仓库不附带个人曲谱。旧版 GP3–GP5 和 GPX 请先转为 GP 7 / 8。
+- **曲谱格式**　支持 Guitar Pro 7 / 8 的六弦吉他谱。旧版 GP3–GP5 和 GPX 请先转为 GP 7 / 8。
+
+## 数据与隐私
+
+练习室在浏览器里分析琴声和解析曲谱，不录制或上传输入音频，也不上传导入的乐谱。无需授予麦克风权限就能点按指板、试听音色和读谱。
+
+| 数据 | 保存位置与清理方法 |
+| --- | --- |
+| 吉他输入 | 授权后实时处理。关闭「吉他输入」停止采集，浏览器的网站设置可以撤销权限 |
+| GP 谱、文件名和小节进度 | 保存在当前浏览器。在「曲目练习 → 本地曲库」点「移除」可删除浏览器里的副本和进度，磁盘上的原文件保留 |
+| 输入设备标识、通道、调弦、音色和跟练进度 | 保存在浏览器的站点数据中。清除前请备份原谱，清除后本地曲库也会一起移除 |
+
+公开站点由 [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) 托管，GitHub 会记录访问者 IP。浏览器按[同源规则](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy#cross-origin_data_storage_access)隔离数据，同一域名下仅路径不同的 Pages 项目可能共享存储。处理私人曲谱时，建议[在本地运行](#本地运行)，使用独立的浏览器配置。
 
 ## 开发与测试
 
@@ -65,7 +79,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 node --test tests/*.mjs
 ```
 
-提交问题时请附浏览器版本、操作步骤和预期结果。涉及真琴输入时请注明声卡和输入通道，避免上传个人录音或无权分享的谱件。
+提交问题时请附浏览器版本、操作步骤和预期结果。公开截图前请遮住设备名、曲名、账号和文件路径。请勿附上私人录音或无权分享的谱件。
 
 ## 发布到 GitHub Pages
 

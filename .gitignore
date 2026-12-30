@@ -8,9 +8,29 @@ coverage/
 
 # Personal scores and recordings
 *.gp
-*.gp[345x]
+*.gp[1-8]
 *.wav
 *.mp3
 *.m4a
 *.flac
 *.mid
+
+# Local exports, credentials and browser test profiles
+*.gpx
+*.midi
+*.musicxml
+*.mxl
+*.aiff
+*.ogg
+*.aac
+*.webm
+*.mov
+*.mp4
+*.sqlite*
+*.pem
+*.key
+*.p12
+*.pfx
+.playwright/
+playwright-report/
+test-results/
