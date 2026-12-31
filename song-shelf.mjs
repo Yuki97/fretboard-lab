@@ -8,7 +8,7 @@ export function songShelf({pause,open,reset}) {
   function select(entry) {
     active=entry;
     previous=null;
-    saved(entry?'已存本机':'拖入 .gp 文件 · 仅存本机');
+    saved(entry?'已存本机':'拖入 GP 谱 · 仅存本机');
   }
   function remember(index,track,rate) {
     if(!active || (previous?.index===index && previous.track===track && previous.rate===rate)) return;
@@ -32,7 +32,7 @@ export function songShelf({pause,open,reset}) {
     try {
       const entries=await listSongs();
       list.replaceChildren();
-      if(!entries.length) list.textContent='还没有曲谱。导入一份 .gp 文件就能开始。';
+      if(!entries.length) list.textContent='还没有曲谱。导入一份 Guitar Pro 曲谱就能开始。';
       for(const item of entries) {
         const row=document.createElement('div');
         const song=document.createElement('button'),remove=document.createElement('button');
