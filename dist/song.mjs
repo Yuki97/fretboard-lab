@@ -1,3 +1,4 @@
+import {playOrder} from './song-order.mjs';
 const quarter=960;
 export function ticks(value,dots=0,num=1,den=1) {
   const base=['Whole','Half','Quarter','Eighth','16th','32nd','64th','128th','256th'].indexOf(value);
@@ -11,11 +12,11 @@ export function ticks(value,dots=0,num=1,den=1) {
 export function makeTrack(info,measures) {
   let time=0;
   const active=new Map();
-  const bars=measures.map(({bpm,num,den,events,section})=>{
+  const bars=measures.map(({bpm,num,den,events,section,repeatStart,repeatEnd,endings})=>{
     if(!(bpm>=10 && bpm<=500 && Number.isInteger(num) && num>=1 && num<=64 && [1,2,4,8,16,32,64].includes(den)))
       throw Error('无法识别速度或拍号');
     const unit=60/bpm/quarter,beat=4*quarter/den,span=num*beat;
-    const bar={start:time,end:time+span*unit,bpm,num,den,section,beat:beat*unit,events:[]};
+    const bar={start:time,end:time+span*unit,bpm,num,den,section,repeatStart,repeatEnd,endings,beat:beat*unit,events:[]};
     const rows=new Map([[0,[]]]);
     for(const event of events) {
       const at=Math.round(event.tick);
@@ -29,7 +30,9 @@ export function makeTrack(info,measures) {
       const written=group.filter(e=>e.notes.length);
       const rhythm=(written.length?written:group).reduce((a,b)=>!a||b.length<a.length?b:a,null);
       const roll=group.find(e=>e.roll);
-      const row={start,beat:at/beat,notes:[],hint:group.map(e=>e.hint).filter(Boolean).join(' · '),
+      const ornament=group.find(e=>e.grace);
+      const anchor=ornament?.anchor??rhythm?.anchor??at;
+      const row={start,beat:anchor/beat,grace:ornament?.grace,graceIndex:ornament?.graceIndex,notes:[],hint:group.map(e=>e.hint).filter(Boolean).join(' · '),
         rhythm:rhythm && {value:rhythm.value,length:rhythm.length,dots:rhythm.dots,tuplet:rhythm.tuplet},
         roll:roll?.roll,brush:roll?.brush,pick:group.find(e=>e.pick)?.pick};
       for(const [key,n] of active) if(n.end<start-.001) active.delete(key);
@@ -58,7 +61,7 @@ export function makeTrack(info,measures) {
     time=bar.end;
     return bar;
   });
-  return {...info,bars,duration:time};
+  return {...info,bars,duration:time,order:playOrder(bars)};
 }
 
 export function scheduleBar(track,index,offset,last,speed,restart=true) {

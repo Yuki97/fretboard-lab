@@ -10,9 +10,9 @@ export function songShelf({pause,open,reset}) {
     previous=null;
     saved(entry?'已存本机':'拖入 GP 谱 · 仅存本机');
   }
-  function remember(index,track,rate) {
-    if(!active || (previous?.index===index && previous.track===track && previous.rate===rate)) return;
-    previous={index,track,rate};
+  function remember(index,track,rate,cursor) {
+    if(!active || (previous?.index===index && previous.track===track && previous.rate===rate && previous.cursor===cursor)) return;
+    previous={index,track,rate,cursor};
     const song=active;
     savePosition(song.id,previous).then(()=>{
       if(active===song) saved('已记住第 '+(index+1)+' 小节');

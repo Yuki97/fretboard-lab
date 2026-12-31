@@ -8,6 +8,7 @@ const values=['Whole','Half','Quarter','Eighth','16th','32nd','64th','128th','25
 export function expression(row) {
   const notes=row.notes.filter(n=>n.start===row.start);
   const marks=[];
+  if(row.grace) marks.push(['倚',row.grace==='BeforeBeat'?'拍前倚音':'拍上倚音']);
   if(row.pick) marks.push(row.pick==='Up'?['↑','上拨']:['↓','下拨']);
   if(notes.some(n=>n.palm)) marks.push(['P.M.','掌根闷音']);
   if(notes.some(n=>n.ring)) marks.push(['l.r.','让音延续']);
@@ -45,6 +46,7 @@ function countAt(beat,tuplet) {
 export function rhythms(bar) {
   const compound=bar.den===8 && bar.num>3 && bar.num%3===0;
   const rows=bar.events.map(e=>{
+    if(e.grace) return {grace:true,depth:0,count:'',tuplet:1,bucket:-1};
     const r=e.rhythm||{};
     const depth=r.value?values.indexOf(r.value)-2:Math.round(Math.log2(960/(r.length||960)));
     const tuplet=r.tuplet||1;
@@ -80,6 +82,7 @@ function rest(depth) {
 
 export function rhythmMark(s) {
   let html='';
+  if(s.grace) return '<em class="tab-rhythm grace-mark" aria-hidden="true">♪</em>';
   if(s.rest) html=rest(s.depth);
   else if(s.depth===-2) html='<u class="whole"></u>';
   else {

@@ -1,3 +1,4 @@
+import {placeGraces} from './song-order.mjs';
 import {legacyFormat} from './gp-legacy.mjs';
 import { makeTrack, ticks } from './song.mjs';
 
@@ -87,9 +88,9 @@ export function parseScore(xml,filename) {
     if(type==='SyncPoint' && (+text(a,'Bar') || +text(a,'FrameOffset') || text(a,'ModifiedTempo')!==text(a,'OriginalTempo'))) aligned=false;
   }
   if(doc.querySelector('MasterBar Repeat, MasterBar AlternateEndings, MasterBar Directions')) {
-    warnings.add('按谱面顺序练习，不展开反复记号'); aligned=false;
+    aligned=false;
+    if(doc.querySelector('MasterBar Directions')) warnings.add('未展开 D.C.、D.S. 等跳转指令');
   }
-  if(doc.querySelector('Beat GraceNotes')) warnings.add('略过装饰音');
   const tracks=[];
   let column=0,problem;
   for(const [trackIndex,track] of [...table(doc,'Tracks').values()].entries()) {
@@ -108,11 +109,12 @@ export function parseScore(xml,filename) {
           const bar=bars.get(text(m,'Bars').split(/\s+/)[slot]);
           const events=[];
           for(const voice of refs(text(bar,'Voices'))) {
-            let tick=0;
+            let tick=0,previous;
+            const group=[];
             for(const id of refs(text(voices.get(voice),'Beats'))) {
               if(++count>60000) throw Error('谱面太长');
               const b=beats.get(id);
-              if(b.querySelector('GraceNotes')) continue;
+              const grace=text(b,'GraceNotes');
               const rhythm=rhythms.get(b.querySelector('Rhythm').getAttribute('ref'));
               const tuplet=rhythm.querySelector('PrimaryTuplet');
               const value=text(rhythm,'NoteValue');
@@ -122,13 +124,28 @@ export function parseScore(xml,filename) {
               const played=refs(text(b,'Notes')).map(n=>readNote(notes.get(n),tuning,capo));
               const hint=text(b,'FreeText').replace(/\s+/g,' ').slice(0,32);
               const brush=direction(prop(b,'Brush')||text(b,'Brush'));
-              events.push({tick,length,value,dots,tuplet:division,notes:played,hint,
-                roll:direction(text(b,'Arpeggio'))||brush,brush:!!brush,pick:direction(prop(b,'PickStroke'))});
+              const entry={tick,length,value,dots,tuplet:division,notes:played,hint,
+                roll:direction(text(b,'Arpeggio'))||brush,brush:!!brush,pick:direction(prop(b,'PickStroke'))};
+              if(grace){
+                if(group.length>=16) throw Error('连续装饰音过多');
+                group.push({...entry,grace});
+                continue;
+              }
+              placeGraces(events,group,entry,previous);
+              events.push(entry);
+              previous=entry;
               tick+=length;
             }
+            if(group.length) warnings.add('略过没有后续主音的装饰音');
           }
           const section=[text(m,'Section Letter'),text(m,'Section Text')].filter(Boolean).join(' ').slice(0,64);
-          return {num,den,bpm,events,section};
+          const repeat=m.querySelector('Repeat');
+          const repeatStart=repeat?.getAttribute('start')==='true';
+          const repeatEnd=repeat?.getAttribute('end')==='true'?Number(repeat.getAttribute('count')||2):0;
+          const endings=text(m,'AlternateEndings').split(/[\s,]+/).filter(Boolean).map(Number);
+          if(!Number.isInteger(repeatEnd) || repeatEnd<0 || repeatEnd>64 ||
+            endings.some(n=>!Number.isInteger(n) || n<1 || n>64)) throw Error('反复记号超出范围');
+          return {num,den,bpm,events,section,repeatStart,repeatEnd,endings};
         });
         if(measures.some(m=>m.events.some(e=>e.notes.length)))
           tracks.push(makeTrack({name:text(track,'Name')||'吉他 '+column,tuning,capo,trackIndex,staffIndex},measures));

@@ -8,6 +8,7 @@ import { hardware, fretColumns } from './neck.mjs';
 import { basicName } from './music.mjs';
 import { silence, sound } from './audio.mjs';
 import { importGP } from './gp.mjs';
+import {playOrder} from './song-order.mjs';
 import { demoTrack } from './song.mjs';
 import { playSong, previewNotes } from './song-player.mjs';
 
@@ -42,7 +43,17 @@ export function initSongs() {
   const shelf=songShelf({pause,open,reset:()=>{++loading; install(demo); warn('');}});
   const follow=sheetView($('Sheet'),jump,preview);
   let track,index=0,event=0,mode=0,rate=1,loop=false,stop,media,url,loading=0,finished=false;
-  let first=0,last=0;
+  let first=0,last=0,order,cursor=0;
+  function locate() {
+    if(order.visits[cursor]?.index===index) return;
+    const pass=order.visits[cursor]?.pass;
+    const same=order.visits.findIndex(v=>v.index===index && v.pass===pass);
+    cursor=same>=0?same:order.visits.findIndex(v=>v.index===index);
+    if(cursor<0) {
+      order=playOrder(track.bars,first,last,false);
+      cursor=index-first;
+    }
+  }
   const row=()=>track.bars[index].events[event];
   const warn=message=>{status.textContent=message;};
   const gain=()=>{ if(media) media.volume=Number(volume.value)/100; };
@@ -70,12 +81,20 @@ export function initSongs() {
     });
   }
   function barButtons() {
-    $('Prev').disabled=index<=(mode===2?first:0);
-    $('NextBar').disabled=index>=(mode===2?last:track.bars.length-1);
+    $('Prev').disabled=mode===0?cursor===0:index<=(mode===2?first:0);
+    $('NextBar').disabled=mode===0?cursor===order.visits.length-1:index>=(mode===2?last:track.bars.length-1);
   }
   function bounds() {
     if(mode===0) { first=0; last=track.bars.length-1; }
     if(mode===1) first=last=index;
+    if(mode===0) {
+      if(order!==track.order) cursor=0;
+      order=track.order;
+    } else {
+      order=playOrder(track.bars,first,last,false);
+      cursor=index-first;
+    }
+    locate();
     $('From').value=first;
     $('To').value=last;
     $('Bounds').hidden=mode!==2;
@@ -125,14 +144,14 @@ export function initSongs() {
   function drawTab() {
     barButtons();
     if(view===2 && !experimental) tab.innerHTML=staff(track.bars[index],index,track.bars[index+1]);
-    shelf.remember(index,score.tracks.indexOf(track),rate);
+    shelf.remember(index,score.tracks.indexOf(track),rate,mode===0?cursor:undefined);
     $('Bars').querySelector('[aria-current]')?.removeAttribute('aria-current');
     const b=$('Bars').children[index];
     b.setAttribute('aria-current','true');
     $('Jump').value=index;
     reveal($('Bars'),b);
   }
-  function elapsed(t) { $('Elapsed').textContent=stamp(t)+' / '+stamp(track.duration); }
+  function elapsed(t) { $('Elapsed').textContent=stamp(Math.max(0,t))+' / '+stamp(order.duration); }
   function showLessons(current){
     const options=new Map();
     for(const n of current.notes){
@@ -152,7 +171,15 @@ export function initSongs() {
   }
   function show() {
     const bar=track.bars[index],current=row();
-    const next=bar.events[event+1] || (index<last?track.bars[index+1]:loop?track.bars[first]:null)?.events[0];
+    const visit=order.visits[cursor];
+    const destination=order.visits[cursor+1]??(loop?order.visits[0]:null);
+    const next=bar.events[event+1] || track.bars[destination?.index]?.events[0];
+    const turn=destination && destination.index!==index+1;
+    $('Route').textContent=[
+      visit.pass>1 || (mode===0 && bar.repeatStart)?'第 '+visit.pass+' 遍':'',
+      bar.endings?.length?bar.endings.join('、')+' 号房':'',
+      turn && mode===0?'接第 '+(destination.index+1)+' 小节':''
+    ].filter(Boolean).join(' · ');
     const future=next?.notes.filter(n=>n.start===next.start)||[];
     $('Now').textContent='第 '+(index+1)+' / '+track.bars.length+' 小节';
     showLessons(current);
@@ -167,7 +194,7 @@ export function initSongs() {
     $('Next').textContent=future.length?'接下来　'+future.map(n=>action(n,next)).join(' · '):
       next?.notes.length?'接下来　保持延音':'';
     $('Bpm').textContent=bar.num+'/'+bar.den+'　'+Number((bar.bpm*rate).toFixed(2))+' BPM';
-    elapsed(current.start);
+    elapsed(visit.time+current.start-bar.start);
     if(experimental) alpha.follow(score,track,index,event,view===2);
     else if(view===2) {
       tab.querySelector('.now')?.classList.remove('now');
@@ -186,17 +213,18 @@ export function initSongs() {
   }
   function play() {
     if(stop) return;
-    if(finished) { index=first; event=0; drawTab(); }
+    if(finished) { cursor=0; index=order.visits[0].index; event=0; drawTab(); show(); }
     finished=false;
     if(experimental) alpha.follow(score,track,index,event,view===2,true);
     else follow(track,index,event,true);
     const backing=media && $('Backing').checked?media:null;
-    stop=playSong({track,first,last,index,event,rate,loop,lead:$('Lead').checked,media:backing,
+    stop=playSong({track,order,cursor,index,event,rate,loop,lead:$('Lead').checked,media:backing,
       click:$('Click').checked,count:$('Count').checked,
       display(f,pos,changed) {
         if(f.count) { $('Learn').replaceChildren(); $('Learn').dataset.marks=''; $('Learn').hidden=true; $('Hint').textContent='准备　'+f.count; return; }
         if(changed) {
-          const changedBar=index!==f.index;
+          const changedBar=cursor!==f.cursor || index!==f.index;
+          cursor=f.cursor;
           index=f.index; event=f.event;
           if(changedBar) drawTab();
           show();
@@ -209,7 +237,7 @@ export function initSongs() {
         pause();
         finished=!stalled;
         if(stalled) warn('音频已中断，请重新播放。');
-        else elapsed(track.bars[last].end);
+        else elapsed(order.duration);
       }
     });
     if(stop) {
@@ -241,9 +269,12 @@ export function initSongs() {
   }
   function step(dir) {
     const at=event+dir;
-    if(at<0 && index>first) jump(index-1,track.bars[index-1].events.length-1,false);
-    else if(at>=track.bars[index].events.length && index<last) jump(index+1,0,false);
-    else if(track.bars[index].events[at]) jump(index,at,false);
+    if(track.bars[index].events[at]) jump(index,at,false);
+    else if(order.visits[cursor+dir]) update(()=>{
+      cursor+=dir;
+      index=order.visits[cursor].index;
+      event=dir>0?0:track.bars[index].events.length-1;
+    },false);
     else pause();
     preview();
   }
@@ -252,6 +283,8 @@ export function initSongs() {
     track=score.tracks[i];
     index=event=mode=0; loop=finished=false;
     if(entry) index=Math.min(entry.index,track.bars.length-1);
+    order=track.order;
+    cursor=Number.isInteger(entry?.cursor) && track.order.visits[entry.cursor]?.index===index?entry.cursor:0;
     rate=entry?.rate??(score.demo?1:.5);
     segment('Speed',rate*4-1);
     $('Title').textContent=score.title;
@@ -348,8 +381,16 @@ export function initSongs() {
   $('Track').onchange=e=>{pause();setup(Number(e.target.value));};
   $('Jump').onchange=e=>jump(Number(e.target.value));
   $('Play').onclick=toggle;
-  $('Prev').onclick=()=>jump(index-1);
-  $('NextBar').onclick=()=>jump(index+1);
+  function adjacent(dir) {
+    if(mode!==0) return jump(index+dir);
+    if(order.visits[cursor+dir]) update(()=>{
+      cursor+=dir;
+      index=order.visits[cursor].index;
+      event=0;
+    });
+  }
+  $('Prev').onclick=()=>adjacent(-1);
+  $('NextBar').onclick=()=>adjacent(1);
   $('Loop').onclick=()=>update(()=>loop=!loop);
   $('Bars').onclick=e=>{const b=e.target.closest('button'); if(b) jump(+b.textContent-1);};
   tab.onclick=e=>{
