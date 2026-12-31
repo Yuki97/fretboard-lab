@@ -19,14 +19,20 @@ function settings(at) {
 // GP scores use 960 ticks per quarter. Match starts, not beat-array indices:
 // a rest, a grace note, or a second voice can change those indices.
 export function matchBeats(bar,voices) {
-  const byTick=new Map();
+  const byTick=new Map(),graces=new Map();
   for(const voice of voices) for(const beat of voice.beats) {
-    if(beat.isEmpty || beat.graceType) continue;
+    if(beat.isEmpty) continue;
     const tick=Math.round(beat.displayStart);
+    if(beat.graceType) {
+      if(!graces.has(tick)) graces.set(tick,[]);
+      graces.get(tick).push(beat);
+      continue;
+    }
     if(!byTick.has(tick) || byTick.get(tick).isRest) byTick.set(tick,beat);
   }
   return bar.events.map(e=>{
     const tick=Math.round(e.beat*3840/bar.den);
+    if(e.grace) return graces.get(tick)?.[e.graceIndex];
     return byTick.get(tick)??byTick.get(tick-1)??byTick.get(tick+1);
   });
 }

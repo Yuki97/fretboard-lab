@@ -298,3 +298,10 @@
   .song-reading .switch { min-height:30px; font-size:.84rem; width:max-content }
   #alphaPanel { padding-inline:9px }
 }
+
+/* Keep the printed bar number independent of the current repeat pass. */
+#songRoute:empty { display:none }
+#songRoute,.measure-head .repeat-sign { color:#007367; font-size:.8rem; font-weight:650 }
+.song-staff .grace-note i strong { font-size:.72rem; font-style:italic; min-width:12px }
+.song-staff .grace-mark { font:italic 16px/1.2 Georgia,serif; color:#007367 }
+.song-staff .grace-mark::after { content:''; position:absolute; width:11px; height:1px; background:currentColor; top:7px; left:calc(50% - 6px); transform:rotate(-35deg) }

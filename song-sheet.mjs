@@ -80,7 +80,7 @@ export function staff(bar,index,nextBar) {
     const count=Number.isInteger(e.beat)?'downbeat':'';
     const effect=mark?`<u class="expression">${mark}</u>`:'';
     const note=hint||(sustain?'延音':r.rest?'休':'');
-    return `<button data-event="${i}" aria-label="第 ${index+1} 小节，第 ${i+1} 列，${info} ${cue}" title="${guide}" style="--column:${columnWidth(e)}px;flex-grow:${((after?.start??bar.end)-e.start)/bar.beat}">
+    return `<button data-event="${i}"${e.grace?' class="grace-note"':''} aria-label="第 ${index+1} 小节，第 ${i+1} 列，${info} ${cue}" title="${guide}" style="--column:${columnWidth(e)}px;flex-grow:${((after?.start??bar.end)-e.start)/bar.beat}">
       <b class="${count}">${r.count}</b><span>${cells}${rollMark(e)}</span>${rhythmMark(r)}
       <small><u class="fingering">${hands}</u>${note}</small>${effect}</button>`;
   }).join('');
@@ -90,7 +90,10 @@ export function measureHead(bar,index,previous,carry='') {
   const metre=previous?.num!==bar.num || previous?.den!==bar.den?bar.num+'/'+bar.den:'';
   const tempo=previous?.bpm!==bar.bpm?'♩ = '+bar.bpm:'';
   const section=escape(bar.section||'');
-  return `<div class="measure-head"><button class="measure-id" aria-label="跳到第 ${index+1} 小节">${index+1}</button>${metre} ${tempo}<span>${section}</span><small>${carry}</small></div>`;
+  const signs=[bar.repeatStart?'|:':'',bar.endings?.length?bar.endings.join('、')+' 号房':'',
+    bar.repeatEnd?':|'+(bar.repeatEnd>2?' ×'+bar.repeatEnd:''):''].filter(Boolean).join(' ');
+  const repeat=signs?'<strong class="repeat-sign">'+signs+'</strong>':'';
+  return `<div class="measure-head"><button class="measure-id" aria-label="跳到第 ${index+1} 小节">${index+1}</button>${metre} ${tempo}${repeat}<span>${section}</span><small>${carry}</small></div>`;
 }
 
 function wrapCue(bars,line,i) {
