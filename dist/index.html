@@ -408,9 +408,9 @@
     <div class="heading">
       <h1>曲目练习</h1>
       <div class="song-import">
-        <span id="songSaved">拖入 .gp 文件 · 仅存本机</span>
+        <span id="songSaved">拖入 GP 谱 · 仅存本机</span>
         <button id="songShelf" aria-haspopup="dialog"><i data-icon="score"></i>本地曲库</button>
-        <input id="songFile" type="file" accept=".gp" hidden>
+        <input id="songFile" type="file" accept=".gp,.gp3,.gp4,.gp5,.gpx" hidden>
         <button class="primary" id="songImport"><i data-icon="plus"></i>导入 GP 谱</button>
       </div>
     </div>
@@ -980,7 +980,7 @@
 </dialog>
 <dialog id="songGuide" aria-labelledby="songHelp">
   <div class="section-head"><h2 id="songHelp">怎么练一首曲子</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
-  <p>导入 Guitar Pro 7 / 8 的 .gp 六弦吉他谱，或直接拖到曲目练习页。曲库保存在当前浏览器，刷新后会回到上次的小节。多轨谱可以切换吉他音轨。</p>
+  <p>点「导入 GP 谱」或直接拖入六弦吉他谱。支持 .gp3、.gp4、.gp5、.gpx 和 .gp。曲库保存在当前浏览器，刷新后会回到上次的小节。多轨谱可以切换吉他音轨。</p>
   <p>连续多行同时显示指板和前后小节。全谱阅读收起指板，方便通读整首曲子。单节放大适合看清密集的指法。点小节号可以跳转，点谱上的数字可以试听。</p>
   <p>切换「标准谱」和「alphaTab 实验」可对照同一位置的两种排版。alphaTab 独立读取本机原谱，沿用练习室的播放、指板与循环。青绿色 H、P 是自研谱的辅助标识，alphaTab 按自己的规则显示连奏。</p>
   <p>实验视图使用 <a href="vendor/alphatab/NOTICE.txt" target="_blank" rel="noopener">alphaTab 1.9.0 与 Bravura 字体</a>。</p>
@@ -993,7 +993,7 @@
   <p>圆圈数字是左手指法，① 食指、② 中指、③ 无名指、④ 小指，T 是拇指。右手 p、i、m、a 对应拇、食、中、无名指。同一列的多个指号按原谱顺序显示。指板只显示能对应到具体音的指法，其他位置保留音名。标准谱收起辅助数拍和指法。</p>
   <p>点谱上的一列可以定位试听。按空格播放或暂停，左右方向键逐列试听。关闭吉他示范可以跟伴奏独奏，原谱中的静音段也会保留。</p>
   <p>↑ 上拨，↓ 下拨，× 哑音，P.M. 掌根闷音，l.r. 让音延续，∿ 揉弦，T 出现在奏法行时表示点弦，B 推弦，sl. 滑音。推弦、滑音和点弦提供读谱提示。</p>
-  <p>支持常规节拍、三连音、延音和多声部。示范使用合成拨弦，特殊奏法以提示为主。旧版 .gp3–.gp5 和 .gpx 请先另存为 .gp。</p>
+  <p>支持常规节拍、三连音、延音和多声部。示范使用合成拨弦，特殊奏法以提示为主。旧版谱在浏览器内解析，原文件不变。反复段按谱面顺序练习。</p>
 </dialog>
 <dialog id="earGuide" aria-labelledby="earHelp">
   <div class="section-head"><h2 id="earHelp">怎么玩听辨实验</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>

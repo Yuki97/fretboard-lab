@@ -1,3 +1,4 @@
+import {legacyFormat} from './gp-legacy.mjs';
 import { makeTrack, ticks } from './song.mjs';
 
 // GP 7/8 is a ZIP container. Read only the score and its embedded audio,
@@ -7,7 +8,7 @@ export function archive(buffer) {
   const u16=p=>bytes.getUint16(p,true),u32=p=>bytes.getUint32(p,true);
   let end=n-22;
   while(end>=Math.max(0,n-65557) && u32(end)!==0x06054b50) end--;
-  if(end<Math.max(0,n-65557)) throw Error('请选择 Guitar Pro 7 或 8 保存的 .gp 文件');
+  if(end<Math.max(0,n-65557)) throw Error('无法识别曲谱，请选择完整的 .gp、.gp3、.gp4、.gp5 或 .gpx 文件');
   const files=new Map(),decoder=new TextDecoder();
   let p=u32(end+16);
   for(let i=0;i<u16(end+10);i++) {
@@ -140,13 +141,33 @@ export function parseScore(xml,filename) {
   if(backing && (!aligned || +text(backing,'FramePadding') || !path)) {
     warnings.add('伴奏需要额外对齐或未内嵌，已关闭伴奏'); aligned=false;
   }
-  const title=filename.match(/《[^》]+》/)?.[0] || text(doc,'Score > Title') || filename.replace(/\.gp$/i,'');
+  const title=filename.match(/《[^》]+》/)?.[0] || text(doc,'Score > Title') || filename.replace(/\.gp[345x]?$/i,'');
   return {title,tracks,path:aligned?path:'',warnings:[...warnings]};
+}
+
+// Keep the original File for the library and alphaTab engraving. Only
+// the practice parser needs a transient GP7 container.
+function convert(bytes,format) {
+  return new Promise((resolve,reject)=>{
+    const worker=new Worker(new URL('./gp-worker.mjs',import.meta.url),{type:'module'});
+    const timer=setTimeout(()=>finish(null),30000);
+    function finish(data) {
+      clearTimeout(timer);
+      worker.terminate();
+      if(data) resolve(data.byteLength===data.buffer.byteLength?data.buffer:data.slice().buffer);
+      else reject(Error('无法读取 '+format.toUpperCase()+' 曲谱，请检查文件是否完整或另存为 .gp 后重试。'));
+    }
+    worker.onerror=()=>finish(null);
+    worker.onmessage=({data})=>finish(data);
+    worker.postMessage(bytes,[bytes.buffer]);
+  });
 }
 
 export async function importGP(file) {
   if(file.size>128*1024*1024) throw Error('请选择小于 128 MB 的曲谱');
-  const read=archive(await file.arrayBuffer());
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  const format=legacyFormat(bytes);
+  const read=archive(format?await convert(bytes,format):bytes.buffer);
   const score=parseScore(await (await read('Content/score.gpif',12*1024*1024)).text(),file.name);
   score.file=file;
   if(score.path) {

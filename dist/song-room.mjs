@@ -257,7 +257,7 @@ export function initSongs() {
     $('Title').textContent=score.title;
     $('Info').textContent=[score.demo?'示例':'原速 '+track.bars[0].bpm+' BPM',
       track.capo?'变调夹 '+track.capo+' 品':'无变调夹',track.tuning.map(basicName).join(' '),track.bars.length+' 小节'].join('　');
-    $('Tip').textContent=score.demo?'试试这四小节 Am 分解和弦，或导入 Guitar Pro 7 / 8 的 .gp 谱。下次打开会回到上次练习的小节。':
+    $('Tip').textContent=score.demo?'试试这四小节 Am 分解和弦，或导入 .gp3、.gp4、.gp5、.gpx 或 .gp 谱。下次打开会回到上次练习的小节。':
       (track.capo?'六线谱上的 0 是夹住后的空弦，其余数字加 '+track.capo+' 就是指板上的实际品位。':'六线谱最上方是 1 弦，竖排数字一起弹。')+
       ' 点谱上的一列试听，选「单小节」反复练。';
     $('Bars').innerHTML=range(track.bars.length).map(j=>`<button aria-label="第 ${j+1} 小节">${j+1}</button>`).join('');
@@ -285,7 +285,7 @@ export function initSongs() {
       if(!entry) $('Saved').textContent='仅本次使用';
       warn(parsed.warnings.join(' · '));
     } catch(err) {
-      if(key===loading) warn(err.constructor===Error?err.message:'无法读取该谱，请检查文件是否完整并使用 GP 7 / 8 的 .gp 格式。');
+      if(key===loading) warn(err.constructor===Error?err.message:'无法读取该谱，请检查文件是否完整，或尝试重新导出 Guitar Pro 文件。');
     }
   }
 
